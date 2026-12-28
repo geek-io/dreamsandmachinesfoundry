@@ -1,0 +1,30 @@
+<header class="dnm-head">
+  <figure class="dnm-photo">
+    <img src="{{actor.img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}} data-tooltip="{{localize "DNM.Tip.image"}}">
+    {{#if (and defeated (not limited))}}<figcaption>{{localize "DNM.Vehicle.wreck"}}</figcaption>{{/if}}
+  </figure>
+  <div class="dnm-identity">
+    <div class="dnm-namerow">
+      <input class="dnm-name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize "DNM.Tip.actorName"}}" data-tooltip="{{localize "DNM.Tip.actorName"}}" {{disabled (not editable)}}>
+    </div>
+    {{#unless limited}}
+    <div class="dnm-ruled">
+      <span class="dnm-label" data-tooltip="{{localize "DNM.Vehicle.qualitiesTip"}}">{{localize "DNM.Section.qualities"}}</span>
+      <span class="dnm-written">{{#each qualities}}<span data-tooltip="{{tip}}">{{name}}</span>{{#unless @last}}, {{/unless}}{{else}}{{localize "DNM.None"}}{{/each}}</span>
+    </div>
+    <div class="dnm-reserves">
+      <div>
+        <span class="dnm-label" data-tooltip="{{localize "DNM.Vehicle.defeatTip"}}">{{localize "DNM.Npc.defeat"}} <b>{{system.injuriesToDefeat.value}} / {{system.injuriesToDefeat.max}}</b></span>
+        <div class="hexes" data-tooltip="{{localize "DNM.Vehicle.defeatTip"}}">{{#each hits}}<i class="dnm-hex {{#if on}}on{{/if}} {{#if over}}over{{/if}}"></i>{{/each}}</div>
+      </div>
+      {{#if resilient}}<div>
+        <span class="dnm-label" data-tooltip="{{localize "DNM.Quality.resilient.tip"}}">{{localize "DNM.Quality.resilient.name"}} <b>{{system.resilient.value}} / {{system.resilient.max}}</b></span>
+        <div class="hexes">{{#each resilient}}<button type="button" id="{{@root.rootId}}-resilient-{{n}}" class="dnm-hex {{#if on}}on{{/if}}" data-action="resilient" data-n="{{n}}" data-tooltip="{{localize "DNM.Vehicle.resilientHex" n=n}}" aria-label="{{localize "DNM.Vehicle.resilientHex" n=n}}" {{disabled (not @root.editable)}}></button>{{/each}}</div>
+      </div>{{/if}}
+    </div>
+    {{/unless}}
+  </div>
+  {{#unless limited}}<nav class="dnm-tabs" aria-label="{{localize "DNM.Page.pages"}}">
+    {{#each tabs}}<button type="button" id="{{@root.rootId}}-page-{{key}}" class="{{#if on}}on{{/if}}" data-action="page" data-page="{{key}}" data-tooltip="{{tip}}" aria-pressed="{{on}}"><i class="ra {{icon}}" inert></i> {{label}}</button>{{/each}}
+  </nav>{{/unless}}
+</header>

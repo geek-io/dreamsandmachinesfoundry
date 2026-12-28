@@ -1,11 +1,12 @@
 /** Rolling the dice, and the chat card that spends what they earn. The rules themselves are in rules/. */
-import { SYSTEM_ID, ATTRIBUTES, SKILLS } from "./config.mjs?v=0.1.2";
-import { Pools } from "./pools.mjs?v=0.1.2";
-import { tally } from "./rules/card.mjs?v=0.1.2";
-import { buildTest, poolSize, rerollLimit, scoreDie, isComplication } from "./rules/dice.mjs?v=0.1.2";
-import { ask, choices, esc, formValues, loc, party, template, warn } from "./util.mjs?v=0.1.2";
-import { RollWindow } from "./apps/roll-window.mjs?v=0.1.2";
-import { takeHit } from "./apps/dialogs.mjs?v=0.1.2";
+import { SYSTEM_ID, ATTRIBUTES, SKILLS } from "./config.mjs?v=0.1.3";
+import { Pools } from "./pools.mjs?v=0.1.3";
+import { tally } from "./rules/card.mjs?v=0.1.3";
+import { buildTest, poolSize, rerollLimit, scoreDie, isComplication } from "./rules/dice.mjs?v=0.1.3";
+import { pickAction } from "./rules/npc.mjs?v=0.1.3";
+import { ask, choices, esc, formValues, loc, party, template, warn } from "./util.mjs?v=0.1.3";
+import { RollWindow } from "./apps/roll-window.mjs?v=0.1.3";
+import { takeHit } from "./apps/dialogs.mjs?v=0.1.3";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
@@ -15,10 +16,16 @@ export function myActor() {
   return token ?? (game.user.character?.canRoll ? game.user.character : null) ?? game.actors.find(a => a.canRoll && a.hasPlayerOwner && a.isOwner) ?? null;
 }
 
+/** An item of the roller's, or one mounted on the vehicle they shoot from. */
+export function itemOf(actor, test) {
+  if ( !test.itemId ) return null;
+  return actor.items.get(test.itemId) ?? (test.vehicle ? fromUuidSync(test.vehicle)?.items.get(test.itemId) : null) ?? null;
+}
+
 /** Turn what the roll window holds into the numbers of the test. Used for its preview and for the roll. */
 export function compose(actor, test) {
   const npc = actor.type === "npc";
-  const item = actor.items.get(test.itemId) ?? null;
+  const item = itemOf(actor, test);
   const talents = Object.entries(test.talents).filter(([, on]) => on).map(([id]) => actor.items.get(id)).filter(Boolean);
   const truths = Object.values(test.truths).filter(t => t.effect);
   const modifiers = truths.map(t => ({ difficulty: t.effect === "easier" ? -1 : 1, count: t.count }));
@@ -27,11 +34,11 @@ export function compose(actor, test) {
   const built = buildTest({
     attribute: test.attribute, difficulty: test.mode === "defend" ? null : test.difficulty, range: test.range,
     techLevel: npc ? 99 : actor.system.techLevel.value, item, trained: test.trained,
-    exhaustion: npc ? null : actor.system.exhaustion, modifiers, rules: talents.flatMap(t => t.system.rules), helpers: test.helpers.length
+    exhaustion: npc ? null : actor.system.exhaustion, modifiers, rules: talents.flatMap(t => t.system.rules), helpers: test.helpers.length + test.group
   });
   const sum = key => talents.reduce((n, t) => n + (t.system.cost?.[key] ?? 0), 0);
   const dice = poolSize(test.bought, built.freeDice);
-  return { ...built, npc, item, talents, truths, dice, spirit: test.bought + sum("spirit"), threat: built.threat + sum("threat"), bonusMomentum: built.bonusMomentum + test.extraMomentum };
+  return { ...built, npc, item, talents, truths, dice, spirit: test.bought + sum("spirit"), threat: built.threat + sum("threat") + (npc && (item?.type === "action") ? item.system.cost : 0), bonusMomentum: built.bonusMomentum + test.extraMomentum };
 }
 
 /** Open the roll window. */
@@ -48,8 +55,9 @@ export async function performRoll(actor, test) {
   const npc = c.npc;
   if ( c.item && !c.item.usable ) return warn("Roll.unusable", { item: c.item.name });
   if ( !npc && (actor.system.spirit.value < c.spirit) ) return warn("Spirit.short", { need: c.spirit, have: actor.system.spirit.value });
+  if ( (actor.score("attribute", test.attribute, test.pair) === null) || (actor.score("skill", test.skill, test.pair) === null) ) return warn("Roll.cannot");
   // An NPC spends Threat wherever a character would spend Spirit or add to Threat (PG 82).
-  if ( !(await Pools.change({ threat: npc ? -(c.spirit + c.threat) : c.threat })) ) return null;
+  if ( !(npc ? await actor.payThreat(c.spirit + c.threat) : await Pools.change({ threat: c.threat })) ) return null;
   const exhausted = !npc && actor.system.exhaustion.active;
   if ( !npc && c.spirit ) await actor.spendSpirit(c.spirit);
 
@@ -65,17 +73,25 @@ export async function performRoll(actor, test) {
     rolls.push(one);
     assist.push({ uuid: friend.uuid, name: friend.name, value: one.total, attribute: friend.score("attribute", helper.attribute), skill: friend.score("skill", helper.skill), label: `${loc(`Attribute.${helper.attribute}`)} + ${loc(`Skill.${helper.skill}`)}` });
   }
+  const attribute = actor.score("attribute", test.attribute, test.pair), skill = actor.score("skill", test.skill, test.pair);
+  // One of a group leads and the rest assist (GM 128).
+  if ( test.group ) {
+    const rest = await new Roll(`${test.group}d20`).evaluate();
+    rolls.push(rest);
+    for ( const { result } of rest.dice[0].results ) assist.push({ uuid: actor.uuid, name: actor.name, value: result, attribute, skill, label: loc("Roll.inGroup") });
+  }
 
   const item = c.item;
   const profile = item?.system.damage?.[test.damageIndex] ?? item?.system.damage?.[0];
-  const attack = item && ["weapon", "action"].includes(item.type) && profile && (test.mode !== "defend") ? {
+  const attack = !item && test.strike && (test.mode !== "defend") ? { count: 1, special: "", discharged: false, burst: false, nonLethal: false, ...test.strike }
+    : item && ["weapon", "action"].includes(item.type) && profile && (test.mode !== "defend") ? {
     injury: profile.injury, rating: profile.rating, count: profile.count, special: profile.special, discharged,
     burst: item.hasQuality("burst"), breaker: item.hasQuality("breaker"), nonLethal: item.hasQuality("nonLethal")
   } : null;
   const worn = actor.items.some(i => (i.type === "armor") && i.system.equipped && i.hasQuality("mobile"));
   const state = {
-    actorUuid: actor.uuid, npc, exhausted,
-    attribute: { key: test.attribute, value: actor.score("attribute", test.attribute) }, skill: { key: test.skill, value: actor.score("skill", test.skill) },
+    actorUuid: actor.uuid, npc, allied: npc && actor.system.allied, exhausted, pair: actor.hasPairs ? pairName(actor, test.pair) : "",
+    attribute: { key: test.attribute, value: attribute }, skill: { key: test.skill, value: skill },
     difficulty: c.difficulty, range: c.range, successShift: c.successShift, autoFail: c.autoFail, atCost: false, hidden: test.hidden,
     dice, assist, bonusMomentum: c.bonusMomentum + (discharged && !attack ? 2 : 0), spends: [], saved: 0, boughtOff: 0,
     freeRerolls: c.freeRerolls, rerollAtOnce: rerollLimit({ skill: test.skill, mobile: worn }), rerollsLeft: 0,
@@ -90,11 +106,14 @@ export async function performRoll(actor, test) {
     if ( item.system.stock && item.hasQuality("ammo") ) updates.push({ _id: item.id, "system.stock.quantity": Math.max(0, item.system.stock.quantity - 1) });
   }
   for ( const t of c.talents ) if ( t.system.uses?.max ) updates.push({ _id: t.id, "system.uses.value": Math.max(0, t.system.uses.value - 1) });
-  if ( updates.length ) await actor.updateEmbeddedDocuments("Item", updates);
+  // A mounted weapon belongs to the vehicle, not to its gunner.
+  const own = updates.filter(u => actor.items.has(u._id)), mounted = updates.filter(u => !actor.items.has(u._id));
+  if ( own.length ) await actor.updateEmbeddedDocuments("Item", own);
+  if ( mounted.length && item.actor.isOwner ) await item.actor.updateEmbeddedDocuments("Item", mounted);
 
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), rolls, flags: { [SYSTEM_ID]: { roll: state } },
-    content: `<p>${esc(`${loc(`Attribute.${test.attribute}`)} + ${loc(`Skill.${test.skill}`)}: ${dice.map(d => d.value).join(", ")}`)}</p>`
+    content: `<p>${esc(`${rollName(state)}: ${dice.map(d => d.value).join(", ")}`)}</p>`
   }, { messageMode: game.settings.get("core", "messageMode") });
   await settleContest(message);
   return message;
@@ -105,16 +124,29 @@ export async function performRoll(actor, test) {
 /* -------------------------------------------- */
 
 const stateOf = message => message.getFlag(SYSTEM_ID, "roll");
+const foe = s => s.npc && !s.allied;
 const mine = message => message.isAuthor || game.user.isGM;
-const rollName = s => `${loc(`Attribute.${s.attribute.key}`)} ${s.attribute.value}, ${loc(`Skill.${s.skill.key}`)} ${s.skill.value}`;
+/** What a normal NPC's numbers are called: its truth, or the default. */
+export const pairName = (actor, pair) => pair === "default" ? loc("Npc.default") : (actor.system.truths[0]?.text || actor.name);
+const rollName = s => s.pair ? `${s.pair} ${s.attribute.value}, ${s.skill.value}` : `${loc(`Attribute.${s.attribute.key}`)} ${s.attribute.value}, ${loc(`Skill.${s.skill.key}`)} ${s.skill.value}`;
+
+/** A price in Threat: added by a character, spent by an NPC, from its own first. */
+function threatText(n, s) {
+  const paid = s.npc ? fromUuidSync(s.actorUuid)?.threatFor?.(n) : { personal: 0, pool: n };
+  if ( !paid ) return loc("Card.pay.npcThreat", { n });
+  const parts = [];
+  if ( paid.personal ) parts.push(loc("Card.pay.personal", { n: paid.personal }));
+  if ( paid.pool ) parts.push(loc(paid.pool > 0 ? "Card.pay.threat" : "Card.pay.npcThreat", { n: Math.abs(paid.pool) }));
+  return parts.join(", ");
+}
 
 /** Which pocket a price comes from, in words. */
-function payText(pay, npc) {
+function payText(pay, s) {
   const parts = [];
   const own = pay.bonus + pay.own;
   if ( own ) parts.push(loc("Card.pay.own", { n: own }));
   if ( pay.group ) parts.push(loc("Card.pay.group", { n: pay.group }));
-  if ( pay.threat ) parts.push(loc(npc ? "Card.pay.npcThreat" : "Card.pay.threat", { n: pay.threat }));
+  if ( pay.threat ) parts.push(threatText(pay.threat, s));
   return parts.join(", ");
 }
 
@@ -142,13 +174,13 @@ async function drawCard(message) {
     canReroll: !locked,
     rerollTip: loc(s.rerollsLeft > 0 ? "Card.rerollMore" : (s.freeRerolls > 0 ? "Card.rerollFree" : (s.npc ? "Card.rerollThreat" : "Card.reroll"))),
     rows: t.options.map(o => ({
-      ...o, label: loc(`Spend.${o.key}.label`), tip: loc(`Spend.${o.key}.tip`), price: o.pay ? payText(o.pay, s.npc) : "", threat: o.pay?.threat > 0,
+      ...o, label: loc(`Spend.${o.key}.label`), tip: loc(`Spend.${o.key}.tip`), price: o.pay ? payText(o.pay, s) : "", threat: o.pay?.threat > 0,
       undo: (o.count > 0) && ["question", "damage", "target", "time"].includes(o.key),
-      steps: o.steps?.map(x => ({ n: x.n, tip: loc("Spend.secondWind.step", { n: x.n, price: payText(x.pay, s.npc) }), threat: x.pay.threat > 0 }))
+      steps: o.steps?.map(x => ({ n: x.n, tip: loc("Spend.secondWind.step", { n: x.n, price: payText(x.pay, s) }), threat: x.pay.threat > 0 }))
     })),
     left: t.left.own + t.left.bonus, bonusLeft: t.left.bonus, complications: t.complications, canSave: t.canSave,
-    saveLabel: loc(s.npc ? "Card.saveThreat" : "Card.save"), saveTip: loc(s.npc ? "Card.saveThreatTip" : "Card.saveTip"),
-    buyTip: loc(s.npc ? "Card.buyOffNpcTip" : "Card.buyOffTip"), buyPrice: loc(s.npc ? "Card.pay.npcThreat" : "Card.pay.threat", { n: 2 }),
+    saveLabel: loc(foe(s) ? "Card.saveThreat" : "Card.save"), saveTip: loc(foe(s) ? "Card.saveThreatTip" : "Card.saveTip"),
+    buyTip: loc(s.npc ? "Card.buyOffNpcTip" : "Card.buyOffTip"), buyPrice: threatText(2, s),
     canCost: game.user.isGM && !t.contest && !result.passed, canAnswer: t.contest && (s.won === undefined),
     damage: s.counter ?? t.damage
   });
@@ -179,7 +211,7 @@ const ACTIONS = {
     if ( !helper && (s.rerollsLeft > 0) ) s.rerollsLeft--;
     else if ( !helper && (s.freeRerolls > 0) ) s.freeRerolls--;
     else {
-      if ( s.npc ? !(await Pools.change({ threat: -1 })) : !(actor?.isOwner ? await actor.spendSpirit(1) : warn("Roll.notYours")) ) return;
+      if ( actor?.type === "npc" ? !(await actor.payThreat(1)) : !(actor?.isOwner ? await actor.spendSpirit(1) : warn("Roll.notYours")) ) return;
       if ( !helper ) s.rerollsLeft = (s.rerollAtOnce ?? 1) - 1;
     }
     const roll = await new Roll("1d20").evaluate();
@@ -218,8 +250,10 @@ const ACTIONS = {
     const option = tally(stateOf(message), { group: Pools.momentum }).options.find(o => o.key === key);
     if ( !option || option.taken ) return;
     const pay = n ? option.steps.find(x => x.n === n).pay : option.pay;
-    if ( !(await Pools.change({ momentum: -pay.group, threat: s.npc ? -pay.threat : pay.threat })) ) return;
-    const changes = { spends: [...stateOf(message).spends, { key, n, paid: pay, note: extra.note ?? "" }] };
+    const own = s.npc && pay.threat ? await actor?.payThreat(pay.threat) : null;
+    if ( s.npc && pay.threat && !own ) return;
+    if ( !(await Pools.change({ momentum: -pay.group, threat: s.npc ? 0 : pay.threat })) ) return;
+    const changes = { spends: [...stateOf(message).spends, { key, n, paid: { ...pay, ...(own ? { from: own } : {}) }, note: extra.note ?? "" }] };
     if ( extra.counter ) changes.counter = extra.counter;
     await change(message, changes);
     await after?.();
@@ -232,20 +266,22 @@ const ACTIONS = {
     if ( at < 0 ) return;
     const { paid } = s.spends[at];
     if ( paid.threat && !game.user.isGM && !s.npc ) return warn("Card.undoThreat");
-    if ( !(await Pools.change({ momentum: paid.group, threat: s.npc ? paid.threat : -paid.threat })) ) return;
+    if ( !(await Pools.change({ momentum: paid.group, threat: s.npc ? 0 : -paid.threat })) ) return;
+    if ( paid.from && !(await (await fromUuid(s.actorUuid))?.returnThreat(paid.from)) ) return;
     await change(message, { spends: s.spends.toSpliced(at, 1) });
   },
 
   async save(message) {
     const s = stateOf(message);
     const { canSave } = tally(s, { group: Pools.momentum });
-    if ( !canSave || !(await Pools.change(s.npc ? { threat: canSave } : { momentum: canSave })) ) return;
+    if ( !canSave || !(await Pools.change(foe(s) ? { threat: canSave } : { momentum: canSave })) ) return;
     await change(message, { saved: s.saved + canSave });
   },
 
   async buyOff(message) {
     const s = stateOf(message);
-    if ( await Pools.change({ threat: s.npc ? -2 : 2 }) ) await change(message, { boughtOff: s.boughtOff + 1 });
+    const paid = s.npc ? await (await fromUuid(s.actorUuid))?.payThreat(2) : await Pools.change({ threat: 2 });
+    if ( paid ) await change(message, { boughtOff: s.boughtOff + 1 });
   },
 
   atCost: message => change(message, { atCost: true }),
@@ -326,6 +362,15 @@ const drawRequest = message => {
   const secret = r.hidden && !game.user.isGM;
   return renderTemplate(template("chat/request"), { r, name: `${loc(`Attribute.${r.attribute}`)} + ${loc(`Skill.${r.skill}`)}`, difficulty: secret ? loc("Card.hiddenDifficulty") : loc("Card.difficulty", { n: r.difficulty }) });
 };
+
+/** Roll a d20 on an NPC's action table (GM 129). Only the GM sees which action it is. Returns the item, or null when the table has a gap there. */
+export async function rollAction(actor) {
+  const actions = actor.items.filter(i => i.type === "action").map(i => ({ id: i.id, name: i.name, ...i.system.range }));
+  const roll = await new Roll("1d20").evaluate();
+  const picked = pickAction(actions, roll.total);
+  await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: esc(picked ? loc("Npc.nextAction", { action: picked.name }) : loc("Npc.noAction", { n: roll.total })) }, { messageMode: "gm" });
+  return picked ? actor.items.get(picked.id) : null;
+}
 
 /** Draw our cards and listen to their buttons. Call once, in init. */
 export function registerCards() {

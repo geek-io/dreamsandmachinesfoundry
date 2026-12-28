@@ -1,0 +1,11 @@
+<section class="dnm-lines">
+  <h3 data-tooltip="{{localize "DNM.Tip.injuries"}}">{{localize "DNM.Many.injury"}}</h3>
+  {{#each injuries}}
+  <div class="dnm-ruled injury" data-id="{{id}}">
+    <span class="rating" data-tooltip="{{localize "DNM.FieldTip.injuryRating"}}">{{rating}}</span>
+    <button type="button" class="dnm-written" data-action="openItem" data-tooltip="{{localize "DNM.Sheet.open"}}">{{name}}</button>
+    {{#if @root.mends}}<button type="button" class="small" data-action="mend" data-tooltip="{{localize "DNM.Vehicle.mendTip"}}">{{localize "DNM.Vehicle.mend"}}</button>{{else}}<button type="button" class="small" data-action="treat" aria-pressed="{{treated}}" data-tooltip="{{localize "DNM.Tip.treat"}}" {{disabled (not @root.editable)}}>{{text}}</button>{{/if}}
+    {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
+  </div>
+  {{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noInjuries"}}</p>{{/each}}
+</section>

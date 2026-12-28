@@ -1,0 +1,40 @@
+<header class="dnm-head">
+  <figure class="dnm-photo">
+    <img src="{{actor.img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}} data-tooltip="{{localize "DNM.Tip.image"}}">
+    {{#if (and defeated (not limited))}}<figcaption>{{localize "DNM.Defeated"}}</figcaption>{{/if}}
+  </figure>
+  <div class="dnm-identity">
+    <div class="dnm-namerow">
+      <input class="dnm-name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize "DNM.Tip.actorName"}}" data-tooltip="{{localize "DNM.Tip.actorName"}}" {{disabled (not editable)}}>
+    </div>
+    {{#unless limited}}
+    <div class="dnm-ruled dnm-kind">
+      <label data-tooltip="{{localize "DNM.FieldTip.tier"}}"><span class="dnm-label">{{localize "DNM.Field.tier"}}</span><select class="dnm-written" name="system.tier" {{disabled (not editable)}}>{{selectOptions choices.tiers selected=system.tier}}</select></label>
+      <label data-tooltip="{{localize "DNM.FieldTip.role"}}"><span class="dnm-label">{{localize "DNM.Field.role"}}</span><select class="dnm-written" name="system.role" {{disabled (not editable)}}>{{selectOptions choices.roles selected=system.role}}</select></label>
+      {{#if pairs}}<label data-tooltip="{{localize "DNM.FieldTip.groupSize"}}"><span class="dnm-label">{{localize "DNM.Field.groupSize"}}</span><input type="number" class="dnm-written few" name="system.group.size" value="{{system.group.size}}" min="1" {{disabled (not editable)}}></label>{{/if}}
+    </div>
+    {{#if waker}}
+    <div class="dnm-ruled dnm-kind">
+      <label data-tooltip="{{localize "DNM.FieldTip.wakerSize"}}"><span class="dnm-label">{{localize "DNM.Field.wakerSize"}}</span><select class="dnm-written" name="system.waker.size" {{disabled (not editable)}}>{{selectOptions choices.sizes selected=system.waker.size}}</select></label>
+      <label data-tooltip="{{localize "DNM.FieldTip.wakerFunction"}}"><span class="dnm-label">{{localize "DNM.Field.wakerFunction"}}</span><select class="dnm-written" name="system.waker.function" {{disabled (not editable)}}>{{selectOptions choices.functions selected=system.waker.function}}</select></label>
+      <label data-tooltip="{{localize "DNM.FieldTip.wakerCondition"}}"><span class="dnm-label">{{localize "DNM.Field.wakerCondition"}}</span><select class="dnm-written" name="system.waker.condition" {{disabled (not editable)}}>{{selectOptions choices.conditions selected=system.waker.condition}}</select></label>
+    </div>
+    {{/if}}
+    <div class="dnm-reserves">
+      <div>
+        <span class="dnm-label" data-tooltip="{{localize "DNM.Npc.defeatTip"}}">{{localize "DNM.Npc.defeat"}} <b>{{system.injuriesToDefeat.value}} / {{system.injuriesToDefeat.max}}</b></span>
+        <div class="hexes">{{#each hits}}<button type="button" id="{{@root.rootId}}-hit-{{n}}" class="dnm-hex {{#if on}}on{{/if}} {{#if over}}over{{/if}}" data-action="points" data-path="injuriesToDefeat.value" data-n="{{n}}" data-tooltip="{{localize "DNM.Npc.hitHex" n=n}}" aria-label="{{localize "DNM.Npc.hitHex" n=n}}" {{disabled (not @root.editable)}}></button>{{/each}}</div>
+        {{#if system.injuriesToDefeat.note}}<small>{{system.injuriesToDefeat.note}}</small>{{/if}}
+      </div>
+      {{#if showThreat}}<div>
+        <span class="dnm-label" data-tooltip="{{localize "DNM.Npc.threatTip"}}">{{localize "DNM.Field.personalThreat"}} <b>{{system.personalThreat.value}} / {{system.personalThreat.max}}</b></span>
+        <div class="hexes">{{#each threats}}<button type="button" id="{{@root.rootId}}-threat-{{n}}" class="dnm-hex {{#if on}}on{{/if}} {{#if over}}over{{/if}}" data-action="points" data-path="personalThreat.value" data-n="{{n}}" data-tooltip="{{localize "DNM.Npc.threatHex" n=n}}" aria-label="{{localize "DNM.Npc.threatHex" n=n}}" {{disabled (not @root.editable)}}></button>{{/each}}</div>
+      </div>{{/if}}
+      <div class="counts"><div data-tooltip="{{localize "DNM.Npc.protectionTip"}}"><span class="dnm-label">{{localize "DNM.Field.protection"}}</span><span><i class="worked">{{protection.value}} / {{protection.breaker}}</i></span></div></div>
+    </div>
+    {{/unless}}
+  </div>
+  {{#unless limited}}<nav class="dnm-tabs" aria-label="{{localize "DNM.Page.pages"}}">
+    {{#each tabs}}<button type="button" id="{{@root.rootId}}-page-{{key}}" class="{{#if on}}on{{/if}}" data-action="page" data-page="{{key}}" data-tooltip="{{tip}}" aria-pressed="{{on}}"><i class="ra {{icon}}" inert></i> {{label}}</button>{{/each}}
+  </nav>{{/unless}}
+</header>

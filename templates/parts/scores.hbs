@@ -1,0 +1,16 @@
+<div class="dnm-attributes">
+  {{#each attributes}}
+  <div class="dnm-attribute {{#if shut}}shut{{/if}}">
+    <button type="button" data-action="rollScore" data-kind="attribute" data-key="{{key}}" data-tooltip="{{tip}}" {{disabled (or none (not @root.editable))}}>{{label}}</button>
+    <input type="number" name="system.attributes.{{key}}.value" value="{{value}}" {{#if none}}placeholder="{{localize "DNM.Npc.none"}}"{{/if}} min="{{min}}" max="{{max}}" aria-label="{{label}}" data-tooltip="{{valueTip}}" {{disabled (not @root.editable)}}>
+  </div>
+  {{/each}}
+</div>
+<div class="dnm-skills">
+  {{#each skills}}
+  <div>
+    <button type="button" data-action="rollScore" data-kind="skill" data-key="{{key}}" data-tooltip="{{tip}}" {{disabled (or none (not @root.editable))}}>{{label}}</button>
+    <input type="number" name="system.skills.{{key}}.value" value="{{value}}" {{#if none}}placeholder="{{localize "DNM.Npc.none"}}"{{/if}} min="{{min}}" max="{{max}}" aria-label="{{label}}" data-tooltip="{{valueTip}}" {{disabled (not @root.editable)}}>
+  </div>
+  {{/each}}
+</div>

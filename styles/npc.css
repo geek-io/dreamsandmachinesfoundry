@@ -1,0 +1,42 @@
+/* The NPC sheet: the GM's card, in plum. */
+.dnm-kind { flex-wrap: wrap; gap: 0 18px; }
+.dnm-kind label { display: flex; align-items: baseline; gap: 8px; }
+.dnm-kind .dnm-written { flex: none; width: auto; field-sizing: content; }
+.dnm-kind .few { width: 38px; text-align: center; }
+.dnm-reserves small { display: block; font-size: 15px; font-style: italic; margin-top: 3px; }
+.dnm-reserves .dnm-label + .hexes { margin-top: 5px; }
+.dnm-npc .dnm-attribute > input { font-size: 38px !important; }
+.dnm-npc .dnm-hex { --dnm-fill: var(--dnm-line); }
+.dnm-aside { margin: 10px 0 0; padding: 2px 0 2px 12px; border-left: 4px solid var(--dnm-line); font-style: italic; line-height: 1.3; }
+.dnm-npc .dnm-buttons { margin-top: 14px; }
+
+/* A normal NPC has two plates, each with a pair of numbers. */
+.dnm-attributes.dnm-pairs { grid-template-columns: 3fr 2fr; }
+.dnm-pairs .dnm-attribute > button { font-size: 21px !important; text-transform: none; letter-spacing: .02em; white-space: normal; line-height: 1.15; }
+.dnm-pairs .pair { display: grid; grid-template-columns: 1fr 1fr; padding: 5px 20px 3px 0; }
+.dnm-pairs .pair label { display: flex; flex-direction: column-reverse; align-items: center; }
+.dnm-pairs .pair label + label { border-left: 1.5px solid color-mix(in srgb, var(--dnm-line) 45%, transparent); }
+.dnm-pairs .pair input { font-size: 42px; line-height: 1.1; width: 100%; }
+
+/* What it does, in the order the d20 picks it. The number hangs on a torn tag at the side. */
+.dnm-action { position: relative; display: grid; grid-template-columns: 62px 1fr auto; gap: 0 12px; margin-top: 8px; background: var(--dnm-paper-hi); border: 1.5px solid color-mix(in srgb, var(--dnm-line) 55%, transparent); border-left: 0; }
+.dnm-action.plain { grid-template-columns: 1fr auto; border-left: 4px solid var(--dnm-line); padding-left: 10px; }
+.dnm-action > .on { display: grid; place-items: center; min-height: 46px; padding-right: 8px; background: var(--dnm-solid); color: #fff; font-family: var(--dnm-label); font-weight: 700; font-size: 23px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 12.5%, 100% 25%, calc(100% - 7px) 37.5%, 100% 50%, calc(100% - 7px) 62.5%, 100% 75%, calc(100% - 7px) 87.5%, 100% 100%, 0 100%); }
+.dnm-action.picked { border-color: var(--dnm-line); outline: 3px solid var(--dnm-line); outline-offset: 1px; }
+.dnm-action .what { padding: 4px 0 6px; min-width: 0; }
+.dnm-action h4 { font-weight: 400; display: flex; align-items: baseline; gap: 10px; }
+.dnm-action h4 .dnm-link { font-size: 22px; line-height: 1.2; width: auto; white-space: normal; }
+.dnm-action h4 small, .dnm-action .facts { font-family: var(--dnm-label); font-weight: 500; font-size: 16px; }
+.dnm-action .facts { margin: 0; display: flex; flex-wrap: wrap; line-height: 1.25; }
+.dnm-action .facts span + span::before { content: "/"; margin: 0 7px; color: var(--dnm-line); }
+.dnm-action .facts b { font-weight: 700; color: var(--dnm-line); }
+.dnm-action .dnm-text { margin-top: 2px; line-height: 1.3; }
+.dnm-action .dnm-text p { margin: 0; }
+.dnm-action .foot { display: flex; align-items: start; gap: 6px; padding: 7px 8px; }
+
+@container dnm-page (width < 620px) {
+  .dnm-attributes.dnm-pairs { grid-template-columns: 1fr; }
+  .dnm-action { grid-template-columns: 50px 1fr; }
+  .dnm-action.plain { grid-template-columns: 1fr; }
+  .dnm-action .foot { grid-column: 1 / -1; justify-content: end; padding-top: 0; }
+}

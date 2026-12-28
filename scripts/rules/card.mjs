@@ -1,6 +1,6 @@
 /** What a roll's chat card shows and offers, worked out from the saved roll (Player's Guide 72-76, 85, 135). No Foundry globals. */
-import { resolve } from "./dice.mjs?v=0.1.2";
-import { ledger, splitPayment, secondWindCost, saveToGroup } from "./economy.mjs?v=0.1.2";
+import { resolve } from "./dice.mjs?v=0.1.3";
+import { ledger, splitPayment, secondWindCost, saveToGroup } from "./economy.mjs?v=0.1.3";
 
 /** The choices Momentum pays for. `repeat`: more than once. `attack`: attacks only. `won`: the defender who wins a contest. */
 const SPENDS = [
@@ -30,7 +30,9 @@ export function tally(state, { group = 0 } = {}) {
     ? ledger({ momentum: contest ? won : result.momentum, bonusMomentum: contest ? 0 : state.bonusMomentum, spends: state.spends, saved: state.saved })
     : { bonus: 0, own: 0 };
 
-  const purse = { ...left, group: state.npc ? 0 : group };
+  // An NPC on the characters' side shares their Momentum. The GM's NPCs turn theirs into Threat (PG 82, GM 127).
+  const foe = state.npc && !state.allied;
+  const purse = { ...left, group: foe ? 0 : group };
   const count = key => state.spends.filter(s => s.key === key).length;
   const options = !winner ? [] : SPENDS.filter(s => {
     if ( s.attack && !state.attack ) return false;
@@ -56,6 +58,6 @@ export function tally(state, { group = 0 } = {}) {
   return {
     result, left, options, damage, winner, contest,
     complications: Math.max(0, result.complications - (state.boughtOff ?? 0)),
-    canSave: state.npc ? left.own : saveToGroup(left.own, group).saved
+    canSave: foe ? left.own : saveToGroup(left.own, group).saved
   };
 }

@@ -1,0 +1,88 @@
+<div class="dnm-body dnm-scroll">
+{{#if limited}}
+  <section><div class="dnm-text">{{{description}}}</div></section>
+{{else}}
+{{#if on.card}}
+  {{#if pairs}}
+  <div class="dnm-attributes dnm-pairs">
+    {{#each pairs}}
+    <div class="dnm-attribute">
+      <button type="button" data-action="rollPair" data-pair="{{key}}" data-tooltip="{{tip}}" {{disabled (not @root.editable)}}>{{label}}</button>
+      <div class="pair">
+        <label data-tooltip="{{localize "DNM.Npc.pairAttributeTip"}}"><span class="dnm-label">{{localize "DNM.Field.attribute"}}</span><input type="number" name="system.{{path}}.attributeValue" value="{{attribute}}" min="0" max="30" {{disabled (not @root.editable)}}></label>
+        <label data-tooltip="{{localize "DNM.Npc.pairSkillTip"}}"><span class="dnm-label">{{localize "DNM.Field.skill"}}</span><input type="number" name="system.{{path}}.skillValue" value="{{skill}}" min="0" max="20" {{disabled (not @root.editable)}}></label>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  {{> "systems/dreamsandmachines/templates/parts/scores.hbs"}}
+  {{/if}}
+  {{#if groupNote}}<p class="dnm-aside">{{groupNote}}</p>{{/if}}
+  {{#if conditionNote}}<p class="dnm-aside">{{conditionNote}}</p>{{/if}}
+
+  {{#if editable}}<div class="dnm-buttons">
+    {{#if system.actionTable}}<button type="button" data-action="pickAction" data-tooltip="{{localize "DNM.Npc.pickTip"}}"><i class="ra ra-perspective-dice-random" inert></i> {{localize "DNM.Npc.pick"}}</button>{{/if}}
+    <button type="button" data-action="window" data-window="takeHit" data-tooltip="{{localize "DNM.Tip.hit"}}"><i class="ra ra-burst-blob" inert></i> {{localize "DNM.Do.hit"}}</button>
+  </div>{{/if}}
+
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Tip.item.action"}}">{{localize "DNM.Many.action"}}</h3>
+    {{#each actions}}
+    <article class="dnm-action {{#if picked}}picked{{/if}} draggable" data-id="{{id}}" data-item-id="{{id}}">
+      <span class="on" data-tooltip="{{#if range}}{{localize "DNM.Npc.rangeTip"}}{{else}}{{localize "DNM.Npc.noRangeTip"}}{{/if}}">{{#if range}}{{range}}{{else}}&ndash;{{/if}}</span>
+      <div class="what">
+        <h4><button type="button" class="dnm-link" data-action="openItem" data-tooltip="{{localize "DNM.Sheet.open"}}">{{name}}</button></h4>
+        <p class="facts">{{#if test}}<span data-tooltip="{{localize "DNM.Npc.testTip"}}">{{test}}</span>{{/if}}{{#each damage}}<span data-tooltip="{{localize "DNM.Tip.damage"}}"><b>{{text}}</b></span>{{/each}}{{#each qualities}}<span data-tooltip="{{tip}}">{{name}}</span>{{/each}}{{#if cost}}<span data-tooltip="{{localize "DNM.FieldTip.costThreat"}}">{{localize "DNM.Fact.threat" n=cost}}</span>{{/if}}</p>
+        {{#if text}}<div class="dnm-text">{{{text}}}</div>{{/if}}
+      </div>
+      <div class="foot">
+        {{#if @root.editable}}
+        {{#if rollable}}<button type="button" data-action="useItem" data-tooltip="{{localize "DNM.Tip.attack"}}"><i class="ra ra-perspective-dice-random" inert></i> {{localize "DNM.Npc.roll"}}</button>
+        {{else}}<button type="button" data-action="useFeature" data-tooltip="{{localize "DNM.Npc.useTip"}}"><i class="ra ra-lightning-bolt" inert></i> {{localize "DNM.Npc.use"}}</button>{{/if}}
+        <button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>
+        {{/if}}
+      </div>
+    </article>
+    {{else}}<p class="dnm-empty">{{localize "DNM.Npc.noActions"}}</p>{{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="action" data-tooltip="{{localize "DNM.Npc.addAction"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.action"}}</button>{{/if}}
+  </section>
+
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Tip.item.ability"}}">{{localize "DNM.Many.ability"}}</h3>
+    {{#each abilities}}
+    <article class="dnm-action plain draggable" data-id="{{id}}" data-item-id="{{id}}">
+      <div class="what">
+        <h4><button type="button" class="dnm-link" data-action="openItem" data-tooltip="{{localize "DNM.Sheet.open"}}">{{name}}</button> {{#if facts}}<small data-tooltip="{{localize "DNM.Npc.costTip"}}">{{facts}}</small>{{/if}}</h4>
+        {{#if text}}<div class="dnm-text">{{{text}}}</div>{{/if}}
+      </div>
+      <div class="foot">{{#if @root.editable}}<button type="button" data-action="useFeature" data-tooltip="{{localize "DNM.Npc.useTip"}}"><i class="ra ra-lightning-bolt" inert></i> {{localize "DNM.Npc.use"}}</button>
+        <button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}</div>
+    </article>
+    {{else}}<p class="dnm-empty">{{localize "DNM.Npc.noAbilities"}}</p>{{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="ability" data-tooltip="{{localize "DNM.Npc.addAbility"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.ability"}}</button>{{/if}}
+  </section>
+
+  {{> "systems/dreamsandmachines/templates/parts/truths.hbs"}}
+
+  {{> "systems/dreamsandmachines/templates/parts/injuries.hbs"}}
+
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Npc.kitTip"}}">{{localize "DNM.Npc.kit"}}</h3>
+    {{#if cards}}<div class="dnm-cards">{{#each cards}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}</div>{{/if}}
+    {{#each gear}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="weapon" data-tooltip="{{localize "DNM.Tip.addWeapon"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.weapon"}}</button>
+    <button type="button" class="dnm-add" data-action="addItem" data-type="armor" data-tooltip="{{localize "DNM.Tip.addArmor"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.armor"}}</button>
+    <button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>{{/if}}
+  </section>
+{{/if}}
+
+{{#if on.details}}
+  {{> "systems/dreamsandmachines/templates/parts/fields.hbs"}}
+  <section><h3 data-tooltip="{{localize "DNM.FieldTip.description"}}">{{localize "DNM.Field.description"}}</h3>
+    <div class="dnm-text">{{#if editable}}<prose-mirror name="system.description" value="{{system.description}}" toggled>{{{description}}}</prose-mirror>{{else}}{{{description}}}{{/if}}</div></section>
+  {{#if isGM}}<section class="dnm-gm"><h3 data-tooltip="{{localize "DNM.Tip.gmNotes"}}">{{localize "DNM.Field.gmNotes"}}</h3>
+    <div class="dnm-text"><prose-mirror name="system.gmNotes" value="{{system.gmNotes}}" toggled>{{{gmNotes}}}</prose-mirror></div></section>{{/if}}
+{{/if}}
+{{/if}}
+</div>

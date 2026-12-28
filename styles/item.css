@@ -1,4 +1,4 @@
-/* Item sheets, and the plain NPC, vehicle and settlement sheets. */
+/* Item sheets, and the plain settlement sheet. */
 .dnm-sheet { display: flex; flex-direction: column; min-height: 0; height: 100%; }
 .dnm-scroll { overflow-y: auto; flex: 1; min-height: 0; padding-right: 8px; }
 .dnm-itemhead { display: flex; align-items: center; gap: 14px; padding: 2px 0 10px; border-bottom: 2px solid var(--dnm-line); }

@@ -7,7 +7,7 @@
     {{#if canRoll}}<button type="button" class="dnm-icon" data-action="useItem" data-tooltip="{{localize "DNM.Tip.useTool"}}" aria-label="{{localize "DNM.Tip.useTool"}}"><i class="ra ra-perspective-dice-random" inert></i></button>{{/if}}
     {{#if powered}}<button type="button" class="dnm-icon {{#if charged}}lit{{/if}}" data-action="charge" data-tooltip="{{localize "DNM.Tip.charge"}}" aria-label="{{localize "DNM.Tip.charge"}}"><i class="ra {{#if charged}}ra-battery-100{{else}}ra-battery-0{{/if}}" inert></i></button>{{/if}}
     {{#if stock}}
-    <button type="button" class="dnm-icon {{#if equipped}}lit{{/if}}" data-action="equip" aria-pressed="{{equipped}}" data-tooltip="{{localize "DNM.Tip.equip"}}" aria-label="{{localize "DNM.Tip.equip"}}"><i class="ra ra-hand" inert></i></button>
+    {{#unless @root.mends}}<button type="button" class="dnm-icon {{#if equipped}}lit{{/if}}" data-action="equip" aria-pressed="{{equipped}}" data-tooltip="{{localize "DNM.Tip.equip"}}" aria-label="{{localize "DNM.Tip.equip"}}"><i class="ra ra-hand" inert></i></button>{{/unless}}
     <button type="button" class="dnm-icon" data-action="quantity" data-delta="-1" data-tooltip="{{localize "DNM.Tip.less"}}" aria-label="{{localize "DNM.Tip.less"}}">&minus;</button>
     <b data-tooltip="{{localize "DNM.Tip.quantity"}}">{{quantity}}</b>
     <button type="button" class="dnm-icon" data-action="quantity" data-delta="1" data-tooltip="{{localize "DNM.Tip.more"}}" aria-label="{{localize "DNM.Tip.more"}}">+</button>

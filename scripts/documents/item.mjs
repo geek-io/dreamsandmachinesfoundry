@@ -1,4 +1,4 @@
-import { iconFor } from "../config.mjs?v=0.1.2";
+import { iconFor } from "../config.mjs?v=0.1.3";
 
 export class DnmItem extends Item {
   /** @inheritDoc */
@@ -18,6 +18,12 @@ export class DnmItem extends Item {
 
   /** Does it carry this quality? */
   hasQuality(key) { return !!this.system.qualities?.some(q => q.key === key); }
+
+  /** An action with nothing to roll, such as a retreat, is only announced. */
+  get rollable() {
+    const { damage, attribute, skill } = this.system;
+    return !!(damage?.length || attribute || skill);
+  }
 
   /** A powered item that is flat cannot be used at all until it recharges (PG 134). */
   get usable() {

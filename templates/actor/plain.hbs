@@ -5,10 +5,6 @@
       <span class="dnm-label" data-tooltip="{{tip}}">{{typeLabel}}</span>
       <input class="dnm-name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize "DNM.Tip.actorName"}}" data-tooltip="{{localize "DNM.Tip.actorName"}}" {{disabled (not editable)}}>
     </div>
-    {{#if editable}}<div class="dnm-buttons">
-      {{#if canRoll}}<button type="button" data-action="roll" data-tooltip="{{localize "DNM.Tip.rollAny"}}"><i class="ra ra-perspective-dice-random" inert></i> {{localize "DNM.Do.roll"}}</button>{{/if}}
-      {{#if canBeHit}}<button type="button" data-action="hit" data-tooltip="{{localize "DNM.Tip.hit"}}"><i class="ra ra-burst-blob" inert></i> {{localize "DNM.Do.hit"}}</button>{{/if}}
-    </div>{{/if}}
   </header>
   <div class="dnm-scroll">
     {{> "systems/dreamsandmachines/templates/parts/fields.hbs"}}
@@ -19,7 +15,6 @@
       <div class="dnm-itemrow">
         <img src="{{i.img}}" alt="">
         <button type="button" class="dnm-link" data-action="openItem" data-id="{{i.id}}" data-tooltip="{{localize "DNM.Sheet.open"}}">{{i.name}}</button>
-        {{#if i.usable}}<button type="button" class="dnm-icon" data-action="useItem" data-id="{{i.id}}" data-tooltip="{{localize "DNM.Tip.attack"}}" aria-label="{{localize "DNM.Tip.attack"}}"><i class="ra ra-perspective-dice-random" inert></i></button>{{/if}}
         {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="deleteItem" data-id="{{i.id}}" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
       </div>
       {{/each}}

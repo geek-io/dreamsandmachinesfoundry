@@ -1,10 +1,11 @@
 /** The sheet's smaller windows: resting, being hit, Adrenaline Rush, Supply, growth, and the GM's session and scene buttons. */
-import { SYSTEM_ID, RESTS, EXHAUSTION } from "../config.mjs?v=0.1.2";
-import { Pools } from "../pools.mjs?v=0.1.2";
-import { restSpirit, shareLimit } from "../rules/harm.mjs?v=0.1.2";
-import { MOMENTUM_MAX, startingThreat, supplyRefill } from "../rules/economy.mjs?v=0.1.2";
-import { addGrowth, growthOptions } from "../rules/creation.mjs?v=0.1.2";
-import { ask, esc, formValues, loc, party, warn } from "../util.mjs?v=0.1.2";
+import { SYSTEM_ID, RESTS, EXHAUSTION } from "../config.mjs?v=0.1.3";
+import { Pools } from "../pools.mjs?v=0.1.3";
+import { WRECK, repairDifficulty } from "../rules/vehicle.mjs?v=0.1.3";
+import { restSpirit, shareLimit } from "../rules/harm.mjs?v=0.1.3";
+import { MOMENTUM_MAX, startingThreat, supplyRefill } from "../rules/economy.mjs?v=0.1.3";
+import { addGrowth, growthOptions } from "../rules/creation.mjs?v=0.1.3";
+import { ask, esc, formValues, loc, party, warn } from "../util.mjs?v=0.1.3";
 
 /* One row of a form: a label, its field and one tooltip for both. */
 const row = (key, field, cls = "") => `<label class="dnm-row ${cls}" data-tooltip="${esc(loc(`${key}Tip`))}"><span>${esc(loc(key))}</span>${field}</label>`;
@@ -52,25 +53,31 @@ export async function takeHit(actor, hit = null) {
     });
     if ( !hit ) return;
   }
-  const name = hit.injury || loc("Injury.unnamed"), count = Math.max(1, hit.count || 1), npc = actor.type !== "character";
+  const name = hit.injury || loc("Injury.unnamed"), count = Math.max(1, hit.count || 1);
   for ( let i = 1; i <= count; i++ ) {
-    const cost = actor.avoidCost(hit.rating, hit.breaker), have = npc ? Pools.threat : actor.system.spirit.value;
-    const armor = npc ? null : actor.items.find(x => (x.type === "armor") && x.system.equipped && !x.system.sacrificed);
-    const buttons = [{ action: "take", label: loc("Hit.take"), tip: loc("Hit.takeTip"), icon: "ra ra-broken-bone" }];
-    if ( have >= cost ) buttons.unshift({ action: "pay", label: loc(npc ? "Hit.payThreat" : "Hit.pay", { n: cost }), tip: loc("Hit.payTip"), icon: "ra ra-player-dodge", default: true });
-    else if ( !npc && have ) buttons.unshift({ action: "delay", label: loc("Hit.delay", { n: have }), tip: loc("Hit.delayTip"), icon: "ra ra-hourglass", default: true });
+    const cost = actor.avoidCost(hit.rating, hit.breaker), means = actor.avoidMeans(cost), { kind, have } = means;
+    const armor = actor.type !== "character" ? null : actor.items.find(x => (x.type === "armor") && x.system.equipped && !x.system.sacrificed);
+    const buttons = [{ action: "take", label: loc("Hit.take"), tip: loc(kind === "spirit" ? "Hit.takeTip" : "Hit.takeOtherTip"), icon: "ra ra-broken-bone" }];
+    if ( means.can ) buttons.unshift({ action: "pay", label: loc(`Hit.payBy.${kind}`, { n: cost }), tip: loc("Hit.payTip"), icon: "ra ra-player-dodge", default: true });
+    else if ( (kind === "spirit") && have ) buttons.unshift({ action: "delay", label: loc("Hit.delay", { n: have }), tip: loc("Hit.delayTip"), icon: "ra ra-hourglass", default: true });
     if ( armor ) buttons.push({ action: "armor", label: loc("Hit.armor", { name: armor.name }), tip: loc("Hit.armorTip"), icon: "ra ra-broken-shield" });
     const p = actor.protection;
     const answer = await ask({
       title: loc("Hit.title", { name: actor.name }), width: 460,
-      content: `<p class="dnm-lead">${esc(name)} ${hit.rating}${count > 1 ? ` <small>${esc(loc("Hit.of", { i, count }))}</small>` : ""}</p>${line(npc ? "Hit.explainNpc" : "Hit.explain", { cost, have, protection: hit.breaker ? p.breaker : p.value })}`,
+      content: `<p class="dnm-lead">${esc(name)} ${hit.rating}${count > 1 ? ` <small>${esc(loc("Hit.of", { i, count }))}</small>` : ""}</p>${line(`Hit.explainBy.${kind}`, { cost, have, protection: hit.breaker ? p.breaker : p.value, pilot: means.pilot?.name ?? loc("Vehicle.nobody") })}`,
       buttons
     });
     if ( !answer ) return;
-    if ( answer === "take" ) { await actor.takeInjury({ name, rating: hit.rating, nonLethal: !!hit.nonLethal }); await actor.report("Hit.took", { injury: name, rating: hit.rating }); }
+    if ( answer === "take" ) {
+      const group = actor.hasPairs && (actor.system.group.size > 1), standing = !actor.system.defeated;
+      await actor.takeInjury({ name, rating: hit.rating, nonLethal: !!hit.nonLethal });
+      const down = (actor.type === "vehicle") && standing && actor.system.defeated;
+      await actor.report(group ? "Hit.lostOne" : "Hit.took", { injury: name, rating: hit.rating, left: actor.system.group?.size }, down ? "Vehicle.wrecked" : null);
+      if ( down ) { await shakeCrew(actor); return; }
+    }
     if ( answer === "pay" ) {
-      if ( npc ? !(await Pools.change({ threat: -cost })) : !(await actor.spendSpirit(cost)) ) return;
-      await actor.report(npc ? "Hit.paidThreat" : "Hit.paid", { injury: name, n: cost });
+      if ( !(await actor.payToAvoid(cost)) ) return;
+      await actor.report(`Hit.paidBy.${kind}`, { injury: name, n: cost });
     }
     if ( answer === "delay" ) {
       if ( !(await actor.spendSpirit(have)) ) return;
@@ -83,6 +90,36 @@ export async function takeHit(actor, hit = null) {
       await actor.report("Hit.lostArmor", { injury: name, armor: armor.name });
     }
   }
+}
+
+/** Everyone aboard a wrecked vehicle is hurt with it (PG 174). */
+async function shakeCrew(vehicle) {
+  for ( const { uuid } of vehicle.system.crew ) {
+    const actor = await fromUuid(uuid);
+    if ( actor?.isOwner ) await takeHit(actor, { injury: loc("Vehicle.shaken"), ...WRECK });
+  }
+}
+
+/** Mending one of a vehicle's injuries: Insight and Operate, and Supply equal to its Tech Level (PG 175). The one who mends pays and rolls. */
+export async function repair(vehicle, mender, roll) {
+  const need = vehicle.system.stock.techLevel, pays = mender.type === "character", difficulty = repairDifficulty(vehicle.system.qualities);
+  if ( pays && (mender.system.supply.value < need) ) return warn("Vehicle.noSupply", { name: mender.name, need, have: mender.system.supply.value });
+  const go = await ask({
+    title: loc("Vehicle.repairTitle", { name: vehicle.name }), content: line(pays ? "Vehicle.repairText" : "Vehicle.repairFree", { name: mender.name, need, difficulty }),
+    buttons: [{ action: "yes", label: loc("Vehicle.repairDo"), tip: loc("Vehicle.repairDoTip"), icon: "ra ra-wrench", default: true }]
+  });
+  if ( !go ) return null;
+  if ( pays && need ) await mender.update({ "system.supply.value": mender.system.supply.value - need });
+  return roll(mender, { attribute: "insight", skill: "operate", difficulty, note: loc("Vehicle.repairNote", { name: vehicle.name }) });
+}
+
+/** How far it came decides how hard it rams (PG 174). */
+export async function ram(vehicle) {
+  const data = await ask({
+    title: loc("Vehicle.ramTitle", { name: vehicle.name }), content: `${line("Vehicle.ramText")}${number("Vehicle.zones", "zones", vehicle.system.speed, { min: 1, max: 20, focus: true })}`,
+    buttons: [submit("Vehicle.ramDo", "ra ra-crush")]
+  });
+  return data ? Math.max(1, Number(data.zones) || 1) : null;
 }
 
 /** Spirit now, trouble later (PG 77, 82). */
@@ -214,7 +251,7 @@ export async function startSession() {
 
 /** Everything the end of a scene changes, shown first and then done at once (PG 76, 87, 133). */
 export async function endScene() {
-  const cast = game.actors.filter(a => ["character", "npc"].includes(a.type));
+  const cast = game.actors.filter(a => ["character", "npc", "vehicle"].includes(a.type));
   const plan = [];
   if ( Pools.momentum ) plan.push([loc("EndScene.momentum"), () => Pools.change({ momentum: -1 })]);
   const scene = Pools.truths, lasting = scene.filter(t => !t.temporary);
@@ -231,7 +268,7 @@ export async function endScene() {
     }]);
     if ( gone.length ) plan.push([loc("EndScene.gone", { ...who, items: gone.map(i => i.name).join(", ") }), () => actor.deleteEmbeddedDocuments("Item", gone.map(i => i.id))]);
     if ( truths.length < actor.system.truths.length ) updates["system.truths"] = truths;
-    if ( actor.system.defeated ) { updates["system.defeated"] = false; plan.push([loc("EndScene.defeated", who), null]); }
+    if ( (actor.type === "character") && actor.system.defeated ) { updates["system.defeated"] = false; plan.push([loc("EndScene.defeated", who), null]); }
     if ( actor.getFlag(SYSTEM_ID, "adrenaline") ) updates[`flags.${SYSTEM_ID}.adrenaline`] = false;
     if ( !foundry.utils.isEmpty(updates) ) plan.push([updates["system.truths"] ? loc("EndScene.ownTruths", who) : null, () => actor.update(updates)]);
   }
