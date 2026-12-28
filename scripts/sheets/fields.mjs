@@ -1,10 +1,10 @@
 /**
- * The fields each item type shows, and the plain sheets of the actor types whose own sheets come later.
+ * The fields each item type shows, and the fields the actor sheets lay out the same way.
  * A field is {path, kind}. Its label and tooltip are DNM.Field.<key> and DNM.FieldTip.<key>; the key is the last part of the
  * path unless `key` says otherwise.
  */
-import * as C from "../config.mjs?v=0.1.2";
-import { choices, loc } from "../util.mjs?v=0.1.2";
+import * as C from "../config.mjs?v=0.1.3";
+import { choices, loc } from "../util.mjs?v=0.1.3";
 
 const num = (path, key, extra) => ({ path, kind: "number", key, ...extra });
 const txt = (path, key, extra) => ({ path, kind: "text", key, ...extra });
@@ -73,16 +73,13 @@ export const ITEM_FIELDS = {
 };
 
 export const ACTOR_FIELDS = {
+  // What the NPC and vehicle sheets do not show on their first page.
   npc: [
-    { fields: [sel("tier", C.TIERS, "Tier"), sel("role", C.NPC_ROLES, "Role"), num("injuriesToDefeat.value", "injuriesTaken"), num("injuriesToDefeat.max", "injuriesMax"), num("protection.value", "protection"), num("protection.breaker", "protectionBreaker"),
-      num("personalThreat.value", "personalThreat"), num("personalThreat.max", "personalThreatMax"), num("group.size", "groupSize")] },
-    { title: "npcNumbers", fields: [sel("primary.attribute", C.ATTRIBUTES, "Attribute", "primaryAttribute"), num("primary.attributeValue", "primaryAttributeValue"), sel("primary.skill", C.SKILLS, "Skill", "primarySkill"), num("primary.skillValue", "primarySkillValue"),
-      num("default.attributeValue", "defaultAttribute"), num("default.skillValue", "defaultSkill"), keyed("attributes", C.ATTRIBUTES, "Attribute", "ownAttributes", ".value"), keyed("skills", C.SKILLS, "Skill", "ownSkills", ".value")] },
-    TRUTHS],
+    { title: "npcBase", fields: [num("injuriesToDefeat.max", "injuriesMax"), num("personalThreat.max", "personalThreatMax"), num("protection.value", "protection"), num("protection.breaker", "protectionBreaker"), txt("group.leader", "groupLeader"), txt("injuriesToDefeat.note", "injuriesNote", { wide: true })] },
+    { title: "price", fields: [num("price.coin", "coin"), num("price.scards", "scards"), num("price.rarity", "rarity")] }],
   vehicle: [
-    { fields: [num("speed"), num("scale"), num("passengers"), num("drawnBy"), num("protection.value", "protection"), num("protection.breaker", "protectionBreaker"), sel("cover.type", C.COVER, "Cover", "cover"), num("cover.value", "coverValue"),
-      num("stock.techLevel"), num("stock.coin"), num("stock.rarity")] },
-    { title: "qualities", fields: [quals("vehicle")] }, TRUTHS],
+    { title: "qualities", fields: [quals("vehicle")] },
+    { title: "price", fields: [num("stock.techLevel"), num("stock.coin"), num("stock.scards"), num("stock.rarity"), num("drawnBy")] }],
   settlement: [
     { fields: [sel("tier", ["outpost", "village"], "SettlementTier", "settlementTier"), num("techLevel", "structureTech"), num("spirit.value", "settlementSpiritNow"), num("spirit.max", "settlementSpiritMax"), num("rp.value", "rpNow"), num("rp.max", "rpMax"), words("issues")] },
     GOALS, TRUTHS]

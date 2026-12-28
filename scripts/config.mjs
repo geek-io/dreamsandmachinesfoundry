@@ -1,7 +1,7 @@
 /** Lists the whole system reads. No Foundry globals: tests and the importer use this file too. */
 
 export const SYSTEM_ID = "dreamsandmachines";
-export const VERSION = "0.1.2";
+export const VERSION = "0.1.3";
 
 export const ATTRIBUTES = ["might", "quickness", "insight", "resolve"];
 export const SKILLS = ["move", "fight", "sneak", "talk", "operate", "study", "survive"];
@@ -14,6 +14,7 @@ export const CATEGORIES = ["handmade", "domestic", "commercial", "industrial", "
 export const GEAR_KINDS = ["tool", "consumable", "attachment", "rig", "implant", "saddle", "knowledge", "service", "other"];
 export const TIERS = ["normal", "major", "waker"];
 export const NPC_ROLES = ["enemy", "ally", "mount", "companion", "resident"];
+export const SEATS = ["pilot", "gunner", "passenger"];
 export const COVER = ["enclosed", "exposed", "covered", "concealed"];
 export const WAKER = {
   size: ["small", "medium", "large"],
@@ -50,7 +51,7 @@ export const ICONS = {
 export const iconFor = type => `systems/${SYSTEM_ID}/assets/icons/${ICONS[type]}.svg`;
 
 export const DNM = {
-  ATTRIBUTES, SKILLS, RESTS, RECHARGES, EXHAUSTION, TRUTH_KINDS, TRUTH_EFFECTS, CATEGORIES, GEAR_KINDS, TIERS, NPC_ROLES, COVER, WAKER,
+  ATTRIBUTES, SKILLS, RESTS, RECHARGES, EXHAUSTION, TRUTH_KINDS, TRUTH_EFFECTS, CATEGORIES, GEAR_KINDS, TIERS, NPC_ROLES, SEATS, COVER, WAKER,
   BOND_KINDS, DEPARTED, DAMAGE_MODES, ARCHETYPE_TIERS, TALENT_GROUPS, SUPPLY_KINDS, BOOKS, RULE_KEYS, QUALITIES, ICONS,
   weaponQualities: QUALITIES.weapon, armorQualities: QUALITIES.armor, vehicleQualities: QUALITIES.vehicle
 };

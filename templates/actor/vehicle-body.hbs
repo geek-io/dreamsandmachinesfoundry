@@ -1,0 +1,63 @@
+<div class="dnm-body dnm-scroll">
+{{#if limited}}
+  <section><div class="dnm-text">{{{description}}}</div></section>
+{{else}}
+{{#if on.vehicle}}
+  <div class="dnm-attributes dnm-plates">
+    <label class="dnm-attribute" data-tooltip="{{localize "DNM.FieldTip.speed"}}"><span class="plate">{{localize "DNM.Field.speed"}}</span><input type="number" name="system.speed" value="{{src.speed}}" min="0" {{disabled (not editable)}}></label>
+    <label class="dnm-attribute" data-tooltip="{{localize "DNM.Vehicle.scaleTip"}}"><span class="plate">{{localize "DNM.Field.scale"}}</span><input type="number" name="system.scale" value="{{src.scale}}" min="0" {{disabled (not editable)}}></label>
+    <div class="dnm-attribute">
+      <span class="plate" data-tooltip="{{localize "DNM.Vehicle.protectionTip"}}">{{localize "DNM.Field.protection"}}</span>
+      <div class="twin"><input type="number" name="system.protection.value" value="{{src.protection.value}}" min="0" aria-label="{{localize "DNM.Field.protection"}}" data-tooltip="{{localize "DNM.Vehicle.protectionTip"}}" {{disabled (not editable)}}><i>/</i><input type="number" name="system.protection.breaker" value="{{src.protection.breaker}}" min="0" aria-label="{{localize "DNM.Field.protectionBreaker"}}" data-tooltip="{{localize "DNM.FieldTip.protectionBreaker"}}" {{disabled (not editable)}}></div>
+    </div>
+    <div class="dnm-attribute">
+      <span class="plate" data-tooltip="{{localize "DNM.FieldTip.cover"}}">{{localize "DNM.Field.cover"}}</span>
+      <div class="twin cover"><select name="system.cover.type" aria-label="{{localize "DNM.Field.cover"}}" data-tooltip="{{localize "DNM.FieldTip.cover"}}" {{disabled (not editable)}}>{{selectOptions choices.covers selected=src.cover.type}}</select>{{#if hasCover}}<input type="number" name="system.cover.value" value="{{src.cover.value}}" min="0" aria-label="{{localize "DNM.Field.coverValue"}}" data-tooltip="{{localize "DNM.FieldTip.coverValue"}}" {{disabled (not editable)}}>{{/if}}</div>
+    </div>
+    <label class="dnm-attribute" data-tooltip="{{localize "DNM.FieldTip.passengers"}}"><span class="plate">{{localize "DNM.Field.passengers"}}</span><input type="number" name="system.passengers" value="{{src.passengers}}" min="0" {{disabled (not editable)}}></label>
+  </div>
+
+  {{#if (or editable mayDrive)}}<div class="dnm-buttons">
+    <button type="button" data-action="drive" data-tooltip="{{localize "DNM.Vehicle.driveTip"}}"><i class="ra ra-cog-wheel" inert></i> {{localize "DNM.Vehicle.drive"}}</button>
+    <button type="button" data-action="ram" data-tooltip="{{localize "DNM.Vehicle.ramTip"}}"><i class="ra ra-crush" inert></i> {{localize "DNM.Vehicle.ramDo"}}</button>
+    {{#if editable}}<button type="button" data-action="window" data-window="takeHit" data-tooltip="{{localize "DNM.Vehicle.hitTip"}}"><i class="ra ra-burst-blob" inert></i> {{localize "DNM.Do.hit"}}</button>{{/if}}
+  </div>{{/if}}
+
+  <section class="dnm-lines">
+    <h3 data-tooltip="{{localize "DNM.Vehicle.crewTip"}}">{{localize "DNM.Vehicle.crew"}} <small class="{{#if crowded}}over{{/if}}">{{aboard}}</small></h3>
+    {{#each crew as |c|}}
+    <div class="dnm-ruled seat">
+      <select class="dnm-label" name="system.crew.{{c.index}}.role" aria-label="{{localize "DNM.Vehicle.seatTip"}}" data-tooltip="{{localize "DNM.Vehicle.seatTip"}}" {{disabled (not @root.editable)}}>{{selectOptions @root.choices.seats selected=c.role}}</select>
+      {{#if c.img}}<img src="{{c.img}}" alt="">{{/if}}
+      <button type="button" class="dnm-written" data-action="openActor" data-uuid="{{c.uuid}}" data-tooltip="{{localize "DNM.Tip.openBond"}}">{{c.name}}</button>
+      {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="removeEntry" data-path="crew" data-index="{{c.index}}" data-tooltip="{{localize "DNM.Vehicle.leaveTip"}}" aria-label="{{localize "DNM.Vehicle.leaveTip"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
+    </div>
+    {{else}}<p class="dnm-empty">{{localize "DNM.Vehicle.noCrew"}}</p>{{/each}}
+  </section>
+
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Vehicle.mountedTip"}}">{{localize "DNM.Vehicle.mounted"}}</h3>
+    {{#if cards}}<div class="dnm-cards">{{#each cards}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}</div>{{else}}<p class="dnm-empty">{{localize "DNM.Vehicle.noWeapons"}}</p>{{/if}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="weapon" data-tooltip="{{localize "DNM.Tip.addWeapon"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.weapon"}}</button>{{/if}}
+  </section>
+
+  {{> "systems/dreamsandmachines/templates/parts/injuries.hbs"}}
+
+  {{> "systems/dreamsandmachines/templates/parts/truths.hbs"}}
+
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Vehicle.cargoTip"}}">{{localize "DNM.Vehicle.cargo"}}</h3>
+    {{#each gear}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Vehicle.noCargo"}}</p>{{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>{{/if}}
+  </section>
+{{/if}}
+
+{{#if on.details}}
+  {{> "systems/dreamsandmachines/templates/parts/fields.hbs"}}
+  <section><h3 data-tooltip="{{localize "DNM.FieldTip.description"}}">{{localize "DNM.Field.description"}}</h3>
+    <div class="dnm-text">{{#if editable}}<prose-mirror name="system.description" value="{{system.description}}" toggled>{{{description}}}</prose-mirror>{{else}}{{{description}}}{{/if}}</div></section>
+  {{#if isGM}}<section class="dnm-gm"><h3 data-tooltip="{{localize "DNM.Tip.gmNotes"}}">{{localize "DNM.Field.gmNotes"}}</h3>
+    <div class="dnm-text"><prose-mirror name="system.gmNotes" value="{{system.gmNotes}}" toggled>{{{gmNotes}}}</prose-mirror></div></section>{{/if}}
+{{/if}}
+{{/if}}
+</div>

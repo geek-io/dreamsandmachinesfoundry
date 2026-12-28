@@ -1,10 +1,10 @@
 /** Momentum, Threat and the scene's truths, always in view. Drag it by its top edge. */
-import { SYSTEM_ID } from "../config.mjs?v=0.1.2";
-import { Pools } from "../pools.mjs?v=0.1.2";
-import { MOMENTUM_MAX } from "../rules/economy.mjs?v=0.1.2";
-import { loc, template } from "../util.mjs?v=0.1.2";
-import { callForTest, askTruth, openRoll } from "../rolls.mjs?v=0.1.2";
-import { endScene, startSession } from "./dialogs.mjs?v=0.1.2";
+import { SYSTEM_ID } from "../config.mjs?v=0.1.3";
+import { Pools } from "../pools.mjs?v=0.1.3";
+import { MOMENTUM_MAX } from "../rules/economy.mjs?v=0.1.3";
+import { loc, template } from "../util.mjs?v=0.1.3";
+import { callForTest, askTruth, openRoll } from "../rolls.mjs?v=0.1.3";
+import { endScene, startSession } from "./dialogs.mjs?v=0.1.3";
 
 let box = null;
 

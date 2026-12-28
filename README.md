@@ -1,6 +1,6 @@
 # Dreams and Machines for Foundry VTT
 
-A Foundry VTT v14 game system for *Dreams and Machines*, starting from the Player's Guide with a playable character sheet and the 2d20 rules.
+A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for characters, NPCs, Wakers and vehicles and the 2d20 rules from the Player's Guide and the Gamemaster's Guide.
 
 - System by: Modiphius Entertainment
 - Built off of [Dreams and Machines](https://www.dreamsandmachines.com) published by Modiphius Entertainment
@@ -11,6 +11,23 @@ A Foundry VTT v14 game system for *Dreams and Machines*, starting from the Playe
 
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
+
+# v 0.1.3
+
+- NPCs have their own sheet, in the GM's plum, with everything needed at the table on one page. Vehicles have theirs too. Both come in light and dark.
+- Normal NPCs show two pairs of numbers, one for what they are good at and one for anything else. Click a pair to roll with it.
+- Change a normal NPC to Major or Waker and it gets all four attributes, all seven skills, Personal Threat and more injuries to start from. Empty a number to make it N/A.
+- Roll for an action: the GM rolls a d20 in secret, and the action it picks lights up on the sheet, ready to roll.
+- NPCs pay with their Personal Threat first and the GM's Threat after that. NPCs on the characters' side add to Threat instead.
+- Groups act together: the others roll helper dice, a group is harder to hit, and each injury takes one of them out.
+- A Waker's condition (damaged, decrepit, intact or sheltered) changes its numbers by itself.
+- Vehicles: drop characters or NPCs on the sheet to put them aboard, then choose who drives and who shoots. The roll window ticks what makes it harder, such as injuries, Cumbersome, or driving and shooting at once.
+- Drive, Ram, fire mounted weapons, take hits and repair from the vehicle sheet. Resilient points pay for a hit before the pilot does, and a wreck hurts everyone aboard.
+- A player at the wheel or the guns can use those buttons with only Observer permission on the vehicle. Ammunition and charge are counted by themselves only when the player owns it.
+- Someone with Limited permission sees only the picture, the name and the description of an NPC or a vehicle.
+- People who may only look at a character sheet can now turn its pages.
+- Major NPCs made in 0.1.2: an attribute or skill left empty now means N/A, so fill in the ones they should have.
+- Settlements keep their plain sheet for now.
 
 # v 0.1.2
 

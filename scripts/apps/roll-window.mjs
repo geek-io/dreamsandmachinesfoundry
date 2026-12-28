@@ -1,11 +1,13 @@
 /** The window before the dice: everything that goes into a test, with a running summary (Player's Guide 62-74). */
-import { ATTRIBUTES, SKILLS } from "../config.mjs?v=0.1.2";
-import { choices, loc, party, template } from "../util.mjs?v=0.1.2";
-import { compose, performRoll } from "../rolls.mjs?v=0.1.2";
-import { Pools } from "../pools.mjs?v=0.1.2";
+import { ATTRIBUTES, SKILLS } from "../config.mjs?v=0.1.3";
+import { choices, loc, party, template } from "../util.mjs?v=0.1.3";
+import { compose, itemOf, pairName, performRoll } from "../rolls.mjs?v=0.1.3";
+import { groupDefense } from "../rules/npc.mjs?v=0.1.3";
+import { handling } from "../rules/vehicle.mjs?v=0.1.3";
+import { Pools } from "../pools.mjs?v=0.1.3";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const LIMITS = { difficulty: [0, 9], range: [1, 5], extraMomentum: [0, 9] };
+const LIMITS = { difficulty: [0, 9], range: [1, 5], extraMomentum: [0, 9], group: [0, 99] };
 
 export class RollWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   /** The attribute last rolled with each skill, and the other way round, for each actor. */
@@ -16,7 +18,7 @@ export class RollWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     position: { width: 480, height: "auto" }, window: { resizable: true, icon: "ra ra-perspective-dice-random", contentClasses: ["dnm-roll-body"] },
     form: { handler: RollWindow.#onForm, submitOnChange: true, closeOnSubmit: false },
     actions: {
-      pick: RollWindow.#onPick, step: RollWindow.#onStep, buy: RollWindow.#onBuy, truth: RollWindow.#onTruth, mode: RollWindow.#onMode,
+      pair: RollWindow.#onPair, pick: RollWindow.#onPick, step: RollWindow.#onStep, buy: RollWindow.#onBuy, truth: RollWindow.#onTruth, mode: RollWindow.#onMode,
       addHelper: RollWindow.#onAddHelper, removeHelper: RollWindow.#onRemoveHelper, roll: RollWindow.#onRoll
     }
   };
@@ -30,15 +32,48 @@ export class RollWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const skill = test.skill ?? pair.skillFor?.[test.attribute] ?? pair.skill ?? "move";
     this.test = {
       difficulty: 1, range: 1, bought: 0, itemId: "", damageIndex: 0, discharge: false, trained: false, unbraced: false,
-      truths: {}, talents: {}, helpers: [], extraMomentum: 0, mode: "test", hidden: false, isFollowUp: false, contestOf: null, note: "",
+      truths: {}, talents: {}, helpers: [], pair: "main", group: 0, vehicle: null, strike: null, extraMomentum: 0, mode: "test", hidden: false, isFollowUp: false, contestOf: null, note: "",
       ...test, skill, attribute: test.attribute ?? pair.attributeFor?.[skill] ?? pair.attribute ?? "quickness"
     };
+    if ( actor.type === "npc" ) this.#npcStart(test);
     if ( this.test.itemId && (test.difficulty === undefined) ) this.#attackDifficulty();
+    this.#circumstances = this.#findCircumstances();
+    for ( const c of this.#circumstances ) if ( c.on ) this.test.truths[c.key] = { effect: c.effect, count: c.count, text: c.text };
+  }
+
+  /** What the vehicle and the target add to the list of truths. Found once, when the window opens. */
+  #circumstances = [];
+
+  /** An NPC starts from its own complication range, a group's helpers and scores it has. */
+  #npcStart(test) {
+    const { system } = this.actor, t = this.test;
+    t.range = test.range ?? system.range;
+    if ( this.actor.hasPairs ) t.group = Math.max(0, system.group.size - 1);
+    else for ( const [kind, keys] of [["attribute", ATTRIBUTES], ["skill", SKILLS]] ) {
+      if ( this.actor.score(kind, t[kind]) === null ) t[kind] = keys.find(k => this.actor.score(kind, k) !== null) ?? t[kind];
+    }
+  }
+
+  #findCircumstances() {
+    const list = [], { test, actor } = this, add = (key, text, more = {}) => list.push({ key, text, effect: "harder", count: 1, on: true, ...more });
+    const vehicle = test.vehicle ? fromUuidSync(test.vehicle) : null;
+    if ( vehicle ) {
+      const seats = vehicle.system.crew.filter(c => c.uuid === actor.uuid).map(c => c.role);
+      // The pilot at the guns is doing both jobs. While driving, only the player knows, so that one starts unticked (PG 172).
+      const shoots = !test.drive && seats.includes("pilot"), mayShoot = test.drive && !vehicle.system.crew.some(c => c.role === "gunner") && vehicle.items.some(i => i.type === "weapon");
+      for ( const key of handling({ qualities: vehicle.system.qualities, role: test.drive ? "pilot" : "gunner", both: shoots || mayShoot }) ) add(key, loc(`Vehicle.hinder.${key}`), { on: (key !== "splitFocus") || shoots, from: "vehicle" });
+      vehicle.allTruths.forEach((t, i) => add(`vehicle${i}`, t.text, { effect: t.from === "injury" ? "harder" : t.effect, count: t.count, on: t.from === "injury", from: "vehicle" }));
+    }
+    // A group that can defend itself is harder to hit. At range it needs cover, so that one starts unticked (GM 128).
+    const target = itemOf(actor, test) ? game.user.targets.first()?.actor : null;
+    const harder = target?.hasPairs ? groupDefense(target.system.group.size) : 0;
+    if ( harder ) add("group", loc("Npc.groupOf", { name: target.name, n: target.system.group.size }), { count: harder, on: itemOf(actor, test).system.damage?.[0]?.mode === "melee", from: "group" });
+    return list;
   }
 
   get title() { return loc("Roll.title", { name: this.actor.name }); }
 
-  get #item() { return this.actor.items.get(this.test.itemId) ?? null; }
+  get #item() { return itemOf(this.actor, this.test); }
 
   /** Melee starts at Difficulty 1 and ranged at 2 (PG 85). An NPC's action has its own. */
   #attackDifficulty() {
@@ -52,7 +87,7 @@ export class RollWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   #truths() {
     const own = this.actor.allTruths.map((t, i) => ({ ...t, key: `own${i}`, scene: false }));
     const scene = Pools.truths.map((t, i) => ({ text: t.text, effect: "", count: 1, key: `scene${i}`, scene: true }));
-    return [...own, ...scene].map(t => ({ ...t, state: this.test.truths[t.key]?.effect ?? "" }));
+    return [...this.#circumstances, ...own, ...scene].map(t => ({ ...t, state: this.test.truths[t.key]?.effect ?? "" }));
   }
 
   /** @inheritDoc */
@@ -60,29 +95,37 @@ export class RollWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const { actor, test } = this;
     const c = compose(actor, test), item = this.#item, npc = c.npc;
     const damage = ["weapon", "action"].includes(item?.type) ? item.system.damage : [];
-    const have = npc ? Pools.threat : actor.system.spirit.value;
-    const usable = actor.items.filter(i => ["weapon", "gear", "action", "armor"].includes(i.type) && ((i.type !== "gear") || ["tool", "rig", "implant", "attachment", "consumable", "other"].includes(i.system.kind)) && !i.system.sacrificed);
+    const have = npc ? actor.system.personalThreat.value + Pools.threat : actor.system.spirit.value, allied = npc && actor.system.allied;
+    const mounted = test.vehicle ? fromUuidSync(test.vehicle)?.items.filter(i => i.type === "weapon") ?? [] : [];
+    const usable = [...mounted, ...actor.items].filter(i => ["weapon", "gear", "action", "armor"].includes(i.type) && ((i.type !== "gear") || ["tool", "rig", "implant", "attachment", "consumable", "other"].includes(i.system.kind)) && !i.system.sacrificed);
     const range = 21 - c.range;
     const summary = [];
     if ( c.autoFail ) summary.push(loc("Roll.sum.autoFail", { type: loc(`Exhaustion.${actor.system.exhaustion.type}.name`) }));
-    if ( c.spirit ) summary.push(loc(npc ? "Roll.sum.npcCost" : "Roll.sum.spirit", { n: c.spirit }));
-    if ( c.threat ) summary.push(loc(npc ? "Roll.sum.npcCost" : "Roll.sum.threat", { n: c.threat }));
+    if ( npc && (c.spirit + c.threat) ) {
+      const paid = actor.threatFor(c.spirit + c.threat);
+      if ( paid?.personal ) summary.push(loc("Roll.sum.personal", { n: paid.personal }));
+      if ( paid?.pool ) summary.push(loc(paid.pool > 0 ? "Roll.sum.threat" : "Roll.sum.npcCost", { n: Math.abs(paid.pool) }));
+    }
+    if ( !npc && c.spirit ) summary.push(loc("Roll.sum.spirit", { n: c.spirit }));
+    if ( !npc && c.threat ) summary.push(loc("Roll.sum.threat", { n: c.threat }));
     if ( c.bonusMomentum ) summary.push(loc("Roll.sum.bonus", { n: c.bonusMomentum }));
     if ( (c.difficulty === 0) && !test.contestOf ) summary.push(loc("Roll.sum.zero"));
     const notes = c.notes.map(n => n.key === "tech" ? loc(n.trained ? "Roll.note.techTrained" : "Roll.note.tech", n)
       : loc(`Roll.note.${n.key}`, { type: loc(`Exhaustion.${n.type}.name`), attribute: loc(`Attribute.${test.attribute}`) }));
     return {
       rootId: this.id, actor, test, npc, item, damage: damage.length > 1 ? damage.map((d, i) => ({ value: i, label: `${loc(`Mode.${d.mode}`)}: ${d.injury} ${d.rating}${d.label ? ` (${d.label})` : ""}`, selected: i === test.damageIndex })) : null,
-      attributes: ATTRIBUTES.map(key => ({ key, label: loc(`Attribute.${key}`), tip: loc(`Tip.attribute.${key}`), value: actor.score("attribute", key), on: key === test.attribute })),
-      skills: SKILLS.map(key => ({ key, label: loc(`Skill.${key}`), tip: loc(`Tip.skill.${key}`), value: actor.score("skill", key), on: key === test.skill })),
+      pairs: actor.hasPairs ? ["main", "default"].map(key => ({ key, label: pairName(actor, key), tip: loc(`Npc.${key}Tip`), attribute: actor.score("attribute", "", key), skill: actor.score("skill", "", key), on: key === test.pair })) : null,
+      groupMax: actor.hasPairs ? actor.system.group.size - 1 : 0,
+      attributes: ATTRIBUTES.map(key => ({ key, label: loc(`Attribute.${key}`), tip: loc(`Tip.attribute.${key}`), value: actor.score("attribute", key), none: actor.score("attribute", key) === null, on: key === test.attribute })),
+      skills: SKILLS.map(key => ({ key, label: loc(`Skill.${key}`), tip: loc(`Tip.skill.${key}`), value: actor.score("skill", key), none: actor.score("skill", key) === null, on: key === test.skill })),
       dice: Array.from({ length: 5 }, (_, i) => ({ n: i - 1, fixed: i < 2, on: i < c.dice, free: (i >= 2 + test.bought) && (i < c.dice) })),
-      buyTip: loc(npc ? "Roll.buyNpcTip" : "Roll.buyTip", { have }), have: loc(npc ? "Roll.haveThreat" : "Roll.haveSpirit", { n: have }),
+      buyTip: loc(allied ? "Roll.buyAllyTip" : (npc ? "Roll.buyNpcTip" : "Roll.buyTip"), { have }), have: loc(allied ? "Roll.addsThreat" : (npc ? "Roll.haveThreat" : "Roll.haveSpirit"), { n: have }),
       defend: test.mode === "defend", isGM: game.user.isGM,
       items: [{ value: "", label: loc("Roll.noItem"), selected: !item }, ...usable.map(i => ({ value: i.id, label: i.usable ? i.name : loc("Roll.flat", { name: i.name }), selected: i.id === test.itemId, disabled: !i.usable }))],
       canDischarge: item?.system.power && (item.system.power.recharge !== "none") && item.system.power.charged && item.system.power.canDischarge,
       dischargeTip: loc(item?.type === "weapon" ? "Roll.dischargeWeaponTip" : "Roll.dischargeTip"),
       overTech: c.notes.some(n => n.key === "tech"), heavy: item?.hasQuality("heavy"),
-      truths: this.#truths().map(t => ({ ...t, stateLabel: t.state ? loc(`Truth.${t.state}`) : loc("Roll.truthOff"), from: loc(`Roll.from.${t.scene ? "scene" : t.from}`) })),
+      truths: this.#truths().map(t => ({ ...t, stateLabel: t.state ? loc(`Truth.${t.state}`) : loc("Roll.truthOff"), from: loc(`Roll.from.${t.scene ? "scene" : t.from}`), many: t.count > 1 ? t.count : 0 })),
       talents: actor.items.filter(i => ["talent", "ability"].includes(i.type) && (i.system.rules.length || i.system.cost.spirit || i.system.cost.threat || i.system.uses?.max)).map(i => ({
         id: i.id, name: i.name, on: !!test.talents[i.id], spent: !!(i.system.uses?.max && !i.system.uses.value),
         tip: i.system.rules.map(r => loc(`Rule.${r.key}`, { n: r.value }) + (r.when ? ` (${r.when})` : "")).join(" ") || loc("Roll.talentTip")
@@ -90,7 +133,7 @@ export class RollWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       helpers: test.helpers.map((h, i) => ({ ...h, index: i })), friends: Object.fromEntries(party(actor).map(a => [a.uuid, a.name])), canHelp: party(actor).length > test.helpers.length,
       attributeChoices: choices(ATTRIBUTES, "Attribute"), skillChoices: choices(SKILLS, "Skill"),
       shown: { dice: c.dice, difficulty: c.difficulty, range: range === 20 ? "20" : `${range}-20` }, changed: (c.difficulty !== null) && (c.difficulty !== test.difficulty),
-      notes, summary, short: c.spirit > have
+      notes, summary, short: npc ? !actor.threatFor(c.spirit + c.threat) : c.spirit > have, shortText: loc(npc ? "Roll.shortThreat" : "Roll.short")
     };
   }
 
@@ -112,11 +155,14 @@ export class RollWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render();
   }
 
+  static #onPair(event, target) { this.test.pair = target.dataset.pair; this.render(); }
+
   static #onPick(event, target) { this.test[target.dataset.kind] = target.dataset.key; this.render(); }
 
   static #onStep(event, target) {
     const { key, delta } = target.dataset, [min, max] = LIMITS[key];
-    this.test[key] = Math.max(min, Math.min(max, this.test[key] + Number(delta)));
+    const most = key === "group" ? this.actor.system.group.size - 1 : max;
+    this.test[key] = Math.max(min, Math.min(most, this.test[key] + Number(delta)));
     this.render();
   }
 

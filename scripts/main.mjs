@@ -1,16 +1,19 @@
 /** Dreams and Machines for Foundry VTT v14. Registers everything; the work is in the files it imports. */
-import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.2";
-import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.2";
-import { ITEM_MODELS } from "./data/items.mjs?v=0.1.2";
-import { DnmActor } from "./documents/actor.mjs?v=0.1.2";
-import { DnmItem } from "./documents/item.mjs?v=0.1.2";
-import { Pools, registerPools } from "./pools.mjs?v=0.1.2";
-import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.2";
-import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.2";
-import { CharacterSheet } from "./sheets/character.mjs?v=0.1.2";
-import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.2";
-import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.2";
-import { template } from "./util.mjs?v=0.1.2";
+import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.3";
+import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.3";
+import { ITEM_MODELS } from "./data/items.mjs?v=0.1.3";
+import { DnmActor } from "./documents/actor.mjs?v=0.1.3";
+import { DnmItem } from "./documents/item.mjs?v=0.1.3";
+import { Pools, registerPools } from "./pools.mjs?v=0.1.3";
+import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.3";
+import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.3";
+import { CharacterSheet } from "./sheets/character.mjs?v=0.1.3";
+import { NpcSheet } from "./sheets/npc.mjs?v=0.1.3";
+import { VehicleSheet } from "./sheets/vehicle.mjs?v=0.1.3";
+import { PARTIALS } from "./sheets/actor-base.mjs?v=0.1.3";
+import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.3";
+import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.3";
+import { template } from "./util.mjs?v=0.1.3";
 
 Hooks.once("init", () => {
   console.log(`Dreams and Machines | version ${VERSION}`);
@@ -29,7 +32,9 @@ Hooks.once("init", () => {
 
   const { DocumentSheetConfig } = foundry.applications.apps;
   DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, CharacterSheet, { types: ["character"], makeDefault: true, label: "DNM.SheetName.character" });
-  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, PlainActorSheet, { types: ["npc", "vehicle", "settlement"], makeDefault: true, label: "DNM.SheetName.plain" });
+  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, NpcSheet, { types: ["npc"], makeDefault: true, label: "DNM.SheetName.npc" });
+  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, VehicleSheet, { types: ["vehicle"], makeDefault: true, label: "DNM.SheetName.vehicle" });
+  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, PlainActorSheet, { types: ["settlement"], makeDefault: true, label: "DNM.SheetName.plain" });
   DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, DnmItemSheet, { makeDefault: true, label: "DNM.SheetName.item" });
 
   registerPools(() => { drawPanel(); refreshCards(); });
@@ -39,7 +44,7 @@ Hooks.once("init", () => {
     name: "DNM.Setting.adrenalineAlways.name", hint: "DNM.Setting.adrenalineAlways.hint", scope: "world", config: true, type: Boolean, default: false
   });
 
-  foundry.applications.handlebars.loadTemplates(["parts/fields", "parts/field", "parts/item-card", "parts/item-row", "parts/stepper"].map(template));
+  foundry.applications.handlebars.loadTemplates([...PARTIALS, template("parts/stepper")]);
 });
 
 Hooks.once("ready", setupPanel);

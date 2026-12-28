@@ -1,0 +1,20 @@
+/* The vehicle sheet: five plates, the seats and what is bolted on. */
+.dnm-attributes.dnm-plates { grid-template-columns: 1fr 1fr 1.2fr 1.4fr 1.3fr; gap: 12px; }
+.dnm-plates .dnm-attribute { min-width: 0; }
+.dnm-plates .dnm-attribute > .plate { line-height: 1.35; padding-right: 18px !important; width: calc(100% - 14px); }
+.dnm-plates .dnm-attribute > input { font-size: 40px !important; }
+.dnm-plates .twin { display: flex; align-items: center; justify-content: center; height: 46px; padding-right: 10px; font-family: var(--dnm-hand); }
+.dnm-plates .twin input { width: 46px; font-size: 36px; line-height: 1.2; }
+.dnm-plates .twin i { font-style: normal; font-size: 28px; }
+.dnm-plates .twin select { font-size: 21px; min-width: 0; width: auto; field-sizing: content; }
+.dnm-vehicle .dnm-buttons { margin-top: 14px; }
+.dnm-vehicle h3 small { font-size: 16px; font-weight: 500; margin-left: 6px; }
+.dnm-vehicle h3 small.over { color: var(--dnm-plum); font-weight: 700; }
+.dnm-vehicle i.dnm-hex.on::before { background: var(--dnm-plum); }
+.seat { align-items: center; }
+.seat img { width: 28px; height: 28px; object-fit: cover; border: 1px solid var(--dnm-line); background: var(--dnm-paper-hi); flex: none; }
+
+@container dnm-page (width < 620px) {
+  .dnm-attributes.dnm-plates { grid-template-columns: repeat(6, 1fr); }
+  .dnm-plates > * { grid-column: span 2; } .dnm-plates > :nth-child(n + 4) { grid-column: span 3; }
+}

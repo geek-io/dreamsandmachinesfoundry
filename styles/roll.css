@@ -5,6 +5,7 @@
 .dnm-seg.four { grid-template-columns: repeat(4, 1fr); } .dnm-seg.seven { grid-template-columns: repeat(7, 1fr); } .dnm-seg.two { grid-template-columns: repeat(2, 1fr); }
 .dnm-light .dnm-seg button { font-family: var(--dnm-label); font-size: 17px; font-weight: 600; padding: 4px 2px; background: rgb(47 217 220 / 10%); border-bottom: 2px solid rgb(47 217 220 / 40%); display: flex; flex-direction: column; align-items: center; line-height: 1.1; color: #EAFBFB; }
 .dnm-seg button b { font-size: 23px; font-weight: 500; }
+.dnm-seg.pairs button { padding: 5px 10px; line-height: 1.2; }
 .dnm-light .dnm-seg button:hover { background: rgb(47 217 220 / 26%); }
 .dnm-light .dnm-seg button.on { background: var(--dnm-glow); color: var(--dnm-deep); border-color: var(--dnm-glow); }
 

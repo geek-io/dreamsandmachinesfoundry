@@ -1,5 +1,5 @@
-/* The character sheet: one page of a survivor's notebook. */
-.dnm-character > .window-content { display: flex; flex-direction: column; container: dnm-page / inline-size; }
+/* The actor sheets: one page of a survivor's notebook. The NPC and vehicle sheets add to it in their own files. */
+.dnm-actor > .window-content { display: flex; flex-direction: column; container: dnm-page / inline-size; }
 .dnm-head { display: grid; grid-template-columns: 158px 1fr; gap: 0 26px; flex: none; }
 
 /* The photo is taped on, a little crooked. */
@@ -12,7 +12,7 @@
 
 .dnm-identity { padding-top: 4px; min-width: 0; }
 .dnm-namerow { display: flex; align-items: baseline; gap: 12px; }
-.dnm-character .dnm-name { font-size: 46px; line-height: 1.2; flex: 1; min-width: 0; }
+.dnm-actor .dnm-name { font-size: 46px; line-height: 1.2; flex: 1; min-width: 0; }
 .dnm-pronouns { width: 110px; font-size: 18px; text-align: right; }
 
 /* A printed label, a ruled line, and handwriting on it. */
@@ -32,10 +32,10 @@
 .dnm-ruled .dnm-icon { align-self: center; }
 
 /* The pages are index tabs sticking up from the next sheet. */
-.dnm-tabs { grid-column: 1 / -1; display: flex; gap: 4px; border-bottom: 3px solid var(--dnm-teal); margin-top: 6px; }
-.dnm-tabs button { font-family: var(--dnm-label) !important; font-weight: 600 !important; font-size: 18px !important; color: color-mix(in srgb, var(--dnm-teal) 78%, var(--dnm-ink)) !important; padding: 4px 22px 3px 12px !important; background: color-mix(in srgb, var(--dnm-teal) 13%, transparent) !important; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%); width: auto; }
+.dnm-tabs { grid-column: 1 / -1; display: flex; gap: 4px; border-bottom: 3px solid var(--dnm-line); margin-top: 6px; }
+.dnm-tabs button { font-family: var(--dnm-label) !important; font-weight: 600 !important; font-size: 18px !important; color: color-mix(in srgb, var(--dnm-line) 78%, var(--dnm-ink)) !important; padding: 4px 22px 3px 12px !important; background: color-mix(in srgb, var(--dnm-line) 13%, transparent) !important; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%); width: auto; }
 .dnm-tabs button.on { background: var(--dnm-solid) !important; color: #fff !important; }
-.dnm-tabs button:not(.on):hover { background: color-mix(in srgb, var(--dnm-teal) 26%, transparent) !important; }
+.dnm-tabs button:not(.on):hover { background: color-mix(in srgb, var(--dnm-line) 26%, transparent) !important; }
 
 .dnm-body { padding-top: 14px; padding-bottom: 8px; }
 .dnm-body > section { margin-top: 18px; position: relative; }
@@ -44,21 +44,21 @@
 .dnm-attributes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .dnm-attribute { position: relative; background: linear-gradient(var(--dnm-paper-hi), var(--dnm-paper-hi)) padding-box, var(--dnm-line) border-box; border: 2px solid transparent; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
 .dnm-attribute::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 22px; height: 22px; background: linear-gradient(135deg, transparent calc(50% - 2px), var(--dnm-line) calc(50% - 2px)); }
-.dnm-attribute button { display: block; width: calc(100% - 26px); text-align: left; padding: 3px 26px 3px 12px !important; background: var(--dnm-solid) !important; color: #fff !important; font-family: var(--dnm-label) !important; font-weight: 700 !important; font-size: 18px !important; letter-spacing: .06em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
-.dnm-attribute button:not(:disabled):is(:hover, :focus-visible) { background: var(--dnm-pressed) !important; }
-.dnm-attribute input { display: block; width: 100%; font-size: 48px !important; line-height: 1.15 !important; }
+.dnm-attribute > :is(button, .plate) { display: block; width: calc(100% - 26px); text-align: left; padding: 3px 26px 3px 12px !important; background: var(--dnm-solid) !important; color: #fff !important; font-family: var(--dnm-label) !important; font-weight: 700 !important; font-size: 18px !important; letter-spacing: .06em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+.dnm-attribute > button:not(:disabled):is(:hover, :focus-visible) { background: var(--dnm-pressed) !important; }
+.dnm-attribute > input { display: block; width: 100%; font-size: 48px !important; line-height: 1.15 !important; }
 .dnm-attribute.shut { --dnm-line: var(--dnm-plum); --dnm-solid: var(--dnm-plum-solid); }
 .dnm-attribute.shut input { text-decoration: line-through; text-decoration-color: var(--dnm-plum); text-decoration-thickness: 4px; }
 
-.dnm-skills { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; border: 2px solid var(--dnm-teal); background: var(--dnm-paper-hi); }
+.dnm-skills { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; border: 2px solid var(--dnm-line); background: var(--dnm-paper-hi); }
 .dnm-skills > div { text-align: center; padding: 4px 0 1px; }
-.dnm-skills > div + div { border-left: 1px solid color-mix(in srgb, var(--dnm-teal) 45%, transparent); }
-.dnm-skills button { width: 100%; font-family: var(--dnm-label) !important; font-weight: 600 !important; font-size: 17px !important; letter-spacing: .06em; text-transform: uppercase; color: var(--dnm-teal) !important; }
+.dnm-skills > div + div { border-left: 1px solid color-mix(in srgb, var(--dnm-line) 45%, transparent); }
+.dnm-skills button { width: 100%; font-family: var(--dnm-label) !important; font-weight: 600 !important; font-size: 17px !important; letter-spacing: .06em; text-transform: uppercase; color: var(--dnm-line) !important; }
 .dnm-skills button:not(:disabled):is(:hover, :focus-visible) { background: var(--dnm-solid) !important; color: #fff !important; }
 .dnm-skills input { width: 100%; font-size: 29px !important; line-height: 1.2 !important; }
 
 .dnm-reserves { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 16px; }
-.dnm-reserves .dnm-label { font-family: var(--dnm-label); font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--dnm-teal); }
+.dnm-reserves .dnm-label { font-family: var(--dnm-label); font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--dnm-line); }
 .dnm-reserves button.dnm-label:not(:disabled) { text-decoration: underline dotted; text-underline-offset: 4px; }
 .dnm-reserves button.dnm-label:not(:disabled):hover { text-decoration-style: solid; }
 .dnm-reserves .spirit .hexes { margin-top: 6px; }
@@ -72,7 +72,7 @@
 
 .dnm-banner { display: block; width: 100%; margin-top: 12px !important; padding: 6px 14px !important; text-align: left; background: var(--dnm-plum-solid) !important; color: #fff !important; font-size: 18px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); white-space: normal; }
 .dnm-banner b { font-family: var(--dnm-label); font-size: 20px; margin-right: 6px; }
-.dnm-character .dnm-buttons { margin-top: 14px; }
+.dnm-actor .dnm-buttons { margin-top: 14px; }
 
 /* Cards are cut out by hand: toothed edges, and never quite straight. */
 .dnm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px 26px; margin: 22px 4px 14px; align-items: start; }
@@ -100,7 +100,7 @@
 
 @container dnm-page (width < 620px) {
   .dnm-head { grid-template-columns: 104px 1fr; gap: 0 18px; }
-  .dnm-character .dnm-name { font-size: 34px; }
+  .dnm-actor .dnm-name { font-size: 34px; }
   .dnm-attributes { grid-template-columns: repeat(2, 1fr); }
   .dnm-skills { grid-template-columns: repeat(4, 1fr); }
   .dnm-ruled { flex-wrap: wrap; }

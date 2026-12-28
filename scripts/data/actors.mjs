@@ -1,7 +1,9 @@
 /** The four actor types (plan, section 3). */
-import * as C from "../config.mjs?v=0.1.2";
-import * as s from "./shapes.mjs?v=0.1.2";
-import { derive } from "../rules/creation.mjs?v=0.1.2";
+import * as C from "../config.mjs?v=0.1.3";
+import * as s from "./shapes.mjs?v=0.1.3";
+import { derive } from "../rules/creation.mjs?v=0.1.3";
+import { applyCondition } from "../rules/npc.mjs?v=0.1.3";
+import { limits } from "../rules/vehicle.mjs?v=0.1.3";
 
 const { TypeDataModel } = foundry.abstract;
 
@@ -48,7 +50,8 @@ export class NpcData extends TypeDataModel {
   static defineSchema() {
     return {
       tier: s.pick(C.TIERS), role: s.pick(C.NPC_ROLES), truths: s.list(s.truth()),
-      primary: s.group({ attribute: s.pick(C.ATTRIBUTES), attributeValue: s.num(9, { min: 0 }), skill: s.pick(C.SKILLS), skillValue: s.num(2, { min: 0 }) }),
+      // A normal NPC has one pair of numbers for what its truth covers and one for the rest (GM 127). The four and the seven are for major ones; null is N/A.
+      primary: s.group({ attributeValue: s.num(9, { min: 0 }), skillValue: s.num(2, { min: 0 }) }),
       default: s.group({ attributeValue: s.num(8, { min: 0 }), skillValue: s.num(1, { min: 0 }) }),
       attributes: s.keyed(C.ATTRIBUTES, () => s.group({ value: s.maybe({ min: 0 }) })),
       skills: s.keyed(C.SKILLS, () => s.group({ value: s.maybe({ min: 0 }) })),
@@ -57,8 +60,25 @@ export class NpcData extends TypeDataModel {
       protection: s.protection(), group: s.group({ size: s.num(1, { min: 1 }), leader: s.str() }),
       waker: s.group({ size: s.pick(C.WAKER.size), function: s.pick(C.WAKER.function), condition: s.pick(C.WAKER.condition, "intact") }),
       price: s.group({ coin: s.maybe({ min: 0 }), scards: s.maybe({ min: 0 }), rarity: s.maybe({ min: 1, max: 8 }) }),
-      actionTable: s.bool(), description: s.html(), gmNotes: s.html()
+      description: s.html(), gmNotes: s.html()
     };
+  }
+
+  /** One that helps the characters adds to Threat where an enemy would spend it (GM 127). */
+  get allied() { return this.role !== "enemy"; }
+  get isNormal() { return this.tier === "normal"; }
+  get defeated() { return this.injuriesToDefeat.value >= this.injuriesToDefeat.max; }
+  /** Do its actions carry d20 ranges to roll on? */
+  get actionTable() { return this.parent.items.some(i => (i.type === "action") && (i.system.range.from !== null)); }
+
+  prepareDerivedData() {
+    this.range = 1;
+    if ( this.tier !== "waker" ) return;
+    const now = applyCondition(this.waker.condition, { injuries: this.injuriesToDefeat.max, protection: this.protection.value, breaker: this.protection.breaker, threat: this.personalThreat.max });
+    this.range = now.range;
+    this.injuriesToDefeat.max = now.injuries;
+    this.personalThreat.max = now.threat;
+    Object.assign(this.protection, { value: now.protection, breaker: now.breaker });
   }
 }
 
@@ -67,14 +87,17 @@ export class VehicleData extends TypeDataModel {
     return {
       stock: s.stock(), truths: s.list(s.truth()), speed: s.num(1, { min: 0 }), scale: s.num(1, { min: 0 }), protection: s.protection(),
       cover: s.group({ type: s.pick(C.COVER), value: s.num(0, { min: 0 }) }), passengers: s.num(1, { min: 0 }), qualities: s.qualities(),
-      crew: s.list(s.group({ uuid: s.str(), name: s.str(), role: s.pick(["pilot", "gunner", "passenger"]) })), drawnBy: s.num(0, { min: 0 }),
+      resilientSpent: s.num(0, { min: 0 }), crew: s.list(s.group({ uuid: s.str(), name: s.str(), role: s.pick(C.SEATS, "passenger") })), drawnBy: s.num(0, { min: 0 }),
       description: s.html(), gmNotes: s.html()
     };
   }
+
+  get defeated() { return this.injuriesToDefeat.value >= this.injuriesToDefeat.max; }
+
   prepareDerivedData() {
-    const tough = this.qualities.find(q => q.key === "tough")?.value ?? 0;
-    const taken = this.parent.items.filter(i => i.type === "injury").length;
-    this.injuriesToDefeat = { value: taken, max: Math.max(1, this.scale + tough) };
+    const { injuries, resilient } = limits(this);
+    this.injuriesToDefeat = { value: this.parent.items.filter(i => i.type === "injury").length, max: injuries };
+    this.resilient = { value: Math.max(0, resilient - this.resilientSpent), max: resilient };
   }
 }
 

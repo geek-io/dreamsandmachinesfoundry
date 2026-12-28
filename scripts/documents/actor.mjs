@@ -1,8 +1,10 @@
-import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.2";
-import { Pools } from "../pools.mjs?v=0.1.2";
-import { loc, warn } from "../util.mjs?v=0.1.2";
-import { secondWindCost } from "../rules/economy.mjs?v=0.1.2";
-import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.2";
+import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.3";
+import { Pools } from "../pools.mjs?v=0.1.3";
+import { loc, warn } from "../util.mjs?v=0.1.3";
+import { secondWindCost } from "../rules/economy.mjs?v=0.1.3";
+import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.3";
+import { groupLoss, promote, splitThreat } from "../rules/npc.mjs?v=0.1.3";
+import { splitAvoid } from "../rules/vehicle.mjs?v=0.1.3";
 
 export class DnmActor extends Actor {
   /** @inheritDoc */
@@ -18,27 +20,64 @@ export class DnmActor extends Actor {
       if ( updates["prototypeToken.texture.src"] ) foundry.utils.setProperty(updates.prototypeToken, "texture.src", updates["prototypeToken.texture.src"]);
       delete updates["prototypeToken.texture.src"];
     }
+    if ( this.type === "vehicle" ) Object.assign(updates, { "prototypeToken.actorLink": true, "prototypeToken.disposition": data.prototypeToken?.disposition ?? CONST.TOKEN_DISPOSITIONS.NEUTRAL });
     this.updateSource(updates);
   }
 
   /** @inheritDoc */
   async _preUpdate(changes, options, user) {
     if ( (await super._preUpdate(changes, options, user)) === false ) return false;
+    if ( this.type === "npc" ) this.#promote(changes);
     // Reaching 0 Spirit exhausts a character, however it was spent (PG 80).
     if ( this.type !== "character" ) return;
     const spirit = foundry.utils.getProperty(changes, "system.spirit.value");
     if ( (spirit === 0) && (this.system.spirit.value > 0) && !this.system.exhaustion.active ) foundry.utils.setProperty(changes, "system.exhaustion.active", true);
   }
 
-  /** The number this actor rolls with for an attribute or a skill. */
-  score(kind, key) {
+  /** A normal NPC made major starts from the numbers it had, so nothing has to be written twice (GM 129). */
+  #promote(changes) {
+    const tier = foundry.utils.getProperty(changes, "system.tier"), s = this.system._source;
+    if ( !tier || (tier === "normal") || (s.tier !== "normal") ) return;
+    const values = scores => Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, v.value]));
+    const made = promote({ attributes: values(s.attributes), skills: values(s.skills), base: s.default, truths: s.truths.length, injuries: s.injuriesToDefeat.max, threat: s.personalThreat.max });
+    const wrap = scores => Object.fromEntries(Object.entries(scores).map(([k, value]) => [k, { value }]));
+    foundry.utils.mergeObject(changes, { system: {
+      attributes: wrap(made.attributes), skills: wrap(made.skills), injuriesToDefeat: { max: made.injuries },
+      personalThreat: { max: made.threat, value: s.personalThreat.max ? s.personalThreat.value : made.threat }
+    } });
+  }
+
+  /** An NPC's injuries are counted as they are written down and as they are struck off. */
+  #countInjuries(collection, documents, change, userId) {
+    if ( (this.type !== "npc") || (collection !== "items") || (userId !== game.user.id) ) return;
+    const n = documents.filter(i => i.type === "injury").length;
+    if ( n ) this.update({ "system.injuriesToDefeat.value": Math.max(0, this.system.injuriesToDefeat.value + (n * change)) });
+  }
+
+  /** @inheritDoc */
+  _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
+    super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
+    this.#countInjuries(collection, documents, 1, userId);
+  }
+
+  /** @inheritDoc */
+  _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
+    super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
+    this.#countInjuries(collection, documents, -1, userId);
+  }
+
+  /** Normal NPCs roll one of two pairs of numbers, whatever the attribute and skill (GM 127). */
+  get hasPairs() { return (this.type === "npc") && this.system.isNormal; }
+
+  /**
+   * The number this actor rolls with for an attribute or a skill. Null when it has none and cannot roll it.
+   * @param {"main"|"default"} [pair]  For a normal NPC: what it is good at, or anything else.
+   */
+  score(kind, key, pair = "main") {
     const s = this.system;
-    if ( this.type === "npc" ) {
-      const own = s[kind === "attribute" ? "attributes" : "skills"][key]?.value;
-      if ( own !== null && own !== undefined ) return own;
-      return s.primary[kind] === key ? s.primary[`${kind}Value`] : s.default[`${kind}Value`];
-    }
-    return s[kind === "attribute" ? "attributes" : "skills"]?.[key]?.value ?? 0;
+    if ( this.hasPairs ) return s[pair === "default" ? "default" : "primary"][`${kind}Value`];
+    const value = s[kind === "attribute" ? "attributes" : "skills"]?.[key]?.value;
+    return value ?? (this.type === "npc" ? null : 0);
   }
 
   get canRoll() { return ["character", "npc"].includes(this.type); }
@@ -66,6 +105,54 @@ export class DnmActor extends Actor {
     const { value } = this.system.spirit;
     if ( value < amount ) { warn("Spirit.short", { need: amount, have: value }); return false; }
     await this.update({ "system.spirit.value": value - amount });
+    return true;
+  }
+
+  /** How an NPC would pay this much Threat, or null when it cannot. */
+  threatFor(cost) {
+    const { personalThreat, allied } = this.system;
+    return splitThreat(cost, { personal: personalThreat.value, pool: Pools.threat, allied });
+  }
+
+  /** Pay Threat as an NPC. Returns what was paid from where, to give back later, or null when it could not be. */
+  async payThreat(cost) {
+    const paid = this.threatFor(cost);
+    if ( !paid ) return warn("Pools.shortThreat");
+    if ( !(await Pools.change({ threat: paid.pool })) ) return null;
+    if ( paid.personal ) await this.update({ "system.personalThreat.value": this.system.personalThreat.value - paid.personal });
+    return paid;
+  }
+
+  async returnThreat({ personal, pool }) {
+    if ( !(await Pools.change({ threat: 0 - pool })) ) return false;
+    if ( personal ) await this.update({ "system.personalThreat.value": this.system.personalThreat.value + personal });
+    return true;
+  }
+
+  /** Whoever sits in this seat of a vehicle and still exists. */
+  crewIn(role) {
+    return (this.system.crew ?? []).filter(c => c.role === role).map(c => fromUuidSync(c.uuid)).filter(a => a?.canRoll);
+  }
+
+  /** What this actor can avoid an injury with: Spirit, Threat, or for a vehicle its Resilient points and its pilot's (PG 87, 174, 176). */
+  avoidMeans(cost) {
+    if ( this.type === "character" ) return { can: this.system.spirit.value >= cost, have: this.system.spirit.value, kind: "spirit" };
+    if ( this.type === "npc" ) return { can: !!this.threatFor(cost), have: this.system.personalThreat.value + Pools.threat, kind: this.system.allied ? "ally" : "threat" };
+    const pilot = this.crewIn("pilot")[0], own = this.system.resilient?.value ?? 0;
+    const plan = splitAvoid(cost, { resilient: own, pilot: Infinity });
+    return { can: !plan.pilot || !!pilot?.avoidMeans(plan.pilot).can, have: own, kind: "vehicle", plan, pilot };
+  }
+
+  /** Pay to avoid an injury. */
+  async payToAvoid(cost) {
+    const means = this.avoidMeans(cost);
+    if ( !means.can ) return false;
+    if ( means.kind === "spirit" ) return this.spendSpirit(cost);
+    if ( means.kind !== "vehicle" ) return !!(await this.payThreat(cost));
+    const { resilient, pilot } = means.plan;
+    if ( pilot && !means.pilot.isOwner ) { warn("Vehicle.pilotPays", { pilot: means.pilot.name }); return false; }
+    if ( pilot && !(await means.pilot.payToAvoid(pilot)) ) return false;
+    if ( resilient ) await this.update({ "system.resilientSpent": this.system.resilientSpent + resilient });
     return true;
   }
 
@@ -97,8 +184,13 @@ export class DnmActor extends Actor {
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<div class="dnm-note">${lines.join("")}</div>` });
   }
 
-  /** Suffer an Injury. It defeats the character, and re-opens the worst one that was being treated (PG 87-88). */
+  /** Suffer an Injury. It defeats the character, and re-opens the worst one that was being treated (PG 87-88). In a group it takes one of them out (GM 128). */
   async takeInjury({ name, rating = 1, nonLethal = false, deadly = false, delayed = false, count = 1 }) {
+    if ( this.hasPairs && (this.system.group.size > 1) ) {
+      const left = groupLoss(this.system.group.size, count);
+      await this.update({ "system.group.size": left.size });
+      if ( !(count = left.injuries) ) return;
+    }
     const reopened = delayed ? null : reopenTarget(this.injuries);
     if ( reopened ) await this.items.get(reopened).update({ "system.state": "untreated", "system.bedsDone": 0 });
     await this.createEmbeddedDocuments("Item", Array.from({ length: count }, () => ({
@@ -106,7 +198,15 @@ export class DnmActor extends Actor {
     })));
     if ( delayed ) return;
     if ( this.type === "character" ) await this.update({ "system.defeated": true, "system.dying": deadly });
-    else if ( this.system.injuriesToDefeat && (this.type === "npc") ) await this.update({ "system.injuriesToDefeat.value": this.system.injuriesToDefeat.value + count });
+  }
+
+  /** Use an ability, or an action that needs no dice: pay for it and say so in chat. */
+  async useFeature(item) {
+    const { cost } = item.system, threat = typeof cost === "number" ? cost : cost.threat;
+    if ( threat && !(await this.payThreat(threat)) ) return null;
+    const text = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.description, { relativeTo: item });
+    const content = `<div class="dnm-note"><p><strong>${foundry.utils.escapeHTML(item.name)}</strong>${threat ? ` (${loc("Fact.threat", { n: threat })})` : ""}</p>${text}</div>`;
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content }, { messageMode: game.settings.get("core", "messageMode") });
   }
 
   get injuries() {
