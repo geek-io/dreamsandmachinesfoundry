@@ -1,0 +1,50 @@
+/** Dreams and Machines for Foundry VTT v14. Registers everything; the work is in the files it imports. */
+import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.2";
+import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.2";
+import { ITEM_MODELS } from "./data/items.mjs?v=0.1.2";
+import { DnmActor } from "./documents/actor.mjs?v=0.1.2";
+import { DnmItem } from "./documents/item.mjs?v=0.1.2";
+import { Pools, registerPools } from "./pools.mjs?v=0.1.2";
+import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.2";
+import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.2";
+import { CharacterSheet } from "./sheets/character.mjs?v=0.1.2";
+import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.2";
+import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.2";
+import { template } from "./util.mjs?v=0.1.2";
+
+Hooks.once("init", () => {
+  console.log(`Dreams and Machines | version ${VERSION}`);
+  CONFIG.DNM = DNM;
+  /** For macros and for the windows later versions add. */
+  game.dnm = { config: DNM, pools: Pools, roll: openRoll, performRoll, callForTest };
+
+  CONFIG.Actor.documentClass = DnmActor;
+  CONFIG.Item.documentClass = DnmItem;
+  Object.assign(CONFIG.Actor.dataModels, ACTOR_MODELS);
+  Object.assign(CONFIG.Item.dataModels, ITEM_MODELS);
+  CONFIG.Actor.trackableAttributes = {
+    character: { bar: ["spirit", "supply"], value: ["coin"] }, npc: { bar: ["personalThreat", "injuriesToDefeat"], value: [] },
+    vehicle: { bar: ["injuriesToDefeat"], value: ["speed"] }, settlement: { bar: ["spirit", "rp"], value: [] }
+  };
+
+  const { DocumentSheetConfig } = foundry.applications.apps;
+  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, CharacterSheet, { types: ["character"], makeDefault: true, label: "DNM.SheetName.character" });
+  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, PlainActorSheet, { types: ["npc", "vehicle", "settlement"], makeDefault: true, label: "DNM.SheetName.plain" });
+  DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, DnmItemSheet, { makeDefault: true, label: "DNM.SheetName.item" });
+
+  registerPools(() => { drawPanel(); refreshCards(); });
+  registerPanel();
+  registerCards();
+  game.settings.register(SYSTEM_ID, "adrenalineAlways", {
+    name: "DNM.Setting.adrenalineAlways.name", hint: "DNM.Setting.adrenalineAlways.hint", scope: "world", config: true, type: Boolean, default: false
+  });
+
+  foundry.applications.handlebars.loadTemplates(["parts/fields", "parts/field", "parts/item-card", "parts/item-row", "parts/stepper"].map(template));
+});
+
+Hooks.once("ready", setupPanel);
+
+// Scene truths live on the scene, so the panel follows the scene.
+Hooks.on("updateScene", (scene, changes) => {
+  if ( ("active" in changes) || foundry.utils.hasProperty(changes, `flags.${SYSTEM_ID}`) ) drawPanel();
+});

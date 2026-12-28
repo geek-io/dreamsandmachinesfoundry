@@ -1,0 +1,29 @@
+<header class="dnm-grip" data-tooltip="{{localize "DNM.Panel.dragTip"}}"><span class="dnm-label">{{localize "DNM.Panel.name"}}</span>
+  <button type="button" id="dnm-p-fold" data-dnm="fold" data-tooltip="{{localize "DNM.Panel.foldTip"}}" aria-label="{{localize "DNM.Panel.foldTip"}}" aria-expanded="{{#if folded}}false{{else}}true{{/if}}">{{#if folded}}+{{else}}&minus;{{/if}}</button></header>
+<div class="momentum">
+  <span class="dnm-label" data-tooltip="{{localize "DNM.Panel.momentumTip"}}">{{localize "DNM.Panel.momentum"}}</span>
+  <button type="button" id="dnm-p-m-" data-dnm="momentum" data-delta="-1" data-tooltip="{{localize "DNM.Panel.momentumLess"}}" aria-label="{{localize "DNM.Panel.momentumLess"}}" {{disabled (not momentum)}}>&minus;</button>
+  <span class="hexes" role="img" aria-label="{{localize "DNM.Panel.momentumNow" n=momentum}}" data-tooltip="{{localize "DNM.Panel.momentumNow" n=momentum}}">{{#each pips}}<i class="dnm-hex {{#if this}}on{{/if}}"></i>{{/each}}</span>
+  <button type="button" id="dnm-p-m+" data-dnm="momentum" data-delta="1" data-tooltip="{{localize "DNM.Panel.momentumMore"}}" aria-label="{{localize "DNM.Panel.momentumMore"}}" {{disabled full}}>+</button>
+</div>
+<div class="threat">
+  <span class="dnm-label" data-tooltip="{{localize "DNM.Panel.threatTip"}}">{{localize "DNM.Panel.threat"}}</span>
+  {{#if isGM}}<button type="button" id="dnm-p-t-" data-dnm="threat" data-delta="-1" data-tooltip="{{localize "DNM.Panel.threatLess"}}" aria-label="{{localize "DNM.Panel.threatLess"}}" {{disabled (not threat)}}>&minus;</button>{{/if}}
+  <output data-tooltip="{{localize "DNM.Panel.threatTip"}}">{{threat}}</output>
+  <button type="button" id="dnm-p-t+" data-dnm="threat" data-delta="1" data-tooltip="{{localize "DNM.Panel.threatMore"}}" aria-label="{{localize "DNM.Panel.threatMore"}}">+</button>
+</div>
+{{#unless folded}}
+{{#if (or truths isGM)}}<div class="truths">
+  <span class="dnm-label" data-tooltip="{{localize "DNM.Panel.truthsTip"}}">{{localize "DNM.Panel.truths"}}</span>
+  <ul>{{#each truths}}<li><span>{{text}}</span>{{#if @root.isGM}}<button type="button" data-dnm="keepTruth" data-index="{{index}}" aria-pressed="{{temporary}}" data-tooltip="{{localize "DNM.Panel.keepTip"}}" aria-label="{{localize "DNM.Panel.keepTip"}}"><i class="ra ra-hourglass" inert></i></button><button type="button" data-dnm="removeTruth" data-index="{{index}}" data-tooltip="{{localize "DNM.Panel.removeTruth"}}" aria-label="{{localize "DNM.Panel.removeTruth"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}</li>{{/each}}</ul>
+</div>{{/if}}
+<div class="acts">
+  <button type="button" id="dnm-p-roll" data-dnm="roll" data-tooltip="{{localize "DNM.Panel.rollTip"}}"><i class="ra ra-perspective-dice-random" inert></i> {{localize "DNM.Do.roll"}}</button>
+  {{#if isGM}}
+  <button type="button" id="dnm-p-truth" data-dnm="addTruth" data-tooltip="{{localize "DNM.Panel.addTruthTip"}}"><i class="ra ra-quill-ink" inert></i> {{localize "DNM.Panel.addTruth"}}</button>
+  <button type="button" id="dnm-p-call" data-dnm="call" data-tooltip="{{localize "DNM.Panel.callTip"}}"><i class="ra ra-speech-bubble" inert></i> {{localize "DNM.Call.title"}}</button>
+  <button type="button" id="dnm-p-end" data-dnm="endScene" data-tooltip="{{localize "DNM.Panel.endSceneTip"}}"><i class="ra ra-hourglass" inert></i> {{localize "DNM.EndScene.title"}}</button>
+  <button type="button" id="dnm-p-session" data-dnm="session" data-tooltip="{{localize "DNM.Panel.sessionTip"}}"><i class="ra ra-sunbeams" inert></i> {{localize "DNM.Session.title"}}</button>
+  {{/if}}
+</div>
+{{/unless}}

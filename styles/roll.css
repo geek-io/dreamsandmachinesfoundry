@@ -1,0 +1,90 @@
+/* The roll window and the cards in chat. */
+.dnm-rollbody { display: grid; gap: 12px; }
+.application.dnm-roll > .window-content { max-height: 88vh; overflow-y: auto; }
+.dnm-seg { display: grid; gap: 3px; }
+.dnm-seg.four { grid-template-columns: repeat(4, 1fr); } .dnm-seg.seven { grid-template-columns: repeat(7, 1fr); } .dnm-seg.two { grid-template-columns: repeat(2, 1fr); }
+.dnm-light .dnm-seg button { font-family: var(--dnm-label); font-size: 17px; font-weight: 600; padding: 4px 2px; background: rgb(47 217 220 / 10%); border-bottom: 2px solid rgb(47 217 220 / 40%); display: flex; flex-direction: column; align-items: center; line-height: 1.1; color: #EAFBFB; }
+.dnm-seg button b { font-size: 23px; font-weight: 500; }
+.dnm-light .dnm-seg button:hover { background: rgb(47 217 220 / 26%); }
+.dnm-light .dnm-seg button.on { background: var(--dnm-glow); color: var(--dnm-deep); border-color: var(--dnm-glow); }
+
+.dnm-light .die { --size: 54px; font-family: var(--dnm-label); font-weight: 600; font-size: 21px; color: #EAFBFB; }
+.dnm-light .die.on { color: var(--dnm-deep); }
+.dnm-light .die.on::after { content: none; }
+.dnm-light .die.free { --dnm-fill: var(--dnm-amber); }
+.dnm-light .die > *, .dnm-light .dnm-pool .die { z-index: 0; }
+.dnm-pool { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dnm-pool .have { font-family: var(--dnm-label); font-size: 19px; }
+.dnm-pool .die { isolation: isolate; }
+.dnm-pool .die::before { z-index: -1; }
+
+.dnm-steppers { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.dnm-stepper { display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; }
+.dnm-stepper .dnm-label { grid-column: 1 / -1; font-size: 14px; }
+.dnm-stepper output { text-align: center; font-family: var(--dnm-label); font-size: 27px !important; font-weight: 500 !important; }
+.dnm-light .dnm-stepper button, #dnm-pools :is(.momentum, .threat) > button { width: 28px; height: 28px; font-family: var(--dnm-label); font-weight: 600; font-size: 21px; line-height: 1; border: 1.5px solid var(--dnm-line); color: var(--dnm-line); }
+.dnm-light .dnm-stepper button:hover, #dnm-pools :is(.momentum, .threat) > button:not(:disabled):hover { background: var(--dnm-line); color: var(--dnm-deep); }
+
+.dnm-ticks { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--dnm-label); font-size: 18px; }
+.dnm-ticks:empty { display: none; }
+.dnm-ticks label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.dnm-light .dnm-truths { display: grid; gap: 3px; }
+.dnm-light .dnm-truths button { display: flex; justify-content: space-between; gap: 12px; text-align: left; font-family: var(--dnm-label); font-size: 18px; line-height: 1.2; padding: 3px 9px; border-left: 4px solid rgb(143 230 232 / 35%); background: rgb(47 217 220 / 7%); color: #EAFBFB; white-space: normal; }
+.dnm-light .dnm-truths button b { font-weight: 500; white-space: nowrap; }
+.dnm-light .dnm-truths button.easier { border-color: var(--dnm-glow); background: rgb(47 217 220 / 24%); }
+.dnm-light .dnm-truths button.harder { border-color: var(--dnm-threat-mark); background: rgb(224 111 208 / 24%); }
+.dnm-helper { display: grid; grid-template-columns: 1.4fr 1fr 1fr 26px; gap: 6px; }
+.dnm-helper button { color: var(--dnm-glow); }
+.dnm-light .dnm-add { justify-self: start; font-family: var(--dnm-label); font-size: 17px; color: var(--dnm-glow); display: inline-flex; gap: 6px; align-items: center; width: auto; }
+.dnm-light .dnm-add:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dnm-rollbody footer { border-top: 1.5px solid rgb(47 217 220 / 50%); padding-top: 10px; display: grid; gap: 4px; }
+.dnm-rollbody footer p { margin: 0; line-height: 1.3; }
+.dnm-rollbody .totals { display: flex; gap: 22px; font-family: var(--dnm-label); font-size: 18px; align-items: baseline; }
+.dnm-rollbody .totals b { font-size: 31px; font-weight: 600; color: var(--dnm-glow); }
+.dnm-rollbody .totals .changed b { color: var(--dnm-amber); }
+.dnm-light .dnm-go { margin-top: 6px; padding: 7px; background: var(--dnm-glow); color: var(--dnm-deep); font-family: var(--dnm-label); font-weight: 700; font-size: 23px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); display: flex; gap: 10px; align-items: center; width: 100%; }
+.dnm-light .dnm-go:not(:disabled):hover { background: #fff; }
+
+/* Cards */
+.chat-message.dnm-light { border: 0 !important; padding: 9px 12px 12px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
+.chat-message.dnm-light .message-header, .chat-message.dnm-light .message-header * { color: #BFEFF0; }
+.chat-message.dnm-light .message-sender { font-family: var(--dnm-label); font-weight: 600; font-size: 18px; }
+.dnm-cardbody { display: grid; gap: 7px; }
+.dnm-cardbody p { margin: 0; line-height: 1.25; }
+.dnm-cardbody h4 { font-family: var(--dnm-label); font-weight: 600; font-size: 18px; color: #8FE6E8; }
+.dnm-cardbody .for { font-size: 16px; color: #CDEFF0; }
+.dnm-light .dnm-cardbody .die { --size: 46px; font-size: 24px; font-weight: 500; }
+.dnm-light .dnm-cardbody .die:disabled { opacity: 1; }
+.dnm-light .dnm-cardbody .die.small { --size: 32px; font-size: 18px; }
+.dnm-cardbody .die b { font-weight: inherit; }
+/* 2 successes: filled. 1: bright ring. None: dim ring. A complication is always the Threat colour. */
+.dnm-cardbody .die.s2 { color: var(--dnm-deep) !important; }
+.dnm-cardbody .die.s2::before { background: var(--dnm-glow) !important; }
+.dnm-cardbody .die.s0 { background: #4d7885; color: #B9D3D9 !important; }
+.dnm-cardbody .die.bad { background: var(--dnm-threat-mark); color: var(--dnm-threat) !important; }
+.dnm-cardbody .die:not(:disabled):hover::before { background: #1a6477; }
+.dnm-cardbody .die.s2:not(:disabled):hover::before { background: #9df3f4 !important; }
+.dnm-cardbody .helper { display: flex; align-items: center; gap: 8px; }
+.dnm-cardbody .verdict { font-size: 18px; }
+.dnm-cardbody .verdict em { color: var(--dnm-threat); font-style: normal; }
+.dnm-cardbody .damage { font-family: var(--dnm-label); font-size: 22px; border-top: 1.5px solid var(--dnm-threat-mark); padding-top: 4px; }
+.dnm-cardbody .damage b { color: var(--dnm-threat); font-size: 27px; }
+.dnm-cardbody .purse { font-family: var(--dnm-label); font-size: 18px; }
+.dnm-cardbody .purse b { font-size: 25px; color: var(--dnm-glow); }
+.dnm-cardbody .acts { display: grid; gap: 4px; }
+.dnm-cardbody .acts:empty { display: none; }
+.dnm-cardbody .row { display: flex; gap: 3px; }
+.dnm-light .dnm-cardbody .acts .undo { width: 32px; flex: none; justify-content: center; border: 0; }
+.dnm-cardbody .steps { display: flex; align-items: center; gap: 4px; font-family: var(--dnm-label); font-weight: 500; font-size: 18px; border-left: 4px solid var(--dnm-glow); background: rgb(47 217 220 / 14%); padding: 0 4px 0 10px; min-height: 31px; }
+.dnm-cardbody .steps.taken { opacity: .55; }
+.dnm-cardbody .steps > span { margin-right: auto; }
+.dnm-cardbody .steps i { font-style: normal; padding-right: 6px; }
+.dnm-light .dnm-cardbody .steps button { width: 36px; padding: 3px 0; justify-content: center; border: 0; background: rgb(47 217 220 / 22%); }
+.dnm-light .dnm-cardbody .steps button.threat { background: rgb(224 111 208 / 32%); }
+.dnm-note p { margin: 0 0 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dnm-cardbody .die { animation: dnm-land .28s ease-out backwards; }
+  .dnm-cardbody .die:nth-child(2) { animation-delay: .05s; } .dnm-cardbody .die:nth-child(3) { animation-delay: .1s; } .dnm-cardbody .die:nth-child(4) { animation-delay: .15s; } .dnm-cardbody .die:nth-child(5) { animation-delay: .2s; }
+  @keyframes dnm-land { from { transform: translateY(-9px) rotate(-14deg); opacity: 0; } }
+}
