@@ -1,10 +1,10 @@
 /** The character sheet: a survivor's own field notebook page (Player's Guide 93-126). */
-import { BOND_KINDS, DEPARTED } from "../config.mjs?v=0.1.3";
-import { SHUT_DOWN } from "../rules/dice.mjs?v=0.1.3";
-import { GROWTH_MAX } from "../rules/creation.mjs?v=0.1.3";
-import { ask, choices, esc, loc, template, warn } from "../util.mjs?v=0.1.3";
-import { DnmActorSheet, PARTIALS, enrich } from "./actor-base.mjs?v=0.1.3";
-import * as windows from "../apps/dialogs.mjs?v=0.1.3";
+import { BOND_KINDS, DEPARTED } from "../config.mjs?v=0.1.4";
+import { SHUT_DOWN } from "../rules/dice.mjs?v=0.1.4";
+import { GROWTH_MAX } from "../rules/creation.mjs?v=0.1.4";
+import { ask, choices, esc, loc, template, warn } from "../util.mjs?v=0.1.4";
+import { DnmActorSheet, PARTIALS, enrich } from "./actor-base.mjs?v=0.1.4";
+import * as windows from "../apps/dialogs.mjs?v=0.1.4";
 
 const TABS = [["sheet", "ra-compass"], ["gear", "ra-ammo-bag"], ["talents", "ra-lightning-trio"], ["journal", "ra-quill-ink"]];
 const ONE_ONLY = ["origin", "temperament"];

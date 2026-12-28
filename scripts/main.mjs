@@ -1,19 +1,20 @@
 /** Dreams and Machines for Foundry VTT v14. Registers everything; the work is in the files it imports. */
-import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.3";
-import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.3";
-import { ITEM_MODELS } from "./data/items.mjs?v=0.1.3";
-import { DnmActor } from "./documents/actor.mjs?v=0.1.3";
-import { DnmItem } from "./documents/item.mjs?v=0.1.3";
-import { Pools, registerPools } from "./pools.mjs?v=0.1.3";
-import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.3";
-import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.3";
-import { CharacterSheet } from "./sheets/character.mjs?v=0.1.3";
-import { NpcSheet } from "./sheets/npc.mjs?v=0.1.3";
-import { VehicleSheet } from "./sheets/vehicle.mjs?v=0.1.3";
-import { PARTIALS } from "./sheets/actor-base.mjs?v=0.1.3";
-import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.3";
-import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.3";
-import { template } from "./util.mjs?v=0.1.3";
+import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.4";
+import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.4";
+import { ITEM_MODELS } from "./data/items.mjs?v=0.1.4";
+import { DnmActor } from "./documents/actor.mjs?v=0.1.4";
+import { DnmItem } from "./documents/item.mjs?v=0.1.4";
+import { Pools, registerPools } from "./pools.mjs?v=0.1.4";
+import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.4";
+import { DnmNote } from "./canvas/note.mjs?v=0.1.4";
+import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.4";
+import { CharacterSheet } from "./sheets/character.mjs?v=0.1.4";
+import { NpcSheet } from "./sheets/npc.mjs?v=0.1.4";
+import { VehicleSheet } from "./sheets/vehicle.mjs?v=0.1.4";
+import { PARTIALS } from "./sheets/actor-base.mjs?v=0.1.4";
+import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.4";
+import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.4";
+import { template } from "./util.mjs?v=0.1.4";
 
 Hooks.once("init", () => {
   console.log(`Dreams and Machines | version ${VERSION}`);
@@ -23,6 +24,7 @@ Hooks.once("init", () => {
 
   CONFIG.Actor.documentClass = DnmActor;
   CONFIG.Item.documentClass = DnmItem;
+  CONFIG.Note.objectClass = DnmNote;
   Object.assign(CONFIG.Actor.dataModels, ACTOR_MODELS);
   Object.assign(CONFIG.Item.dataModels, ITEM_MODELS);
   CONFIG.Actor.trackableAttributes = {

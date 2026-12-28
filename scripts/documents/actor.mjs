@@ -1,10 +1,10 @@
-import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.3";
-import { Pools } from "../pools.mjs?v=0.1.3";
-import { loc, warn } from "../util.mjs?v=0.1.3";
-import { secondWindCost } from "../rules/economy.mjs?v=0.1.3";
-import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.3";
-import { groupLoss, promote, splitThreat } from "../rules/npc.mjs?v=0.1.3";
-import { splitAvoid } from "../rules/vehicle.mjs?v=0.1.3";
+import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.4";
+import { Pools } from "../pools.mjs?v=0.1.4";
+import { loc, warn } from "../util.mjs?v=0.1.4";
+import { secondWindCost } from "../rules/economy.mjs?v=0.1.4";
+import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.4";
+import { groupLoss, promote, rebuild, splitThreat, swapParts } from "../rules/npc.mjs?v=0.1.4";
+import { splitAvoid } from "../rules/vehicle.mjs?v=0.1.4";
 
 export class DnmActor extends Actor {
   /** @inheritDoc */
@@ -27,7 +27,7 @@ export class DnmActor extends Actor {
   /** @inheritDoc */
   async _preUpdate(changes, options, user) {
     if ( (await super._preUpdate(changes, options, user)) === false ) return false;
-    if ( this.type === "npc" ) this.#promote(changes);
+    if ( this.type === "npc" ) { this.#promote(changes); this.#rebuild(changes, options); }
     // Reaching 0 Spirit exhausts a character, however it was spent (PG 80).
     if ( this.type !== "character" ) return;
     const spirit = foundry.utils.getProperty(changes, "system.spirit.value");
@@ -45,6 +45,51 @@ export class DnmActor extends Actor {
       attributes: wrap(made.attributes), skills: wrap(made.skills), injuriesToDefeat: { max: made.injuries },
       personalThreat: { max: made.threat, value: s.personalThreat.max ? s.personalThreat.value : made.threat }
     } });
+  }
+
+  /** A Waker's numbers follow its size, and its action table its function (GM 160-167). Numbers sent in the same change win. */
+  #rebuild(changes, options) {
+    const s = this.system._source, sent = foundry.utils.getProperty(changes, "system.waker") ?? {};
+    const tier = foundry.utils.getProperty(changes, "system.tier") ?? s.tier, born = (tier === "waker") && (s.tier !== "waker");
+    if ( (tier !== "waker") || options.dnmKeepParts ) return;
+    const blank = born && [...Object.values(s.attributes), ...Object.values(s.skills)].every(v => v.value === null);
+    const size = sent.size ?? s.waker.size, resized = blank || (!born && (size !== s.waker.size));
+    if ( resized ) {
+      // A new Waker takes the book's numbers over the ones it would have been promoted with.
+      const made = rebuild(size, sent.condition ?? s.waker.condition), system = changes.system ??= {};
+      changes.system = blank ? foundry.utils.mergeObject(system, made) : foundry.utils.mergeObject(made, system);
+    }
+    const kinds = [];
+    if ( resized ) kinds.push("size");
+    if ( blank || (!born && sent.function && (sent.function !== s.waker.function)) ) kinds.push("function");
+    if ( kinds.length ) options.dnmParts = kinds;
+  }
+
+  /** @inheritDoc */
+  _onUpdate(changes, options, userId) {
+    super._onUpdate(changes, options, userId);
+    if ( options.dnmParts && (userId === game.user.id) ) this.#swapParts(options.dnmParts);
+  }
+
+  /** Take off the parts of the old size or function and put on the new ones, copied from the compendium. */
+  async #swapParts(kinds) {
+    const pack = game.packs.get(`${SYSTEM_ID}.dnm-npc-parts`), partOf = item => item.getFlag(SYSTEM_ID, "waker") ?? null;
+    const parts = (pack ? await pack.getDocuments() : []).filter(partOf);
+    if ( !parts.length ) return warn("Waker.noParts");
+    const own = this.items.map(i => ({ id: i.id, name: i.name, type: i.type, part: partOf(i), ranged: (i.type === "action") && (i.system.range.from !== null) }));
+    const list = parts.map(p => ({ name: p.name, type: p.type, part: partOf(p), item: p }));
+    for ( const kind of kinds ) {
+      const { remove, add, kept } = swapParts(kind, this.system.waker[kind], own, list);
+      if ( remove.length ) await this.deleteEmbeddedDocuments("Item", remove);
+      if ( add.length ) await this.createEmbeddedDocuments("Item", add.map(p => game.items.fromCompendium(p.item)));
+      if ( kept ) ui.notifications.info(loc("Waker.keptActions", { name: this.name }));
+      const truths = add.flatMap(p => p.part.truths ?? []);
+      if ( kind === "size" ) {
+        const old = this.system.toObject().truths;
+        await this.update({ "system.truths": [...truths.map(text => ({ text, origin: "waker" })), ...old.filter(t => t.origin !== "waker")] });
+      }
+    }
+    return this;
   }
 
   /** An NPC's injuries are counted as they are written down and as they are struck off. */

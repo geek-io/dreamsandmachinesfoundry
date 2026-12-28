@@ -3,11 +3,15 @@
  * A field is {path, kind}. Its label and tooltip are DNM.Field.<key> and DNM.FieldTip.<key>; the key is the last part of the
  * path unless `key` says otherwise.
  */
-import * as C from "../config.mjs?v=0.1.3";
-import { choices, loc } from "../util.mjs?v=0.1.3";
+import * as C from "../config.mjs?v=0.1.4";
+import { choices, loc } from "../util.mjs?v=0.1.4";
 
 const num = (path, key, extra) => ({ path, kind: "number", key, ...extra });
 const txt = (path, key, extra) => ({ path, kind: "text", key, ...extra });
+/** Text that can run to several lines, and grows to show them. */
+const long = (path, key) => ({ path, kind: "long", key });
+/** A pointer to something in the world or a compendium: shown by its name once it finds it. */
+const link = (path, key) => ({ path, kind: "link", key });
 const chk = (path, key) => ({ path, kind: "check", key });
 const sel = (path, keys, prefix, key) => ({ path, kind: "select", keys, prefix, key });
 const words = (path, key) => ({ path, kind: "strings", key, wide: true });
@@ -24,7 +28,7 @@ const STOCK = { title: "stock", fields: [
   num("stock.supplyCost"), num("stock.batch"), chk("stock.foundOnly"), chk("stock.equipped")
 ] };
 const POWER = { title: "power", fields: [sel("power.recharge", C.RECHARGES, "Recharge"), chk("power.charged"), chk("power.canDischarge"), txt("power.note", "powerNote")] };
-const DAMAGE = [sel("mode", C.DAMAGE_MODES, "Mode"), txt("label", "damageLabel"), txt("injury"), num("rating"), num("count", "damageCount"), txt("special")];
+const DAMAGE = [sel("mode", C.DAMAGE_MODES, "Mode"), txt("label", "damageLabel"), txt("injury"), num("rating"), num("count", "damageCount"), txt("special"), words("qualities", "damageQualities")];
 const TRUTHS = { title: "truths", fields: [rows("truths", [txt("text", "truthText"), sel("kind", C.TRUTH_KINDS, "TruthKind", "truthKind"), sel("effect", ["", ...C.TRUTH_EFFECTS], "Truth", "truthEffect"), chk("temporary")])] };
 const GOALS = { title: "goals", fields: [txt("goals.short", "goalShort", { wide: true }), txt("goals.long", "goalLong", { wide: true })] };
 
@@ -65,8 +69,8 @@ export const ITEM_FIELDS = {
     { title: "nanogram", fields: [txt("nanogram.kind", "nanogramKind"), sel("nanogram.attribute", ATTR, "Attribute"), sel("nanogram.skill", SKILL, "Skill"), txt("words", undefined, { wide: true }), txt("gestures", undefined, { wide: true })] }],
   injury: [{ fields: [num("rating", "injuryRating"), sel("state", ["untreated", "treated"], "InjuryState", "injuryState"), num("bedsDone"), num("untreatedBeds"), chk("delayed"), chk("deadly"), chk("nonLethal")] }],
   structure: [
-    { fields: [num("techLevel", "structureTech"), num("scale"), txt("buildTime"), txt("requires", "requiresText"), num("rpOverride"), num("coinOverride"), num("progress"), txt("eventTable")] },
-    { title: "improvements", fields: [rows("improvements", [txt("name", "improvementName"), txt("text", "improvementText"), txt("quest"), txt("reward"), num("rpCost"), num("coinCost"), chk("built")])] }],
+    { fields: [num("techLevel", "structureTech"), num("scale"), txt("buildTime"), txt("requires", "requiresText"), num("rpOverride"), num("coinOverride"), num("progress"), link("eventTable")] },
+    { title: "improvements", fields: [rows("improvements", [txt("name", "improvementName"), long("text", "improvementText"), long("quest"), long("reward"), num("rpCost"), num("coinCost"), chk("built")])] }],
   hazard: [
     { fields: [num("threatCost"), sel("test.attribute", ATTR, "Attribute"), sel("test.skill", SKILL, "Skill"), num("test.difficulty", "difficulty"), txt("truth", undefined, { wide: true })] },
     { title: "damage", fields: [sel("damage.mode", C.DAMAGE_MODES, "Mode"), txt("damage.injury", "injury"), num("damage.rating", "rating"), num("damage.count", "damageCount"), txt("damage.special", "special")] }]
@@ -96,6 +100,12 @@ function prepare(field, source, name, disabled) {
   const value = field.path ? get(source, field.path) : source;
   const out = { ...field, ...labels(field), name, value, disabled, is: { [field.kind]: true } };
   if ( field.kind === "select" ) out.options = Object.entries(choices(field.keys, field.prefix)).map(([v, label]) => ({ value: v, label, selected: v === value }));
+  if ( field.kind === "link" ) {
+    let target = null;
+    try { target = value ? fromUuidSync(value) : null; } catch { /* Not a pointer at all: it stays plain text. */ }
+    out.is = target ? { link: true } : { text: true };
+    out.linked = target?.name;
+  }
   if ( field.kind === "strings" ) { out.value = (value ?? []).join(", "); out.is = { text: true }; }
   if ( field.kind === "keyed" ) out.cells = field.keys.map(k => ({ label: loc(`${field.prefix}.${k}`), name: `${name}.${k}${field.leaf}`, value: get(value, `${k}${field.leaf}`) }));
   if ( field.kind === "rows" ) {

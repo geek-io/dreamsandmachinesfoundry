@@ -8,6 +8,43 @@ export const CONDITIONS = {
   sheltered: { range: 1, injuries: 0, protection: 0, threat: 2 }
 };
 
+/** What each size of Waker is built with (GM 161-163), before its condition. */
+const size = (threat, injuries, protection, attributes, skills) => ({
+  threat, injuries, protection: { value: protection, breaker: protection / 2 },
+  attributes: Object.fromEntries(["might", "quickness", "insight", "resolve"].map((k, i) => [k, attributes[i]])),
+  skills: Object.fromEntries(["move", "fight", "sneak", "talk", "operate", "study", "survive"].map((k, i) => [k, skills[i]]))
+});
+export const WAKER_SIZES = {
+  small: size(3, 2, 4, [10, 12, 8, 6], [4, 2, 2, 1, 3, 3, 1]),
+  medium: size(5, 3, 6, [12, 8, 6, 10], [3, 4, 1, 1, 3, 2, 2]),
+  large: size(7, 4, 8, [14, 6, 10, 12], [2, 4, 1, 1, 3, 2, 3])
+};
+
+/** The changes that rebuild a Waker at another size. Its Personal Threat starts full; injuries it has suffered stay. */
+export function rebuild(sizeKey, condition) {
+  const s = WAKER_SIZES[sizeKey], wrap = scores => Object.fromEntries(Object.entries(scores).map(([k, value]) => [k, { value }]));
+  return {
+    attributes: wrap(s.attributes), skills: wrap(s.skills), protection: { ...s.protection }, injuriesToDefeat: { max: s.injuries },
+    personalThreat: { max: s.threat, value: Math.max(0, s.threat + (CONDITIONS[condition] ?? CONDITIONS.intact).threat) }
+  };
+}
+
+/**
+ * Which of a Waker's parts to take off and which to put on when its size or function changes.
+ * A part the book gives carries {size} or {function}; anything without one was added by hand and is never touched.
+ * @param {"size"|"function"} kind
+ * @param {string} key                                 The new size or function.
+ * @param {{id: string, name: string, type: string, part: object|null, ranged: boolean}[]} own   What the Waker has now.
+ * @param {{name: string, type: string, part: object}[]} parts                                   Every part there is.
+ * @returns {{remove: string[], add: object[], kept: boolean}}  `kept` says it has an action table of its own, so none was added.
+ */
+export function swapParts(kind, key, own, parts) {
+  const remove = own.filter(i => i.part?.[kind]).map(i => i.id), left = own.filter(i => !i.part?.[kind]);
+  const kept = (kind === "function") && left.some(i => i.ranged);
+  const add = kept ? [] : parts.filter(p => (p.part?.[kind] === key) && !left.some(i => (i.type === p.type) && (i.name === p.name)));
+  return { remove, add, kept };
+}
+
 /** A Waker's working numbers. The Breaker number keeps its share of the ordinary one. */
 export function applyCondition(condition, { injuries, protection, breaker, threat }) {
   const c = CONDITIONS[condition] ?? CONDITIONS.intact;

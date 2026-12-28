@@ -1,7 +1,7 @@
 /** A plain, working sheet for settlements. Their own sheet comes in a later version. */
-import { ACTOR_FIELDS, collect, prepareSections } from "./fields.mjs?v=0.1.3";
-import { ROW_ACTIONS } from "./item.mjs?v=0.1.3";
-import { loc, template } from "../util.mjs?v=0.1.3";
+import { ACTOR_FIELDS, collect, prepareSections } from "./fields.mjs?v=0.1.4";
+import { ROW_ACTIONS } from "./item.mjs?v=0.1.4";
+import { loc, template } from "../util.mjs?v=0.1.4";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const HOLDS = { settlement: ["structure"] };

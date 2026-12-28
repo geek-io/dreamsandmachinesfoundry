@@ -1,7 +1,7 @@
 /** Lists the whole system reads. No Foundry globals: tests and the importer use this file too. */
 
 export const SYSTEM_ID = "dreamsandmachines";
-export const VERSION = "0.1.3";
+export const VERSION = "0.1.4";
 
 export const ATTRIBUTES = ["might", "quickness", "insight", "resolve"];
 export const SKILLS = ["move", "fight", "sneak", "talk", "operate", "study", "survive"];
@@ -36,9 +36,9 @@ export const RULE_KEYS = ["bonusDie", "reroll", "bonusMomentum", "difficulty", "
 
 /** Qualities by the item they belong to. `number` marks the ones printed with a number. */
 export const QUALITIES = {
-  weapon: { ammo: {}, breaker: {}, burst: {}, heavy: {}, longRanged: {}, loud: {}, mine: {}, nonLethal: {}, quiet: {}, scary: {} },
-  armor: { bulky: {}, mobile: {}, handy: {}, environment: {}, scary: {} },
-  vehicle: { cumbersome: {}, highPerformance: {}, hover: {}, resilient: { number: true }, rugged: {}, singleSeat: {}, tough: { number: true } }
+  weapon: { ammo: {}, breaker: {}, burst: {}, heavy: {}, longRanged: {}, loud: {}, mine: {}, nonLethal: {}, quiet: {}, scary: {}, wire: {} },
+  armor: { bulky: {}, mobile: {}, handy: {}, environment: {}, scary: {}, camo: {}, charge: {}, interface: {}, stealth: {}, wire: {} },
+  vehicle: { cumbersome: {}, highPerformance: {}, hover: {}, resilient: { number: true }, roadSpeed: {}, rugged: {}, singleSeat: {}, tough: { number: true } }
 };
 
 

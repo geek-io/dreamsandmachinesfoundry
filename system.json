@@ -2,7 +2,7 @@
   "id": "dreamsandmachines",
   "title": "Dreams and Machines",
   "description": "A Foundry VTT v14 game system for Dreams and Machines, the science fantasy roleplaying game published by Modiphius Entertainment.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -14,7 +14,7 @@
     }
   ],
   "esmodules": [
-    "scripts/entry-0.1.3.mjs"
+    "scripts/entry-0.1.4.mjs"
   ],
   "styles": [
     "styles/rpg-awesome.css",
@@ -27,6 +27,7 @@
     "styles/item.css",
     "styles/roll.css",
     "styles/pools.css",
+    "styles/journal.css",
     "styles/dark.css"
   ],
   "languages": [
@@ -34,6 +35,188 @@
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "dnm-origins",
+      "label": "Origins, Archetypes and Temperaments",
+      "type": "Item",
+      "path": "packs/dnm-origins",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-talents",
+      "label": "Talents",
+      "type": "Item",
+      "path": "packs/dnm-talents",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-equipment",
+      "label": "Equipment and Services",
+      "type": "Item",
+      "path": "packs/dnm-equipment",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-glifs-patterns",
+      "label": "GLIFs and Patterns",
+      "type": "Item",
+      "path": "packs/dnm-glifs-patterns",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-vehicles",
+      "label": "Vehicles",
+      "type": "Actor",
+      "path": "packs/dnm-vehicles",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-npcs",
+      "label": "NPCs",
+      "type": "Actor",
+      "path": "packs/dnm-npcs",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-npc-parts",
+      "label": "NPC Abilities and Waker Parts",
+      "type": "Item",
+      "path": "packs/dnm-npc-parts",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-hazards",
+      "label": "Hazards",
+      "type": "Item",
+      "path": "packs/dnm-hazards",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-structures",
+      "label": "Settlement Structures",
+      "type": "Item",
+      "path": "packs/dnm-structures",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-settlements",
+      "label": "Settlements",
+      "type": "Actor",
+      "path": "packs/dnm-settlements",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-tables",
+      "label": "Roll Tables",
+      "type": "RollTable",
+      "path": "packs/dnm-tables",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-scenes",
+      "label": "Maps",
+      "type": "Scene",
+      "path": "packs/dnm-scenes",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dnm-rules",
+      "label": "Rules and Adventures",
+      "type": "JournalEntry",
+      "path": "packs/dnm-rules",
+      "system": "dreamsandmachines",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Dreams and Machines",
+      "sorting": "m",
+      "color": "#00717a",
+      "packs": [],
+      "folders": [
+        {
+          "name": "For players",
+          "sorting": "m",
+          "color": "#00717a",
+          "packs": [
+            "dnm-origins",
+            "dnm-talents",
+            "dnm-equipment",
+            "dnm-glifs-patterns",
+            "dnm-vehicles",
+            "dnm-structures"
+          ]
+        },
+        {
+          "name": "For the Gamemaster",
+          "sorting": "m",
+          "color": "#783080",
+          "packs": [
+            "dnm-npcs",
+            "dnm-npc-parts",
+            "dnm-hazards",
+            "dnm-settlements",
+            "dnm-tables",
+            "dnm-scenes",
+            "dnm-rules"
+          ]
+        }
+      ]
     }
   ],
   "documentTypes": {
@@ -144,7 +327,7 @@
   "secondaryTokenAttribute": "supply",
   "url": "https://github.com/geek-io/dreamsandmachinesfoundry",
   "manifest": "https://github.com/geek-io/dreamsandmachinesfoundry/releases/latest/download/system.json",
-  "download": "https://github.com/geek-io/dreamsandmachinesfoundry/releases/download/v0.1.3/dreamsandmachines-0.1.3.zip",
+  "download": "https://github.com/geek-io/dreamsandmachinesfoundry/releases/download/v0.1.4/dreamsandmachines-0.1.4.zip",
   "license": "LICENSE",
   "readme": "README.md"
 }

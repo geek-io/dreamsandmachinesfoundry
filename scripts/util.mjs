@@ -1,5 +1,5 @@
 /** Small helpers for the windows. */
-import { SYSTEM_ID } from "./config.mjs?v=0.1.3";
+import { SYSTEM_ID } from "./config.mjs?v=0.1.4";
 
 export const loc = (key, data) => data ? game.i18n.format(`DNM.${key}`, data) : game.i18n.localize(`DNM.${key}`);
 export const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
