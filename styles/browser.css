@@ -1,0 +1,114 @@
+/* The compendium browser. A machine's light all around, and what it found lying on paper in the middle. */
+.dnm-browser > .window-content { display: grid; grid-template: "console console console" auto "shelves shelves shelves" auto "rail list card" minmax(0, 1fr) / 206px minmax(0, 1fr) minmax(0, 350px); gap: 10px 16px; overflow: hidden; container: dnm-finder / inline-size; }
+.finder-console { grid-area: console; display: flex; align-items: center; gap: 20px; }
+.finder-console .line { flex: 1; display: flex; align-items: center; gap: 10px; color: var(--dnm-glow); font-size: 24px; border-bottom: 2px solid var(--dnm-glow); background: rgb(47 217 220 / 10%); padding-left: 10px; }
+.dnm-light .finder-console .line input { font-size: 25px; font-weight: 500; padding: 4px 8px 3px 0; border: 0; background: none; }
+.finder-console .line:focus-within { background: rgb(47 217 220 / 18%); }
+.finder-console .line input:focus-visible { outline: 0; }
+.dnm-light :is(.finder-console, .finder-rail) input::placeholder { color: #A9D6DA; opacity: 1; }
+.finder-console .in-text { display: flex; align-items: center; gap: 7px; font-family: var(--dnm-label); font-size: 18px; cursor: pointer; white-space: nowrap; }
+
+/* The shelves: the characters' things in cyan, the GM's in magenta. */
+.finder-shelves { grid-area: shelves; display: grid; gap: 4px; }
+.finder-shelves > div { display: flex; flex-wrap: wrap; gap: 3px; }
+.finder-shelves button { width: auto; display: inline-flex; align-items: baseline; gap: 7px; padding: 2px 10px 2px 8px; font-family: var(--dnm-label); font-weight: 500; font-size: 18px; line-height: 1.25; color: #EAFBFB; background: rgb(47 217 220 / 13%); border-bottom: 2px solid rgb(47 217 220 / 45%); }
+.finder-shelves button b { font-weight: 600; font-size: 15px; color: #8FE6E8; }
+.finder-shelves button:hover { background: rgb(47 217 220 / 28%); }
+.finder-shelves button.none:not(.on) { color: #9DC3C9; background: none; border-color: rgb(47 217 220 / 22%); }
+.finder-shelves button.on, .finder-shelves button.on b { background: var(--dnm-glow); color: var(--dnm-deep); border-color: var(--dnm-glow); }
+.finder-shelves .theirs { --dnm-focus: var(--dnm-threat); }
+.finder-shelves .theirs button { background: rgb(224 111 208 / 15%); border-color: rgb(224 111 208 / 50%); }
+.finder-shelves .theirs button b { color: var(--dnm-threat); }
+.finder-shelves .theirs button:hover { background: rgb(224 111 208 / 30%); }
+.finder-shelves .theirs button.none:not(.on) { background: none; border-color: rgb(224 111 208 / 25%); }
+.finder-shelves .theirs button.on, .finder-shelves .theirs button.on b { background: var(--dnm-threat); color: #2b0b27; border-color: var(--dnm-threat); }
+
+.finder-rail { grid-area: rail; overflow-y: auto; scrollbar-width: thin; padding: 2px 8px 4px 2px; display: flex; flex-direction: column; gap: 13px; }
+.finder-rail > * { flex: none; }
+.finder-rail .group { display: grid; gap: 4px; }
+.finder-rail .books { gap: 2px; }
+.finder-rail .books button { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; font-family: var(--dnm-label); font-weight: 500; font-size: 17px; line-height: 1.2; padding: 3px 8px; border-left: 4px solid rgb(143 230 232 / 35%); background: rgb(47 217 220 / 7%); }
+.finder-rail .books button b { font-weight: 500; font-size: 15px; color: #8FE6E8; }
+.finder-rail :is(.books, .marks) button:hover { background: rgb(47 217 220 / 26%); }
+.finder-rail .books button.on { border-color: var(--dnm-glow); background: rgb(47 217 220 / 32%); color: #fff; }
+.finder-rail .hexes { gap: 4px; }
+.finder-rail .dnm-hex { --size: 42px; font-family: var(--dnm-label); font-weight: 600; font-size: 20px; color: #EAFBFB; }
+.finder-rail .dnm-hex.on { color: var(--dnm-deep); }
+.finder-rail .dnm-hex:disabled { opacity: .32; }
+.finder-rail .dnm-hex:not(:disabled, .on):hover::before { background: var(--dnm-deep-hi); }
+.finder-rail .marks { display: flex; flex-wrap: wrap; gap: 3px; }
+.finder-rail .marks button { width: auto; font-family: var(--dnm-label); font-weight: 500; font-size: 16px; line-height: 1.2; padding: 2px 8px; background: rgb(47 217 220 / 10%); border: 1px solid rgb(47 217 220 / 40%); }
+.finder-rail .marks button.on { background: var(--dnm-glow); border-color: var(--dnm-glow); color: var(--dnm-deep); }
+.finder-rail input[type="number"] { text-align: left; }
+
+/* Paper, lying in the light. */
+.dnm-browser :is(.finder-list, .finder-card) {
+  --color-text-primary: var(--dnm-ink); --color-text-secondary: var(--dnm-ink); --color-text-emphatic: var(--dnm-ink); --color-text-hyperlink: var(--dnm-line); --dnm-focus: var(--dnm-line);
+  color: var(--dnm-ink); background: var(--dnm-paper) url("../assets/paper.svg"); min-height: 0; min-width: 0;
+}
+body.theme-dark .dnm-browser :is(.finder-list, .finder-card) { background-image: url("../assets/paper-dark.svg"); }
+.dnm-browser .dnm-paper .dnm-label { color: var(--dnm-line); }
+
+.finder-list { grid-area: list; display: flex; flex-direction: column; clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px)); }
+.finder-list :is(header, li:not(.more)) { display: grid; grid-template-columns: var(--finder-columns); align-items: center; }
+.finder-list header { flex: none; padding: 0 14px 0 8px; background: var(--dnm-solid); scrollbar-gutter: stable; }
+.finder-list header button { font-family: var(--dnm-label); font-weight: 600; font-size: 16px; line-height: 1.2; color: #fff; padding: 5px 2px; white-space: nowrap; }
+.finder-list header button:first-child { text-align: left; justify-content: start; padding-left: 6px; font-size: 18px; }
+.finder-list header button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.finder-list header button:focus-visible { outline-color: #fff; outline-offset: -2px; }
+.finder-list .way { display: inline-block; width: 9px; height: 7px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); vertical-align: 1px; }
+.finder-list .way.down { transform: scaleY(-1); }
+.finder-list .rows { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--dnm-line) transparent; list-style: none; margin: 0; padding: 0 0 22px; }
+.finder-list li { margin: 0; padding: 0 4px 0 8px; border-bottom: 1px solid color-mix(in srgb, var(--dnm-line) 32%, transparent); position: relative; cursor: grab; }
+.finder-list li.more { padding: 8px 14px; border: 0; cursor: default; }
+.finder-list .what { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 4px 6px; text-align: left; justify-content: stretch; white-space: normal; }
+.finder-list .what img { width: 34px; height: 34px; object-fit: contain; border: 0; }
+.finder-list .what b { display: block; font-family: var(--dnm-hand); font-weight: 400; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+.finder-list .what small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: var(--dnm-label); font-weight: 500; font-size: 15px; line-height: 1.2; color: color-mix(in srgb, var(--dnm-ink) 82%, transparent); }
+.finder-list :is(.num, .book) { font-family: var(--dnm-label); font-weight: 500; font-size: 18px; text-align: center; white-space: nowrap; }
+.finder-list .book { font-size: 16px; overflow: hidden; text-overflow: ellipsis; }
+.finder-list li:not(.more):hover { background: color-mix(in srgb, var(--dnm-teal-bright) 13%, transparent); }
+.finder-list li.dnm-gm:hover { background: color-mix(in srgb, var(--dnm-plum) 13%, transparent); }
+.finder-list li.on { background: var(--dnm-paper-hi); box-shadow: inset 6px 0 0 var(--dnm-line); }
+.finder-list .what:focus-visible { outline-offset: -2px; }
+.finder-list .nothing { margin: auto; padding: 20px 34px; text-align: center; font-size: 19px; line-height: 1.35; max-width: 46ch; }
+.finder-list .nothing p { margin: 0 0 14px; }
+.finder-list .nothing .dnm-buttons { justify-content: center; }
+
+/* The card is cut out like the ones on a sheet, but lies straight: it is for reading. */
+.finder-card { grid-area: card; padding: 16px 14px; display: flex; flex-direction: column; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); }
+.dnm-browser .finder-card .dnm-itemcard { transform: none; min-height: 0; display: flex; flex-direction: column; }
+.finder-card .inner { display: flex; flex-direction: column; min-height: 0; }
+.finder-card h4 { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--dnm-hand); font-weight: 400; font-size: 25px; line-height: 1.15; color: var(--dnm-ink); cursor: grab; }
+.finder-card h4 img { width: 38px; height: 38px; object-fit: contain; border: 0; flex: none; }
+.finder-card .scroll { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--dnm-line) transparent; }
+.finder-card .large { display: block; width: 100%; border: 0; border-bottom: 1.5px solid var(--dnm-line); }
+.finder-card .cells { display: flex; flex-wrap: wrap; gap: 1.5px; background: color-mix(in srgb, var(--dnm-line) 55%, var(--dnm-paper-hi)); }
+.finder-card .cells .cell { flex: 1 1 86px; border: 0; background: var(--dnm-paper-hi); }
+.finder-card .dnm-text { padding: 8px 12px 4px; font-size: 17px; }
+.finder-card .dnm-text :is(h1, h2, h3, h4, h5) { display: block; font-family: var(--dnm-label); font-weight: 600; font-size: 20px; text-align: left; color: var(--dnm-line); border: 0; padding: 0; margin: 12px 0 4px; cursor: auto; }
+.finder-card .dnm-text p { margin: 0 0 8px; }
+.finder-card .dnm-text ul { padding-left: 18px; margin: 4px 0; }
+.finder-card .dnm-text table { background: none; border: 1px solid color-mix(in srgb, var(--dnm-line) 50%, transparent); font-size: 15px; }
+.finder-card .dnm-text :is(thead, tr) { background: none; color: inherit; text-shadow: none; }
+.finder-card .dnm-text img { max-width: 100%; height: auto; }
+.finder-card :is(.dnm-text, dd) a.content-link { background: none; border: 0; padding: 0; color: var(--dnm-line); text-decoration: underline; text-underline-offset: 2px; white-space: normal; }
+.finder-card .results { margin: 0; display: grid; grid-template-columns: auto 1fr; }
+.finder-card .results > * { margin: 0; padding: 5px 10px; border-bottom: 1px solid color-mix(in srgb, var(--dnm-line) 35%, transparent); line-height: 1.3; }
+.finder-card .results dt { font-family: var(--dnm-label); font-weight: 700; font-size: 18px; color: var(--dnm-line); text-align: center; }
+.finder-card .results dd > p { margin: 0; }
+.finder-card .from { margin: 0; padding: 4px 12px 8px; font-style: italic; font-size: 16px; }
+.finder-card .foot { flex: none; border-top: 1.5px solid var(--dnm-line); }
+.dnm-browser .finder-card .foot .main { background: var(--dnm-solid); color: #fff; border-color: var(--dnm-solid); }
+.dnm-browser .finder-card .foot .main:not(:disabled):is(:hover, :focus-visible) { background: var(--dnm-pressed); }
+.finder-card .foot small { font-size: 15px; font-style: italic; line-height: 1.2; flex-basis: 100%; }
+.finder-card .hint { margin: auto auto 12px; font-style: italic; text-align: center; }
+.finder-card .hint + .dnm-glif { width: 170px; height: 128px; margin: 0 auto auto; }
+
+/* Narrow windows: the card moves under the list. */
+@container dnm-finder (width < 900px) {
+  .finder-card { grid-column: list-start / card-end; grid-row: 4; max-height: 300px; }
+  .finder-list { grid-column: list-start / card-end; }
+}
+.dnm-browser .finder-list .dnm-add { color: var(--dnm-line); }
+.dnm-browser .finder-list .dnm-add:is(:hover, :focus-visible) { color: #fff; text-decoration: none; }

@@ -1,0 +1,20 @@
+<section class="finder-list dnm dnm-paper" style="--finder-columns: {{template}}">
+  {{#if nothing}}
+  <div class="nothing"><p>{{nothing}}</p>
+    <div class="dnm-buttons">{{#if elsewhere}}<button type="button" data-action="shelf" data-shelf="" data-tooltip="{{localize "DNM.Browser.everythingTip"}}">{{localize "DNM.Browser.showElsewhere"}}</button>{{/if}}
+    {{#if canClear}}<button type="button" data-action="clear" data-tooltip="{{localize "DNM.Browser.clearTip"}}">{{localize "DNM.Browser.clear"}}</button>{{/if}}</div></div>
+  {{else}}
+  <header>
+    {{#with nameColumn}}<button type="button" id="{{@root.root}}-sort-{{key}}" class="{{#if sorted}}sorted{{/if}}" data-action="sort" data-key="{{key}}" data-tooltip="{{tip}}">{{@root.count}}{{#if sorted}} <i class="way {{#if down}}down{{/if}}"></i>{{/if}}</button>{{/with}}
+    {{#each columns}}<button type="button" id="{{@root.root}}-sort-{{key}}" class="{{#if sorted}}sorted{{/if}}" data-action="sort" data-key="{{key}}" data-tooltip="{{tip}}">{{label}}{{#if sorted}} <i class="way {{#if down}}down{{/if}}"></i>{{/if}}</button>{{/each}}
+  </header>
+  <ol class="rows">
+    {{#each rows}}<li class="{{#if gm}}dnm-gm{{/if}} {{#if on}}on{{/if}}" data-uuid="{{uuid}}" data-document="{{documentName}}" draggable="true">
+      <button type="button" class="what" data-action="choose" aria-pressed="{{on}}" data-tooltip="{{localize "DNM.Browser.rowTip"}}" data-tooltip-direction="UP"><img src="{{img}}" alt="" loading="lazy" draggable="false"><span><b>{{name}}</b>{{#if note}}<small>{{note}}</small>{{/if}}</span></button>
+      {{#each cells}}<span class="num">{{value}}</span>{{/each}}
+      <span class="book" data-tooltip="{{bookTip}}">{{book}}</span>
+    </li>{{/each}}
+    {{#if more}}<li class="more"><button type="button" class="dnm-add" data-action="more" data-tooltip="{{localize "DNM.Browser.moreTip"}}">{{localize "DNM.Browser.more" n=more}}</button></li>{{/if}}
+  </ol>
+  {{/if}}
+</section>

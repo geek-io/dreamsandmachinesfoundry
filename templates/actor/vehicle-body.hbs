@@ -38,7 +38,8 @@
   <section>
     <h3 data-tooltip="{{localize "DNM.Vehicle.mountedTip"}}">{{localize "DNM.Vehicle.mounted"}}</h3>
     {{#if cards}}<div class="dnm-cards">{{#each cards}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}</div>{{else}}<p class="dnm-empty">{{localize "DNM.Vehicle.noWeapons"}}</p>{{/if}}
-    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="weapon" data-tooltip="{{localize "DNM.Tip.addWeapon"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.weapon"}}</button>{{/if}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="weapon" data-tooltip="{{localize "DNM.Tip.addWeapon"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.weapon"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="weapon" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
 
   {{> "systems/dreamsandmachines/templates/parts/injuries.hbs"}}
@@ -48,7 +49,8 @@
   <section>
     <h3 data-tooltip="{{localize "DNM.Vehicle.cargoTip"}}">{{localize "DNM.Vehicle.cargo"}}</h3>
     {{#each gear}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Vehicle.noCargo"}}</p>{{/each}}
-    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>{{/if}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="gear" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
 {{/if}}
 

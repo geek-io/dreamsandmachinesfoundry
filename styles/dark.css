@@ -8,7 +8,7 @@
 .application.dnm-paper.theme-dark, body.theme-dark .application.dnm-paper:not(.theme-light) { background-image: url("../assets/paper-dark.svg"); }
 
 /* Our own icons are drawn in deep teal and plum: lift them off the dark. Art people chose is left alone, and so is the photo on its white card. */
-:is(.dnm-paper.theme-dark, body.theme-dark .dnm-paper:not(.theme-light)) :is(.dnm-picture, .dnm-itemrow > img, .seat > img)[src*="dreamsandmachines/assets/icons/"] { filter: brightness(1.75); }
+:is(.dnm-paper.theme-dark, body.theme-dark .dnm-paper:not(.theme-light)) :is(.dnm-picture, .dnm-itemrow > img, .seat > img, .what > img, h4 > img)[src*="dreamsandmachines/assets/icons/"] { filter: brightness(1.75); }
 
 /* Foundry's editor bar is maroon in the dark. Ours takes the page's colour. */
 :is(.dnm-paper.theme-dark, body.theme-dark .dnm-paper:not(.theme-light)) prose-mirror menu.editor-menu { background: var(--dnm-paper-hi); border-bottom: 1px solid var(--dnm-line); }

@@ -62,18 +62,21 @@
     <div class="dnm-cards">{{#each ready}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}{{#each stowed}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}</div>
     {{#unless anyCards}}<p class="dnm-empty">{{localize "DNM.Sheet.noArms"}}</p>{{/unless}}
     {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="weapon" data-tooltip="{{localize "DNM.Tip.addWeapon"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.weapon"}}</button>
-    <button type="button" class="dnm-add" data-action="addItem" data-type="armor" data-tooltip="{{localize "DNM.Tip.addArmor"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.armor"}}</button>{{/if}}
+    <button type="button" class="dnm-add" data-action="addItem" data-type="armor" data-tooltip="{{localize "DNM.Tip.addArmor"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.armor"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="weapon" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
   <section>
     <h3 data-tooltip="{{localize "DNM.Tip.item.gear"}}">{{localize "DNM.Many.gear"}}</h3>
     {{#each gear}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noGear"}}</p>{{/each}}
-    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>{{/if}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="gear" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
   <section class="dnm-machine">
     <h3 data-tooltip="{{localize "DNM.Tip.secrets"}}">{{localize "DNM.Section.secrets"}}</h3>
     {{#each secrets}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noSecrets"}}</p>{{/each}}
     {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="glif" data-tooltip="{{localize "DNM.Tip.item.glif"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.glif"}}</button>
-    <button type="button" class="dnm-add" data-action="addItem" data-type="pattern" data-tooltip="{{localize "DNM.Tip.item.pattern"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.pattern"}}</button>{{/if}}
+    <button type="button" class="dnm-add" data-action="addItem" data-type="pattern" data-tooltip="{{localize "DNM.Tip.item.pattern"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.pattern"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="glif" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
     <i class="dnm-glif" aria-hidden="true"></i>
   </section>
 {{/if}}
@@ -83,7 +86,8 @@
     <h3 data-tooltip="{{localize "DNM.Tip.item.talent"}}">{{localize "DNM.Many.talent"}}</h3>
     {{#each talents}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noTalents"}}</p>{{/each}}
     {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="talent" data-tooltip="{{localize "DNM.Tip.addTalent"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.talent"}}</button>
-    <button type="button" class="dnm-add" data-action="addItem" data-type="archetype" data-tooltip="{{localize "DNM.Tip.addArchetype"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.archetype"}}</button>{{/if}}
+    <button type="button" class="dnm-add" data-action="addItem" data-type="archetype" data-tooltip="{{localize "DNM.Tip.addArchetype"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.archetype"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="talent" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
 {{/if}}
 

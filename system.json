@@ -2,7 +2,7 @@
   "id": "dreamsandmachines",
   "title": "Dreams and Machines",
   "description": "A Foundry VTT v14 game system for Dreams and Machines, the science fantasy roleplaying game published by Modiphius Entertainment.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -14,7 +14,7 @@
     }
   ],
   "esmodules": [
-    "scripts/entry-0.1.4.mjs"
+    "scripts/entry-0.1.5.mjs"
   ],
   "styles": [
     "styles/rpg-awesome.css",
@@ -28,6 +28,7 @@
     "styles/roll.css",
     "styles/pools.css",
     "styles/journal.css",
+    "styles/browser.css",
     "styles/dark.css"
   ],
   "languages": [
@@ -327,7 +328,7 @@
   "secondaryTokenAttribute": "supply",
   "url": "https://github.com/geek-io/dreamsandmachinesfoundry",
   "manifest": "https://github.com/geek-io/dreamsandmachinesfoundry/releases/latest/download/system.json",
-  "download": "https://github.com/geek-io/dreamsandmachinesfoundry/releases/download/v0.1.4/dreamsandmachines-0.1.4.zip",
+  "download": "https://github.com/geek-io/dreamsandmachinesfoundry/releases/download/v0.1.5/dreamsandmachines-0.1.5.zip",
   "license": "LICENSE",
   "readme": "README.md"
 }

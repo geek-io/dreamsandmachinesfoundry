@@ -1,0 +1,27 @@
+{{#*inline "pickLists"}}
+  {{#each picks as |p|}}<label class="group" data-tooltip="{{p.tip}}"><span class="dnm-label">{{p.label}}</span>
+    <select id="{{@root.root}}-pick-{{p.key}}" name="pick.{{p.key}}"><option value="">{{localize "DNM.Browser.any"}}</option>{{#each p.options}}<option value="{{value}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/each}}
+{{/inline}}
+<aside class="finder-rail" aria-label="{{localize "DNM.Browser.filters"}}">
+  {{#if any}}
+  <div class="group books">
+    <span class="dnm-label" data-tooltip="{{localize "DNM.Browser.bookTip"}}">{{localize "DNM.Field.book"}}</span>
+    {{#each books}}<button type="button" id="{{@root.root}}-book-{{key}}" class="{{#if on}}on{{/if}}" data-action="toggle" data-list="books" data-key="{{key}}" aria-pressed="{{on}}" data-tooltip="{{localize "DNM.Browser.bookTip"}}"><span>{{label}}</span><b>{{n}}</b></button>{{/each}}
+  </div>
+  {{#if picksFirst}}{{> pickLists}}{{/if}}
+  {{#each levels as |l|}}<div class="group">
+    <span class="dnm-label" data-tooltip="{{l.tip}}">{{l.label}}</span>
+    <div class="hexes">{{#each l.steps}}<button type="button" id="{{@root.root}}-{{l.key}}-{{v}}" class="dnm-hex {{#if on}}on{{/if}}" data-action="toggle" data-list="{{l.key}}" data-key="{{v}}" aria-pressed="{{on}}" aria-label="{{aria}}" data-tooltip="{{l.tip}}" {{disabled none}}><span>{{v}}</span></button>{{/each}}</div>
+  </div>{{/each}}
+  {{#if offer.coin}}<label class="group" data-tooltip="{{localize "DNM.Browser.coinTip"}}"><span class="dnm-label">{{localize "DNM.Browser.coin"}}</span>
+    <input type="number" id="{{root}}-coin" name="coin" value="{{f.coin}}" min="0" placeholder="{{localize "DNM.Browser.any"}}"></label>{{/if}}
+  {{#unless picksFirst}}{{> pickLists}}{{/unless}}
+  {{#if qualities}}<div class="group">
+    <span class="dnm-label" data-tooltip="{{localize "DNM.Browser.qualityTip"}}">{{localize "DNM.Section.qualities"}}</span>
+    <div class="marks">{{#each qualities}}<button type="button" id="{{@root.root}}-q-{{key}}" class="{{#if on}}on{{/if}}" data-action="toggle" data-list="qualities" data-key="{{key}}" aria-pressed="{{on}}" data-tooltip="{{tip}}">{{name}}</button>{{/each}}</div>
+  </div>{{/if}}
+  {{#if places}}<label class="group" data-tooltip="{{localize "DNM.Browser.placeTip"}}"><span class="dnm-label">{{localize "DNM.Browser.place"}}</span>
+    <select id="{{root}}-place" name="place">{{selectOptions places selected=f.place}}</select></label>{{/if}}
+  <button type="button" class="dnm-add" data-action="clear" data-tooltip="{{localize "DNM.Browser.clearTip"}}"><i class="ra ra-cycle" inert></i> {{localize "DNM.Browser.clear"}}</button>
+  {{/if}}
+</aside>

@@ -12,6 +12,17 @@ A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for charact
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.1.5
+
+- New compendium browser: every compendium and everything in your world in one window you can search. Open it with "Browse the books" at the top of the Compendium, Items or Actors sidebar.
+- Search by name, injury or truth. Tick "Search the text too" to look inside descriptions, roll table results and every page of the rules.
+- Filter by book, Tech Level, rarity, price, category, qualities, archetype and more. Each kind of entry shows only the filters that fit it.
+- Click an entry to read it on a card at the side. Double-click it to open it, or drag it to a sheet, the sidebar or the map.
+- "Give to" puts an item straight on your character, or on the token you have selected. It follows the same rules as dropping it there, and no coin is paid.
+- "Find one" buttons on the character, NPC and vehicle sheets open the browser at the right kind, ready to give what you pick to that sheet.
+- Players see only the compendiums the GM has opened to them. NPCs, hazards, roll tables, maps and rules stay with the GM.
+- Without book content installed, the browser lists the items and actors made in your world.
+
 # v 0.1.4
 
 - Compendiums for all five books: 13 of them, sorted by book, then by kind, then A to Z.

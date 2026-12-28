@@ -45,7 +45,8 @@
       </div>
     </article>
     {{else}}<p class="dnm-empty">{{localize "DNM.Npc.noActions"}}</p>{{/each}}
-    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="action" data-tooltip="{{localize "DNM.Npc.addAction"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.action"}}</button>{{/if}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="action" data-tooltip="{{localize "DNM.Npc.addAction"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.action"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="action" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
 
   <section>
@@ -60,7 +61,8 @@
         <button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}</div>
     </article>
     {{else}}<p class="dnm-empty">{{localize "DNM.Npc.noAbilities"}}</p>{{/each}}
-    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="ability" data-tooltip="{{localize "DNM.Npc.addAbility"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.ability"}}</button>{{/if}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="ability" data-tooltip="{{localize "DNM.Npc.addAbility"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.ability"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="ability" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
 
   {{> "systems/dreamsandmachines/templates/parts/truths.hbs"}}
@@ -73,7 +75,8 @@
     {{#each gear}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{/each}}
     {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="weapon" data-tooltip="{{localize "DNM.Tip.addWeapon"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.weapon"}}</button>
     <button type="button" class="dnm-add" data-action="addItem" data-type="armor" data-tooltip="{{localize "DNM.Tip.addArmor"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.armor"}}</button>
-    <button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>{{/if}}
+    <button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>
+    <button type="button" class="dnm-add" data-action="browse" data-shelf="weapon" data-tooltip="{{localize "DNM.Sheet.findTip"}}"><i class="ra ra-telescope" inert></i> {{localize "DNM.Sheet.find"}}</button>{{/if}}
   </section>
 {{/if}}
 

@@ -1,0 +1,4 @@
+<nav class="finder-shelves" aria-label="{{localize "DNM.Browser.shelves"}}">
+  <div class="ours">{{#each ours}}<button type="button" id="{{@root.root}}-shelf-{{key}}" class="{{#if on}}on{{/if}} {{#unless n}}none{{/unless}}" data-action="shelf" data-shelf="{{key}}" aria-pressed="{{on}}" data-tooltip="{{tip}}">{{label}} <b>{{n}}</b></button>{{/each}}</div>
+  {{#if theirs}}<div class="theirs">{{#each theirs}}<button type="button" id="{{@root.root}}-shelf-{{key}}" class="{{#if on}}on{{/if}} {{#unless n}}none{{/unless}}" data-action="shelf" data-shelf="{{key}}" aria-pressed="{{on}}" data-tooltip="{{tip}}">{{label}} <b>{{n}}</b></button>{{/each}}</div>{{/if}}
+</nav>
