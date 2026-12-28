@@ -1,0 +1,21 @@
+<article class="dnm-itemcard {{#if (not usable)}}flat{{/if}} draggable" data-id="{{id}}" data-item-id="{{id}}">
+  <div class="inner">
+    <h4><button type="button" class="dnm-link" data-action="showItem" data-tooltip="{{localize "DNM.Sheet.show"}}">{{name}}</button></h4>
+    <div class="cells">
+      {{#each damage}}<div class="cell" data-tooltip="{{localize "DNM.Tip.damage"}}"><span class="dnm-label">{{mode}}</span><b>{{text}}</b></div>{{/each}}
+      {{#if protection}}<div class="cell" data-tooltip="{{localize "DNM.Tip.protection"}}"><span class="dnm-label">{{localize "DNM.Field.protection"}}</span><b>{{protection.value}} / {{protection.breaker}}</b></div>{{/if}}
+      <div class="cell {{#if techOver}}over{{/if}}" data-tooltip="{{#if techOver}}{{localize "DNM.Tip.techOver"}}{{else}}{{localize "DNM.Tip.itemTech"}}{{/if}}"><span class="dnm-label">{{localize "DNM.Field.techLevel"}}</span><b>{{tech}}</b></div>
+      {{#if ammo}}<div class="cell" data-tooltip="{{localize "DNM.Tip.ammoLeft"}}"><span class="dnm-label">{{localize "DNM.Left"}}</span><b>{{quantity}}</b></div>{{/if}}
+    </div>
+    {{#if qualities}}<div class="cell full"><span class="dnm-label">{{localize "DNM.Section.qualities"}}</span><b>{{#each qualities}}<span data-tooltip="{{tip}}">{{name}}</span>{{#unless @last}}, {{/unless}}{{/each}}</b></div>{{/if}}
+    {{#if open}}<div class="dnm-text cell full">{{#if text}}{{{text}}}{{else}}{{localize "DNM.Sheet.noText"}}{{/if}}</div>{{/if}}
+    <div class="foot">
+      {{#if @root.editable}}
+      {{#if isWeapon}}<button type="button" data-action="useItem" data-tooltip="{{localize "DNM.Tip.attack"}}" {{disabled (not usable)}}><i class="ra ra-crossed-swords" inert></i> {{localize "DNM.Do.attack"}}</button>{{/if}}
+      {{#if powered}}<button type="button" class="{{#if charged}}lit{{/if}}" data-action="charge" data-tooltip="{{localize "DNM.Tip.charge"}}"><i class="ra {{#if charged}}ra-battery-100{{else}}ra-battery-0{{/if}}" inert></i> {{#if charged}}{{localize "DNM.Charged"}}{{else}}{{localize "DNM.Flat"}}{{/if}} ({{recharge}})</button>{{/if}}
+      {{#if sacrificed}}<em>{{localize "DNM.Destroyed"}}</em>{{else}}<button type="button" data-action="equip" aria-pressed="{{equipped}}" data-tooltip="{{localize "DNM.Tip.equip"}}">{{#if equipped}}{{localize "DNM.Do.stow"}}{{else}}{{localize "DNM.Do.ready"}}{{/if}}</button>{{/if}}
+      {{/if}}
+      <span class="dnm-tools"><button type="button" class="dnm-icon" data-action="openItem" data-tooltip="{{localize "DNM.Sheet.open"}}" aria-label="{{localize "DNM.Sheet.open"}}"><i class="ra ra-quill-ink" inert></i></button>{{#if @root.editable}}<button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}</span>
+    </div>
+  </div>
+</article>

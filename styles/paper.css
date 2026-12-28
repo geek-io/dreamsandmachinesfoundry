@@ -1,0 +1,67 @@
+/* Paper: windows for things people write or own. */
+.application.dnm-paper {
+  --color-text-primary: var(--dnm-ink); --color-text-secondary: var(--dnm-ink); --color-text-emphatic: var(--dnm-ink); --color-text-hyperlink: var(--dnm-line); --input-text-color: var(--dnm-ink);
+  color: var(--dnm-ink); background: var(--dnm-paper) url("../assets/paper.svg"); border: 0; border-radius: 0; box-shadow: none; font-family: var(--dnm-text); font-size: 17px;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+.application.dnm-paper > .window-header { background: none; border: 0; color: var(--dnm-ink); padding: 4px 30px 0 14px; font-family: var(--dnm-label); }
+.application.dnm-paper > .window-header .window-title { font-size: 15px; font-weight: 500; letter-spacing: .03em; color: var(--dnm-ink); text-shadow: none; }
+.application.dnm-paper > .window-header .header-control { color: var(--dnm-line); }
+.application.dnm-paper > .window-content { padding: 4px 20px 18px; background: none; color: inherit; gap: 0; }
+.application.dnm-paper > .window-resize-handle { filter: none; opacity: .6; }
+.application.dnm-paper.minimized { clip-path: none; }
+
+.dnm-paper h3 { font-family: var(--dnm-label); font-weight: 700; font-size: 19px; letter-spacing: .04em; color: var(--dnm-line); line-height: 1.1; }
+.dnm-paper .dnm-name { font-family: var(--dnm-hand); font-size: 32px; line-height: 1.3; width: 100%; text-align: left; }
+.dnm-paper :is(input[type="text"], input[type="number"], select) { font-family: var(--dnm-hand); color: var(--dnm-ink); }
+.dnm-paper :is(input[type="text"], input[type="number"], select):not(:disabled):hover { background-color: color-mix(in srgb, var(--dnm-teal-bright) 12%, transparent); }
+.dnm-paper input::placeholder { color: color-mix(in srgb, var(--dnm-ink) 62%, transparent); }
+.dnm-paper select option { background: var(--dnm-paper-hi); color: var(--dnm-ink); }
+.dnm-paper .dnm-empty { margin: 4px 0; font-style: italic; }
+.dnm-paper .dnm-text { font-family: var(--dnm-text); font-size: 17px; line-height: 1.35; max-width: 72ch; }
+.dnm-paper .dnm-text prose-mirror { min-height: 60px; background: none; --prosemirror-background: transparent; }
+.dnm-paper .dnm-text prose-mirror.active, .dnm-paper .dnm-text prose-mirror[open] { min-height: 220px; background: var(--dnm-paper-hi); }
+/* The pen that opens the editor is always there to be found. */
+.dnm-paper prose-mirror button.toggle:enabled { display: block; width: 26px; height: 26px; color: var(--dnm-line); background: var(--dnm-paper-hi); border: 1.5px solid var(--dnm-line); }
+.dnm-paper .dnm-text p:first-child { margin-top: 0; }
+
+/* Buttons are printed tabs with one cut corner. */
+.dnm-paper :is(.dnm-buttons, .foot, .form-footer) button:not(.dnm-icon), .dnm-paper .dnm-add {
+  font-family: var(--dnm-label); font-weight: 600; font-size: 16px; color: var(--dnm-line); padding: 3px 12px 3px 9px; border: 1.5px solid currentColor; background: linear-gradient(135deg, transparent calc(50% - 1.5px), currentColor calc(50% - 1.5px)) right bottom / 9px 9px no-repeat border-box, var(--dnm-paper-hi);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%); width: auto; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+}
+.dnm-paper :is(.dnm-buttons, .foot, .form-footer) button:not(.dnm-icon, :disabled):is(:hover, :focus-visible, [aria-pressed="true"]), .dnm-paper .dnm-add:is(:hover, :focus-visible) { background: var(--dnm-solid); color: #fff; border-color: var(--dnm-solid); }
+.dnm-paper button:disabled { opacity: .55; }
+.dnm-paper .dnm-add { border-style: dashed; margin-top: 6px; }
+.dnm-paper .dnm-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.dnm-paper .dnm-icon { color: var(--dnm-line); width: 24px; height: 24px; flex: none; display: inline-grid; place-items: center; font-family: var(--dnm-label); font-size: 17px; font-weight: 700; }
+.dnm-paper .dnm-icon:hover { background: var(--dnm-solid); color: #fff; }
+.dnm-paper .dnm-icon.lit { box-shadow: inset 0 -3px 0 var(--dnm-teal-bright); }
+.dnm-paper .dnm-link { font-family: var(--dnm-hand); text-align: left; justify-content: start; }
+.dnm-paper .dnm-link:hover { text-decoration: underline; text-decoration-color: var(--dnm-line); text-underline-offset: 3px; }
+
+/* A dialog on paper. */
+.dnm-dialog .window-content { font-size: 17px; }
+.dnm-dialog .dialog-content { display: grid; gap: 8px; }
+.dnm-dialog p { margin: 0; line-height: 1.35; }
+.dnm-dialog .form-footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: end; }
+.dnm-dialog .form-footer button { padding-block: 5px; }
+.dnm-row { display: grid; grid-template-columns: minmax(110px, 40%) 1fr; align-items: center; gap: 10px; }
+.dnm-row > span { font-family: var(--dnm-label); font-weight: 600; font-size: 17px; color: var(--dnm-line); }
+.dnm-paper .dnm-row > :is(input:not([type="checkbox"]), select) { font-size: 19px; border-bottom: 1.5px solid color-mix(in srgb, var(--dnm-line) 45%, transparent); padding: 1px 6px; text-align: left; }
+.dnm-choice { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--dnm-line) !important; background: var(--dnm-paper-hi) !important; }
+.dnm-choice label { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-family: var(--dnm-label); font-size: 17px; cursor: pointer; }
+.dnm-choice label:has(:checked) { background: color-mix(in srgb, var(--dnm-teal-bright) 18%, transparent); }
+.dnm-choice label i { margin-left: auto; font-style: normal; font-weight: 700; color: var(--dnm-line); }
+.dnm-choice label:has(:checked) i { color: color-mix(in srgb, var(--dnm-line) 85%, var(--dnm-ink)); }
+.dnm-choice label.off { opacity: .5; cursor: default; }
+.dnm-choice.grid { max-height: 330px; overflow: auto; grid-auto-rows: min-content; }
+.dnm-choice.grid label { padding-block: 4px; line-height: 1.1; }
+.dnm-choice b { font-weight: 600; }
+.dnm-sum { list-style: none; margin: 0; padding: 0; font-family: var(--dnm-label); font-size: 18px; }
+.dnm-sum li span { display: inline-block; }
+.dnm-sum li span::first-letter { text-transform: uppercase; }
+.dnm-sum li { display: flex; justify-content: space-between; border-bottom: 1px solid color-mix(in srgb, var(--dnm-line) 35%, transparent); padding: 3px 0; margin: 0; }
+.dnm-sum .total { border-bottom: 2px solid var(--dnm-line); font-weight: 700; }
+.dnm-paper .dnm-lead { font-family: var(--dnm-hand); font-size: 28px; line-height: 1.1; }
+.dnm-paper .dnm-lead small { font-size: 17px; }

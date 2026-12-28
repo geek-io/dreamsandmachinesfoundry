@@ -1,0 +1,21 @@
+<div class="dnm-sheet">
+  <header class="dnm-itemhead">
+    <img class="dnm-picture" src="{{item.img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}} data-tooltip="{{localize "DNM.Tip.image"}}">
+    <div>
+      <span class="dnm-label" data-tooltip="{{tip}}">{{typeLabel}}</span>
+      <input class="dnm-name" type="text" name="name" value="{{item.name}}" aria-label="{{localize "DNM.Tip.itemName"}}" data-tooltip="{{localize "DNM.Tip.itemName"}}" {{disabled (not editable)}}>
+    </div>
+    {{#if machine}}<i class="dnm-glif" aria-hidden="true"></i>{{/if}}
+  </header>
+  <div class="dnm-scroll">
+    {{> "systems/dreamsandmachines/templates/parts/fields.hbs"}}
+    <section class="dnm-section">
+      <h3 data-tooltip="{{localize "DNM.FieldTip.description"}}">{{localize "DNM.Field.description"}}</h3>
+      <div class="dnm-text">{{#if editable}}<prose-mirror name="system.description" value="{{system.description}}" toggled>{{{description}}}</prose-mirror>{{else}}{{{description}}}{{/if}}</div>
+      <div class="dnm-fields source">
+        <label class="dnm-field" data-tooltip="{{localize "DNM.FieldTip.book"}}"><span>{{localize "DNM.Field.book"}}</span><input type="text" name="system.source.book" value="{{system.source.book}}" {{disabled (not editable)}}></label>
+        <label class="dnm-field" data-tooltip="{{localize "DNM.FieldTip.page"}}"><span>{{localize "DNM.Field.page"}}</span><input type="text" name="system.source.page" value="{{system.source.page}}" {{disabled (not editable)}}></label>
+      </div>
+    </section>
+  </div>
+</div>

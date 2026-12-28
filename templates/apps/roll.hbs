@@ -1,0 +1,68 @@
+<div class="dnm-rollbody">
+  {{#if test.contestOf}}<p class="dnm-lead">{{localize "DNM.Roll.answering"}}</p>{{/if}}
+  {{#if test.isFollowUp}}<p class="dnm-lead">{{localize "DNM.Roll.followUp"}}</p>{{/if}}
+  {{#if test.note}}<p class="dnm-lead">{{test.note}}</p>{{/if}}
+  <div class="dnm-seg four" role="group" aria-label="{{localize "DNM.Call.attribute"}}">
+    {{#each attributes}}<button type="button" id="{{@root.rootId}}-a-{{key}}" class="{{#if on}}on{{/if}}" data-action="pick" data-kind="attribute" data-key="{{key}}" aria-pressed="{{on}}" data-tooltip="{{tip}}"><span>{{label}}</span><b>{{value}}</b></button>{{/each}}
+  </div>
+  <div class="dnm-seg seven" role="group" aria-label="{{localize "DNM.Call.skill"}}">
+    {{#each skills}}<button type="button" id="{{@root.rootId}}-s-{{key}}" class="{{#if on}}on{{/if}}" data-action="pick" data-kind="skill" data-key="{{key}}" aria-pressed="{{on}}" data-tooltip="{{tip}}"><span>{{label}}</span><b>{{value}}</b></button>{{/each}}
+  </div>
+
+  <div class="dnm-pool">
+    <div class="hexes">
+      {{#each dice}}{{#if fixed}}<i class="dnm-hex die on" data-tooltip="{{localize "DNM.Roll.baseDie"}}">d20</i>
+      {{else}}<button type="button" id="{{@root.rootId}}-d-{{n}}" class="dnm-hex die {{#if on}}on{{/if}} {{#if free}}free{{/if}}" data-action="buy" data-n="{{n}}" data-tooltip="{{@root.buyTip}}" aria-label="{{@root.buyTip}}" aria-pressed="{{on}}">{{#if on}}d20{{else}}+{{/if}}</button>{{/if}}{{/each}}
+    </div>
+    <span class="have" data-tooltip="{{buyTip}}">{{have}}</span>
+  </div>
+
+  <div class="dnm-steppers">
+    {{#unless defend}}{{> "systems/dreamsandmachines/templates/parts/stepper.hbs" root=rootId key="difficulty" value=test.difficulty label=(localize "DNM.Call.difficulty") tip=(localize "DNM.Tip.difficulty")}}{{/unless}}
+    {{> "systems/dreamsandmachines/templates/parts/stepper.hbs" root=rootId key="range" value=test.range label=(localize "DNM.Call.range") tip=(localize "DNM.Tip.range")}}
+    {{> "systems/dreamsandmachines/templates/parts/stepper.hbs" root=rootId key="extraMomentum" value=test.extraMomentum label=(localize "DNM.Roll.extraMomentum") tip=(localize "DNM.Tip.extraMomentum")}}
+  </div>
+
+  {{#unless test.contestOf}}<div class="dnm-seg two" role="group" aria-label="{{localize "DNM.Roll.mode"}}">
+    <button type="button" id="{{rootId}}-m-test" class="{{#unless defend}}on{{/unless}}" data-action="mode" data-mode="test" data-tooltip="{{localize "DNM.Roll.testTip"}}">{{localize "DNM.Roll.test"}}</button>
+    <button type="button" id="{{rootId}}-m-defend" class="{{#if defend}}on{{/if}}" data-action="mode" data-mode="defend" data-tooltip="{{localize "DNM.Roll.defendTip"}}">{{localize "DNM.Roll.defend"}}</button>
+  </div>{{/unless}}
+
+  <label class="dnm-row" data-tooltip="{{localize "DNM.Roll.itemTip"}}"><span>{{localize "DNM.Roll.item"}}</span>
+    <select name="itemId">{{#each items}}<option value="{{value}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}</select></label>
+  {{#if damage}}<label class="dnm-row" data-tooltip="{{localize "DNM.Roll.damageTip"}}"><span>{{localize "DNM.Section.damage"}}</span>
+    <select name="damageIndex">{{#each damage}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+  <div class="dnm-ticks">
+    {{#if canDischarge}}<label data-tooltip="{{dischargeTip}}"><input type="checkbox" name="discharge" {{checked test.discharge}}> {{localize "DNM.Roll.discharge"}}</label>{{/if}}
+    {{#if overTech}}<label data-tooltip="{{localize "DNM.Roll.trainedTip"}}"><input type="checkbox" name="trained" {{checked test.trained}}> {{localize "DNM.Roll.trained"}}</label>{{/if}}
+    {{#if heavy}}<label data-tooltip="{{localize "DNM.Roll.unbracedTip"}}"><input type="checkbox" name="unbraced" {{checked test.unbraced}}> {{localize "DNM.Roll.unbraced"}}</label>{{/if}}
+    {{#if (and isGM (not defend))}}<label data-tooltip="{{localize "DNM.Call.hiddenTip"}}"><input type="checkbox" name="hidden" {{checked test.hidden}}> {{localize "DNM.Call.hidden"}}</label>{{/if}}
+  </div>
+
+  {{#if truths}}<fieldset class="dnm-truths"><legend data-tooltip="{{localize "DNM.Roll.truthsTip"}}">{{localize "DNM.Section.truths"}}</legend>
+    {{#each truths}}<button type="button" id="{{@root.rootId}}-t-{{key}}" class="{{state}}" data-action="truth" data-key="{{key}}" data-tooltip="{{from}}. {{localize "DNM.Roll.truthTip"}}"><span>{{text}}</span><b>{{stateLabel}}</b></button>{{/each}}
+  </fieldset>{{/if}}
+
+  {{#if talents}}<fieldset class="dnm-ticks"><legend data-tooltip="{{localize "DNM.Roll.talentsTip"}}">{{localize "DNM.Many.talent"}}</legend>
+    {{#each talents}}<label data-tooltip="{{tip}}"><input type="checkbox" name="talents.{{id}}" {{checked on}} {{disabled spent}}> {{name}}</label>{{/each}}
+  </fieldset>{{/if}}
+
+  {{#each helpers as |h|}}<div class="dnm-helper">
+    <select name="helpers.{{h.index}}.uuid" data-tooltip="{{localize "DNM.Roll.helperTip"}}" aria-label="{{localize "DNM.Roll.helper"}}">{{selectOptions @root.friends selected=h.uuid}}</select>
+    <select name="helpers.{{h.index}}.attribute" data-tooltip="{{localize "DNM.Roll.helperAttributeTip"}}" aria-label="{{localize "DNM.Call.attribute"}}">{{selectOptions @root.attributeChoices selected=h.attribute}}</select>
+    <select name="helpers.{{h.index}}.skill" data-tooltip="{{localize "DNM.Roll.helperSkillTip"}}" aria-label="{{localize "DNM.Call.skill"}}">{{selectOptions @root.skillChoices selected=h.skill}}</select>
+    <button type="button" data-action="removeHelper" data-index="{{h.index}}" data-tooltip="{{localize "DNM.Roll.removeHelper"}}" aria-label="{{localize "DNM.Roll.removeHelper"}}"><i class="ra ra-cancel" inert></i></button>
+  </div>{{/each}}
+  {{#if canHelp}}<button type="button" class="dnm-add" data-action="addHelper" data-tooltip="{{localize "DNM.Roll.addHelperTip"}}"><i class="ra ra-double-team" inert></i> {{localize "DNM.Roll.addHelper"}}</button>{{/if}}
+
+  <footer>
+    <div class="totals">
+      <span data-tooltip="{{localize "DNM.Roll.diceTip"}}"><b>{{shown.dice}}</b> {{localize "DNM.Roll.dice"}}</span>
+      {{#unless defend}}<span data-tooltip="{{localize "DNM.Roll.finalTip"}}" class="{{#if changed}}changed{{/if}}"><b>{{shown.difficulty}}</b> {{localize "DNM.Call.difficulty"}}</span>{{/unless}}
+      <span data-tooltip="{{localize "DNM.Roll.troubleTip"}}"><b>{{shown.range}}</b> {{localize "DNM.Roll.trouble"}}</span>
+    </div>
+    {{#each notes}}<p class="note">{{this}}</p>{{/each}}
+    {{#each summary}}<p>{{this}}</p>{{/each}}
+    <button type="button" class="dnm-go" data-action="roll" data-tooltip="{{localize "DNM.Roll.goTip"}}" {{disabled short}}><i class="ra ra-perspective-dice-random" inert></i> {{#if short}}{{localize "DNM.Roll.short"}}{{else}}{{localize "DNM.Roll.go"}}{{/if}}</button>
+  </footer>
+</div>

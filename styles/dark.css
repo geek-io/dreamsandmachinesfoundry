@@ -1,0 +1,14 @@
+/* Dark mode: the same notebook by night. It follows Foundry's colour scheme for applications, or a sheet's own theme.
+   Paper goes to slate, ink to chalk, and lines take the light of a machine. Light windows are dark already and stay as they are. */
+.dnm-paper.theme-dark, body.theme-dark .dnm-paper:not(.theme-light) {
+  --dnm-paper: #1D262B; --dnm-paper-hi: #27323A; --dnm-ink: #ECE8DD; --dnm-teal: #52C3C8; --dnm-teal-bright: #1FA9B0; --dnm-plum: #DDA0E3;
+  --dnm-teal-solid: #0A6871; --dnm-plum-solid: #7F3A88; --dnm-pressed: #084A51; --dnm-frame: #D2CEC2;
+  color-scheme: dark;
+}
+.application.dnm-paper.theme-dark, body.theme-dark .application.dnm-paper:not(.theme-light) { background-image: url("../assets/paper-dark.svg"); }
+
+/* Our own icons are drawn in deep teal and plum: lift them off the dark. Art people chose is left alone, and so is the photo on its white card. */
+:is(.dnm-paper.theme-dark, body.theme-dark .dnm-paper:not(.theme-light)) :is(.dnm-picture, .dnm-itemrow > img)[src*="dreamsandmachines/assets/icons/"] { filter: brightness(1.75); }
+
+/* Foundry's editor bar is maroon in the dark. Ours takes the page's colour. */
+:is(.dnm-paper.theme-dark, body.theme-dark .dnm-paper:not(.theme-light)) prose-mirror menu.editor-menu { background: var(--dnm-paper-hi); border-bottom: 1px solid var(--dnm-line); }

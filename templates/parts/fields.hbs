@@ -1,0 +1,45 @@
+{{#each sections as |section|}}
+<section class="dnm-section">
+  {{#if section.title}}<h3>{{section.title}}</h3>{{/if}}
+  <div class="dnm-fields">
+  {{#each section.fields as |f|}}
+    {{#if (or f.is.rows f.is.grants)}}
+    <div class="dnm-list wide" {{#if f.is.grants}}data-grants="{{f.path}}"{{/if}}>
+      {{#if f.is.rows}}
+        {{#each f.rows as |row|}}
+        <div class="dnm-listrow">
+          {{#each row.cells as |cell|}}<label class="dnm-field k-{{cell.kind}}" data-tooltip="{{cell.tip}}"><span>{{cell.label}}</span>{{> "systems/dreamsandmachines/templates/parts/field.hbs" cell}}</label>{{/each}}
+          {{#unless f.disabled}}<button type="button" class="dnm-icon" data-action="removeRow" data-path="{{f.path}}" data-index="{{row.index}}" data-tooltip="{{localize "DNM.Sheet.removeRow"}}" aria-label="{{localize "DNM.Sheet.removeRow"}}"><i class="ra ra-cancel" inert></i></button>{{/unless}}
+        </div>
+        {{/each}}
+        {{#unless f.disabled}}<button type="button" class="dnm-add" data-action="addRow" data-path="{{f.path}}" data-tooltip="{{localize "DNM.Sheet.addRowTip"}}"><i class="ra ra-health" inert></i> {{localize "DNM.Sheet.addRow"}}</button>{{/unless}}
+      {{else}}
+        <span class="dnm-label" data-tooltip="{{f.tip}}">{{f.label}}</span>
+        {{#each f.rows as |g|}}
+        <div class="dnm-listrow grant">
+          <button type="button" class="dnm-link" data-action="openGrant" data-uuid="{{g.uuid}}" data-tooltip="{{localize "DNM.Sheet.openGrant"}}">{{g.name}}</button>
+          <label class="dnm-field" data-tooltip="{{localize "DNM.FieldTip.choose"}}"><span>{{localize "DNM.Field.choose"}}</span><input type="text" name="{{g.choose.name}}" value="{{g.choose.value}}" {{disabled f.disabled}}></label>
+          {{#unless f.disabled}}<button type="button" class="dnm-icon" data-action="removeRow" data-path="{{f.path}}" data-index="{{g.index}}" data-tooltip="{{localize "DNM.Sheet.removeRow"}}" aria-label="{{localize "DNM.Sheet.removeRow"}}"><i class="ra ra-cancel" inert></i></button>{{/unless}}
+        </div>
+        {{else}}<p class="dnm-empty">{{localize "DNM.Sheet.dropGrant"}}</p>{{/each}}
+      {{/if}}
+    </div>
+    {{else if f.is.qualities}}
+    <div class="dnm-chips wide">
+      {{#each f.chips as |q|}}
+      <label class="dnm-chip" data-tooltip="{{q.tip}}"><input type="checkbox" name="quality.{{q.key}}" {{checked q.on}} {{disabled f.disabled}}><span>{{q.label}}</span>
+        {{#if (and q.number q.on)}}<input type="number" name="qualityNumber.{{q.key}}" value="{{q.value}}" min="0" aria-label="{{q.label}}" {{disabled f.disabled}}>{{/if}}</label>
+      {{/each}}
+      <label class="dnm-field wide" data-tooltip="{{localize "DNM.FieldTip.qualityOther"}}"><span>{{localize "DNM.Field.qualityOther"}}</span><input type="text" name="qualityOther" value="{{f.others}}" {{disabled f.disabled}}></label>
+    </div>
+    {{else if f.is.keyed}}
+    <div class="dnm-keyed wide" data-tooltip="{{f.tip}}"><span class="dnm-label">{{f.label}}</span>
+      {{#each f.cells as |c|}}<label class="dnm-field"><span>{{c.label}}</span><input type="number" name="{{c.name}}" value="{{c.value}}" {{disabled f.disabled}}></label>{{/each}}
+    </div>
+    {{else}}
+    <label class="dnm-field k-{{f.kind}} {{#if f.wide}}wide{{/if}}" data-tooltip="{{f.tip}}"><span>{{f.label}}</span>{{> "systems/dreamsandmachines/templates/parts/field.hbs" f}}</label>
+    {{/if}}
+  {{/each}}
+  </div>
+</section>
+{{/each}}

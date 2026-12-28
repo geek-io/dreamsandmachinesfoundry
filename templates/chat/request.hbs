@@ -1,0 +1,6 @@
+<div class="dnm-cardbody">
+  <h4>{{name}}</h4>
+  {{#if r.note}}<p class="verdict">{{r.note}}</p>{{/if}}
+  <p class="for" data-tooltip="{{localize "DNM.Tip.difficulty"}}">{{difficulty}}</p>
+  <div class="acts"><button type="button" data-dnm="open" data-tooltip="{{localize "DNM.Call.answerTip"}}"><span>{{localize "DNM.Call.answer"}}</span></button></div>
+</div>

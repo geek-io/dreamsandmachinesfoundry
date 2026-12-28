@@ -1,0 +1,32 @@
+<div class="dnm-cardbody verdict-{{verdict}}">
+  <h4 data-tooltip="{{localize "DNM.Card.scoresTip"}}">{{title}}</h4>
+  {{#if s.note}}<p class="for">{{s.note}}</p>{{/if}}
+  {{#if s.item}}<p class="for" data-tooltip="{{localize "DNM.Card.itemTip"}}">{{localize "DNM.Card.with" name=s.item.name}}</p>{{/if}}
+  <div class="hexes">
+    {{#each dice}}<button type="button" class="dnm-hex die {{cls}}" data-dnm="reroll" data-die="{{index}}" data-tooltip="{{tip}}{{#if @root.mine}}{{#if @root.canReroll}} {{@root.rerollTip}}{{/if}}{{/if}}" aria-label="{{value}}. {{tip}}" {{disabled (not @root.canReroll)}}><b>{{value}}</b></button>{{/each}}
+  </div>
+  {{#each assist}}<div class="helper"><button type="button" class="dnm-hex die small {{cls}}" data-dnm="reroll" data-assist="{{index}}" data-tooltip="{{tip}} {{localize "DNM.Card.rerollHelper"}}" aria-label="{{value}}. {{tip}}" {{disabled (not @root.canReroll)}}><b>{{value}}</b></button><span data-tooltip="{{label}}">{{localize "DNM.Card.helped" name=name}}</span></div>{{/each}}
+  <p class="verdict"><strong>{{verdictText}}</strong> {{line}}{{#if complications}} <em>{{#if (eq complications 1)}}{{localize "DNM.Card.oneComplication"}}{{else}}{{localize "DNM.Card.complications" n=complications}}{{/if}}</em>{{/if}}</p>
+  {{#if s.autoFail}}<p class="for">{{localize "DNM.Card.autoFail"}}</p>{{/if}}
+  {{#each truths}}<p class="for">{{text}}: {{label}}</p>{{/each}}
+  {{#each s.talents}}<p class="for">{{name}}</p>{{/each}}
+  {{#if damage}}<p class="damage" data-tooltip="{{localize "DNM.Tip.damage"}}">{{damage.injury}} <b>{{damage.rating}}</b>{{#if (gt damage.count 1)}} &times;{{damage.count}}{{/if}}</p>{{/if}}
+
+  <div class="acts">
+    {{#if canAnswer}}<button type="button" data-dnm="answer" data-tooltip="{{localize "DNM.Card.answerTip"}}"><span>{{localize "DNM.Card.answer"}}</span></button>{{/if}}
+    {{#if damage}}<button type="button" class="hit" data-dnm="hit" data-tooltip="{{localize "DNM.Card.hitTip"}}"><span>{{localize "DNM.Card.hit"}}</span></button>{{/if}}
+  </div>
+  {{#if mine}}
+  {{#if t.winner}}<p class="purse" data-tooltip="{{localize "DNM.Card.purseTip"}}"><b>{{left}}</b> {{localize "DNM.Card.purse"}}{{#if bonusLeft}} <small>{{localize "DNM.Card.bonusLeft" n=bonusLeft}}</small>{{/if}}</p>{{/if}}
+  <div class="acts">
+    {{#each rows}}
+      {{#if steps}}<div class="steps {{#if taken}}taken{{/if}}" data-tooltip="{{tip}}"><span>{{label}}</span>{{#if taken}}<i>{{localize "DNM.Card.taken"}}</i>{{else}}{{#each steps}}<button type="button" data-dnm="spend" data-key="{{../key}}" data-n="{{n}}" class="{{#if threat}}threat{{/if}}" data-tooltip="{{tip}}" aria-label="{{tip}}">+{{n}}</button>{{/each}}{{/if}}</div>
+      {{else}}<div class="row"><button type="button" data-dnm="spend" data-key="{{key}}" class="{{#if threat}}threat{{/if}}" data-tooltip="{{tip}}" {{disabled taken}}><span>{{label}}{{#if count}}{{#unless taken}} ({{count}}){{/unless}}{{/if}}</span><i>{{#if taken}}{{localize "DNM.Card.taken"}}{{else}}{{price}}{{/if}}</i></button>{{#if undo}}<button type="button" class="undo" data-dnm="undo" data-key="{{key}}" data-tooltip="{{localize "DNM.Card.undoTip"}}" aria-label="{{localize "DNM.Card.undoTip"}}"><i class="ra ra-reverse" inert></i></button>{{/if}}</div>{{/if}}
+    {{/each}}
+    {{#if canSave}}<div class="row"><button type="button" data-dnm="save" data-tooltip="{{saveTip}}"><span>{{saveLabel}}</span><i>{{canSave}}</i></button></div>{{/if}}
+    {{#if complications}}<div class="row"><button type="button" class="threat" data-dnm="buyOff" data-tooltip="{{buyTip}}"><span>{{localize "DNM.Card.buyOff"}}</span><i>{{buyPrice}}</i></button></div>{{/if}}
+    {{#if canCost}}<div class="row"><button type="button" class="threat" data-dnm="atCost" data-tooltip="{{localize "DNM.Card.atCostTip"}}"><span>{{localize "DNM.Card.atCost"}}</span></button></div>{{/if}}
+  </div>
+  {{/if}}
+  {{#each s.spends}}{{#if note}}<p class="for">{{localize (concat "DNM.Spend." key ".label")}}: {{note}}</p>{{/if}}{{/each}}
+</div>

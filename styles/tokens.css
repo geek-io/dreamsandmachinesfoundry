@@ -1,0 +1,63 @@
+/* Colours, fonts and the shapes everything is built from. Paper is what people write on; Light is what machines project. */
+@font-face { font-family: "Dnm Label"; font-weight: 500; font-display: swap; src: url("../assets/fonts/saira-extra-condensed-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Dnm Label"; font-weight: 500; font-display: swap; src: url("../assets/fonts/saira-extra-condensed-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Dnm Label"; font-weight: 600; font-display: swap; src: url("../assets/fonts/saira-extra-condensed-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Dnm Label"; font-weight: 600; font-display: swap; src: url("../assets/fonts/saira-extra-condensed-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Dnm Label"; font-weight: 700; font-display: swap; src: url("../assets/fonts/saira-extra-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Dnm Hand"; font-display: swap; src: url("../assets/fonts/patrick-hand-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Dnm Hand"; font-display: swap; src: url("../assets/fonts/patrick-hand-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Dnm Text"; font-weight: 400; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Dnm Text"; font-weight: 400; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Dnm Text"; font-weight: 400; font-style: italic; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Dnm Text"; font-weight: 600; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --dnm-paper: #E9E8E4; --dnm-paper-hi: #F5F4F1; --dnm-ink: #17232B; --dnm-teal: #00717A; --dnm-teal-bright: #00A8B0; --dnm-plum: #783080;
+  --dnm-deep: #062C3D; --dnm-deep-hi: #0B4256; --dnm-glow: #2FD9DC; --dnm-threat: #F3A4E8; --dnm-threat-mark: #E06FD0; --dnm-amber: #F0B868; --dnm-pen: #2B4FAE;
+  /* Fills that carry white text. They stay deep in both modes, while the line colours above change. */
+  --dnm-teal-solid: #00717A; --dnm-plum-solid: #783080; --dnm-pressed: #17232B; --dnm-frame: #FBFAF7;
+  --dnm-label: "Dnm Label", "Arial Narrow", sans-serif; --dnm-hand: "Dnm Hand", "Comic Sans MS", cursive; --dnm-text: "Dnm Text", Garamond, serif;
+  --dnm-hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* Everything of ours starts from nothing: no rounding, no soft shadows, no borrowed button faces. */
+.dnm { --dnm-line: var(--dnm-teal); --dnm-solid: var(--dnm-teal-solid); --dnm-focus: var(--dnm-teal); scrollbar-width: thin; scrollbar-color: var(--dnm-line) transparent; }
+.dnm-gm { --dnm-line: var(--dnm-plum); --dnm-solid: var(--dnm-plum-solid); --dnm-focus: var(--dnm-plum); }
+.dnm-light { --dnm-line: var(--dnm-glow); --dnm-focus: var(--dnm-glow); }
+/* No weight of its own, so any rule below can restyle a control. */
+:where(.dnm) :where(button, input, select, fieldset, output):where(:not(.header-control, prose-mirror *)) {
+  border-radius: 0; box-shadow: none; outline: 0; text-shadow: none; font: inherit; color: inherit; background: none; border: 0; min-height: 0; height: auto; margin: 0; padding: 0; line-height: inherit;
+}
+.dnm :where(button:not(.header-control)) { cursor: pointer; justify-content: center; }
+.dnm button:disabled { cursor: default; }
+.dnm fieldset { min-width: 0; }
+.dnm :is(button, input, select, prose-mirror):focus-visible { outline: 2px solid var(--dnm-focus); outline-offset: 1px; }
+.dnm input[type="number"] { appearance: textfield; -moz-appearance: textfield; text-align: center; }
+.dnm input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+.dnm input[type="checkbox"], .dnm input[type="radio"] {
+  appearance: none; flex: none; width: 15px; height: 15px; border: 1.5px solid var(--dnm-line); display: inline-grid; place-items: center; cursor: pointer; vertical-align: -3px;
+}
+.dnm input[type="radio"] { clip-path: none; transform: rotate(45deg) scale(.86); }
+.dnm input:is([type="checkbox"], [type="radio"])::before, .dnm input:is([type="checkbox"], [type="radio"])::after { content: none; }
+.dnm input:is([type="checkbox"], [type="radio"]):checked { background: linear-gradient(var(--dnm-line), var(--dnm-line)) center / 9px 9px no-repeat; }
+.dnm input:disabled { cursor: default; opacity: 1; }
+.dnm select { cursor: pointer; }
+.dnm i.ra { font-size: 1.05em; vertical-align: -1px; }
+.dnm h3, .dnm h4 { margin: 0; border: 0; text-shadow: none; }
+.dnm-label { font-family: var(--dnm-label); font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--dnm-line); line-height: 1.1; }
+
+/* A hexagon is one point of something: Spirit, Momentum, a die. The ring is the shape itself with its middle cut out. */
+.dnm .dnm-hex { --size: 26px; position: relative; display: inline-grid; place-items: center; width: var(--size); height: calc(var(--size) * 1.1); flex: none; clip-path: var(--dnm-hexagon); background: var(--dnm-line); font-style: normal; }
+.dnm .dnm-hex::before { content: ""; position: absolute; inset: 2px; clip-path: var(--dnm-hexagon); background: var(--dnm-hole, var(--dnm-paper-hi)); }
+.dnm .dnm-hex.on::before { background: var(--dnm-fill, var(--dnm-teal-bright)); }
+.dnm .dnm-hex > * { position: relative; }
+.dnm .dnm-hex:focus-visible { outline: 0; background: var(--dnm-ink); }
+.dnm-light .dnm-hex { --dnm-hole: var(--dnm-deep); --dnm-fill: var(--dnm-glow); }
+.dnm-light .dnm-hex:focus-visible { background: #fff; }
+.dnm .hexes { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.dnm .dnm-glif { display: block; background: url("../assets/glif.svg") center / contain no-repeat; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dnm .dnm-hex::before { transition: background-color .18s; }
+}

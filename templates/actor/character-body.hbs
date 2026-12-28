@@ -1,0 +1,144 @@
+<div class="dnm-body dnm-scroll">
+{{#if on.sheet}}
+  <div class="dnm-attributes">
+    {{#each attributes}}
+    <div class="dnm-attribute {{#if shut}}shut{{/if}}">
+      <button type="button" data-action="rollScore" data-kind="attribute" data-key="{{key}}" data-tooltip="{{tip}}" {{disabled (not @root.editable)}}>{{label}}</button>
+      <input type="number" name="system.attributes.{{key}}.value" value="{{value}}" min="1" max="16" aria-label="{{label}}" data-tooltip="{{localize "DNM.Tip.attributeValue"}}" {{disabled (not @root.editable)}}>
+    </div>
+    {{/each}}
+  </div>
+  <div class="dnm-skills">
+    {{#each skills}}
+    <div>
+      <button type="button" data-action="rollScore" data-kind="skill" data-key="{{key}}" data-tooltip="{{tip}}" {{disabled (not @root.editable)}}>{{label}}</button>
+      <input type="number" name="system.skills.{{key}}.value" value="{{value}}" min="1" max="6" aria-label="{{label}}" data-tooltip="{{localize "DNM.Tip.skillValue"}}" {{disabled (not @root.editable)}}>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="dnm-reserves">
+    <div class="spirit">
+      <button type="button" class="dnm-label" data-action="adjust" data-key="spirit" data-tooltip="{{spiritTip}}" {{disabled (not editable)}}>{{localize "DNM.Spirit.name"}} <b>{{system.spirit.value}} / {{system.spirit.max}}</b></button>
+      <div class="hexes">{{#each spirits}}<button type="button" id="{{@root.rootId}}-spirit-{{n}}" class="dnm-hex {{#if on}}on{{/if}} {{#if over}}over{{/if}}" data-action="spirit" data-n="{{n}}" data-tooltip="{{localize "DNM.Tip.spiritHex" n=n}}" aria-label="{{localize "DNM.Tip.spiritHex" n=n}}" {{disabled (not @root.editable)}}></button>{{/each}}</div>
+    </div>
+    <div class="counts">
+      <div><button type="button" class="dnm-label" data-action="adjust" data-key="supply" data-tooltip="{{supplyTip}}" {{disabled (not editable)}}>{{localize "DNM.Supply.short"}}</button>
+        <span><input type="number" name="system.supply.value" value="{{system.supply.value}}" min="0" aria-label="{{localize "DNM.Supply.short"}}" data-tooltip="{{localize "DNM.Tip.supplyValue"}}" {{disabled (not editable)}}><i>/ {{system.supply.max}}</i></span></div>
+      <div><button type="button" class="dnm-label" data-action="adjust" data-key="techLevel" data-tooltip="{{techTip}}" {{disabled (not editable)}}>{{localize "DNM.Field.techLevel"}}</button><span><i class="worked">{{system.techLevel.value}}</i></span></div>
+      <div><span class="dnm-label" data-tooltip="{{localize "DNM.Tip.coin"}}">{{localize "DNM.Field.coin"}}</span><span><input type="number" name="system.coin" value="{{system.coin}}" min="0" aria-label="{{localize "DNM.Field.coin"}}" data-tooltip="{{localize "DNM.Tip.coin"}}" {{disabled (not editable)}}></span></div>
+      {{#if showScards}}<div><span class="dnm-label" data-tooltip="{{localize "DNM.Tip.scards"}}">{{localize "DNM.Field.scards"}}</span><span><input type="number" name="system.scards" value="{{system.scards}}" min="0" aria-label="{{localize "DNM.Field.scards"}}" data-tooltip="{{localize "DNM.Tip.scards"}}" {{disabled (not editable)}}></span></div>{{/if}}
+      <div><button type="button" class="dnm-label" data-action="window" data-window="growth" data-tooltip="{{localize "DNM.Tip.growth"}}" {{disabled (not editable)}}>{{localize "DNM.Growth.short"}}</button><span><input type="number" name="system.growth.value" value="{{system.growth.value}}" min="0" max="{{growthMax}}" aria-label="{{localize "DNM.Growth.short"}}" data-tooltip="{{localize "DNM.Tip.growthValue"}}" {{disabled (not editable)}}></span></div>
+    </div>
+  </div>
+
+  {{#if exhaustion}}<button type="button" class="dnm-banner" data-action="window" data-window="exhaustion" data-tooltip="{{localize "DNM.Tip.exhausted"}}" {{disabled (not editable)}}><b>{{exhaustion.name}}</b> {{exhaustion.text}}</button>{{/if}}
+
+  {{#if editable}}<div class="dnm-buttons">
+    <button type="button" data-action="window" data-window="rest" data-tooltip="{{localize "DNM.Tip.rest"}}"><i class="ra ra-campfire" inert></i> {{localize "DNM.Do.rest"}}</button>
+    <button type="button" data-action="window" data-window="useSupply" data-tooltip="{{localize "DNM.Tip.useSupply"}}"><i class="ra ra-wrench" inert></i> {{localize "DNM.Do.supply"}}</button>
+    <button type="button" data-action="window" data-window="adrenaline" data-tooltip="{{localize "DNM.Tip.adrenaline"}}"><i class="ra ra-lightning" inert></i> {{localize "DNM.Do.adrenaline"}}</button>
+    <button type="button" data-action="window" data-window="takeHit" data-tooltip="{{localize "DNM.Tip.hit"}}"><i class="ra ra-burst-blob" inert></i> {{localize "DNM.Do.hit"}}</button>
+    {{#unless exhaustion}}<button type="button" data-action="window" data-window="exhaustion" data-tooltip="{{localize "DNM.Tip.exhaust"}}"><i class="ra ra-player-despair" inert></i> {{localize "DNM.Do.exhaust"}}</button>{{/unless}}
+    <button type="button" data-action="defeated" aria-pressed="{{system.defeated}}" data-tooltip="{{localize "DNM.Tip.defeated"}}"><i class="ra ra-falling" inert></i> {{#if system.defeated}}{{localize "DNM.Do.revive"}}{{else}}{{localize "DNM.Defeated"}}{{/if}}</button>
+  </div>{{/if}}
+
+  {{#if ready}}<div class="dnm-cards">{{#each ready}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}</div>{{/if}}
+
+  <section class="dnm-lines">
+    <h3 data-tooltip="{{localize "DNM.Tip.truths"}}">{{localize "DNM.Section.truths"}}</h3>
+    {{#each given}}<div class="dnm-ruled"><span class="dnm-label" data-tooltip="{{localize "DNM.Tip.givenTruth"}}">{{from}}</span><span class="dnm-written worked">{{text}}</span></div>{{/each}}
+    {{#each truths as |t|}}
+    <div class="dnm-ruled">
+      <select class="dnm-label" name="system.truths.{{t.index}}.kind" aria-label="{{localize "DNM.Field.truthKind"}}" data-tooltip="{{localize "DNM.FieldTip.truthKind"}}" {{disabled (not @root.editable)}}>{{selectOptions @root.choices.kinds selected=t.kind}}</select>
+      <input type="text" class="dnm-written" name="system.truths.{{t.index}}.text" value="{{t.text}}" aria-label="{{localize "DNM.Field.truthText"}}" data-tooltip="{{localize "DNM.FieldTip.truthText"}}" {{disabled (not @root.editable)}}>
+      <select class="small" name="system.truths.{{t.index}}.effect" aria-label="{{localize "DNM.Field.truthEffect"}}" data-tooltip="{{localize "DNM.FieldTip.truthEffect"}}" {{disabled (not @root.editable)}}>{{selectOptions @root.choices.effects selected=t.effect}}</select>
+      <label class="tick" data-tooltip="{{localize "DNM.FieldTip.temporary"}}"><input type="checkbox" name="system.truths.{{t.index}}.temporary" {{checked t.temporary}} {{disabled (not @root.editable)}}> {{localize "DNM.Field.temporary"}}</label>
+      {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="removeEntry" data-path="truths" data-index="{{t.index}}" data-tooltip="{{localize "DNM.Sheet.removeRow"}}" aria-label="{{localize "DNM.Sheet.removeRow"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
+    </div>
+    {{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addEntry" data-path="truths" data-tooltip="{{localize "DNM.Tip.addTruth"}}"><i class="ra ra-health" inert></i> {{localize "DNM.Sheet.addTruth"}}</button>{{/if}}
+  </section>
+
+  <section class="dnm-lines">
+    <h3 data-tooltip="{{localize "DNM.Tip.injuries"}}">{{localize "DNM.Many.injury"}}</h3>
+    {{#each injuries}}
+    <div class="dnm-ruled injury" data-id="{{id}}">
+      <span class="rating" data-tooltip="{{localize "DNM.FieldTip.injuryRating"}}">{{rating}}</span>
+      <button type="button" class="dnm-written" data-action="openItem" data-tooltip="{{localize "DNM.Sheet.open"}}">{{name}}</button>
+      <button type="button" class="small" data-action="treat" aria-pressed="{{treated}}" data-tooltip="{{localize "DNM.Tip.treat"}}" {{disabled (not @root.editable)}}>{{text}}</button>
+      {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
+    </div>
+    {{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noInjuries"}}</p>{{/each}}
+  </section>
+
+  <section class="dnm-lines">
+    <h3 data-tooltip="{{localize "DNM.Tip.goals"}}">{{localize "DNM.Section.goals"}}</h3>
+    <label class="dnm-ruled"><span class="dnm-label" data-tooltip="{{localize "DNM.FieldTip.goalShort"}}">{{localize "DNM.Field.goalShort"}}</span><input type="text" class="dnm-written" name="system.goals.short" value="{{system.goals.short}}" data-tooltip="{{localize "DNM.FieldTip.goalShort"}}" {{disabled (not editable)}}></label>
+    <label class="dnm-ruled"><span class="dnm-label" data-tooltip="{{localize "DNM.FieldTip.goalLong"}}">{{localize "DNM.Field.goalLong"}}</span><input type="text" class="dnm-written" name="system.goals.long" value="{{system.goals.long}}" data-tooltip="{{localize "DNM.FieldTip.goalLong"}}" {{disabled (not editable)}}></label>
+  </section>
+
+  <section class="dnm-lines">
+    <h3 data-tooltip="{{localize "DNM.Tip.bonds"}}">{{localize "DNM.Section.bonds"}}</h3>
+    {{#each bonds as |b|}}
+    <div class="dnm-ruled bond">
+      <select class="dnm-label" name="system.bonds.{{b.index}}.kind" aria-label="{{localize "DNM.Field.bondKind"}}" data-tooltip="{{localize "DNM.Tip.bondKind"}}" {{disabled (not @root.editable)}}>{{selectOptions @root.choices.bonds selected=b.kind}}</select>
+      <input type="text" class="dnm-written who" name="system.bonds.{{b.index}}.name" value="{{b.name}}" aria-label="{{localize "DNM.Tip.bondName"}}" data-tooltip="{{localize "DNM.Tip.bondName"}}" {{disabled (not @root.editable)}}>
+      <input type="text" class="dnm-written" name="system.bonds.{{b.index}}.note" value="{{b.note}}" placeholder="{{localize "DNM.Sheet.bondNote"}}" aria-label="{{localize "DNM.Tip.bondNote"}}" data-tooltip="{{localize "DNM.Tip.bondNote"}}" {{disabled (not @root.editable)}}>
+      <select class="small" name="system.bonds.{{b.index}}.departed" aria-label="{{localize "DNM.Tip.departed"}}" data-tooltip="{{localize "DNM.Tip.departed"}}" {{disabled (not @root.editable)}}>{{selectOptions @root.choices.departed selected=b.departed}}</select>
+      {{#if b.uuid}}<button type="button" class="dnm-icon" data-action="openBond" data-uuid="{{b.uuid}}" data-tooltip="{{localize "DNM.Tip.openBond"}}" aria-label="{{localize "DNM.Tip.openBond"}}"><i class="ra ra-double-team" inert></i></button>{{/if}}
+      {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="removeEntry" data-path="bonds" data-index="{{b.index}}" data-tooltip="{{localize "DNM.Sheet.removeRow"}}" aria-label="{{localize "DNM.Sheet.removeRow"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
+    </div>
+    {{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addEntry" data-path="bonds" data-tooltip="{{localize "DNM.Tip.addBond"}}"><i class="ra ra-health" inert></i> {{localize "DNM.Sheet.addBond"}}</button>{{/if}}
+  </section>
+{{/if}}
+
+{{#if on.gear}}
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Tip.cards"}}">{{localize "DNM.Section.arms"}}</h3>
+    <div class="dnm-cards">{{#each ready}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}{{#each stowed}}{{> "systems/dreamsandmachines/templates/parts/item-card.hbs"}}{{/each}}</div>
+    {{#unless anyCards}}<p class="dnm-empty">{{localize "DNM.Sheet.noArms"}}</p>{{/unless}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="weapon" data-tooltip="{{localize "DNM.Tip.addWeapon"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.weapon"}}</button>
+    <button type="button" class="dnm-add" data-action="addItem" data-type="armor" data-tooltip="{{localize "DNM.Tip.addArmor"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.armor"}}</button>{{/if}}
+  </section>
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Tip.item.gear"}}">{{localize "DNM.Many.gear"}}</h3>
+    {{#each gear}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noGear"}}</p>{{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="gear" data-tooltip="{{localize "DNM.Tip.addGear"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.gear"}}</button>{{/if}}
+  </section>
+  <section class="dnm-machine">
+    <h3 data-tooltip="{{localize "DNM.Tip.secrets"}}">{{localize "DNM.Section.secrets"}}</h3>
+    {{#each secrets}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noSecrets"}}</p>{{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="glif" data-tooltip="{{localize "DNM.Tip.item.glif"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.glif"}}</button>
+    <button type="button" class="dnm-add" data-action="addItem" data-type="pattern" data-tooltip="{{localize "DNM.Tip.item.pattern"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.pattern"}}</button>{{/if}}
+    <i class="dnm-glif" aria-hidden="true"></i>
+  </section>
+{{/if}}
+
+{{#if on.talents}}
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Tip.item.talent"}}">{{localize "DNM.Many.talent"}}</h3>
+    {{#each talents}}{{> "systems/dreamsandmachines/templates/parts/item-row.hbs"}}{{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noTalents"}}</p>{{/each}}
+    {{#if editable}}<button type="button" class="dnm-add" data-action="addItem" data-type="talent" data-tooltip="{{localize "DNM.Tip.addTalent"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.talent"}}</button>
+    <button type="button" class="dnm-add" data-action="addItem" data-type="archetype" data-tooltip="{{localize "DNM.Tip.addArchetype"}}"><i class="ra ra-health" inert></i> {{localize "TYPES.Item.archetype"}}</button>{{/if}}
+  </section>
+{{/if}}
+
+{{#if on.journal}}
+  <section>
+    <h3 data-tooltip="{{localize "DNM.Tip.biography"}}">{{localize "DNM.Field.biography"}}</h3>
+    <div class="dnm-text">{{#if editable}}<prose-mirror name="system.biography" value="{{system.biography}}" toggled>{{{biography}}}</prose-mirror>{{else}}{{{biography}}}{{/if}}</div>
+  </section>
+  <section class="dnm-lines">
+    <h3 data-tooltip="{{localize "DNM.Tip.growthLog"}}">{{localize "DNM.Section.growthLog"}}</h3>
+    {{#each log as |g|}}
+    <div class="dnm-ruled"><span class="rating" data-tooltip="{{localize "DNM.Tip.logCost"}}">{{g.cost}}</span><span class="dnm-written worked what">{{g.what}}</span>
+      <input type="text" class="dnm-written" name="system.growth.log.{{g.index}}.note" value="{{g.note}}" placeholder="{{localize "DNM.Sheet.logNote"}}" aria-label="{{localize "DNM.Tip.logNote"}}" data-tooltip="{{localize "DNM.Tip.logNote"}}" {{disabled (not @root.editable)}}>
+      {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="removeEntry" data-path="growth.log" data-index="{{g.index}}" data-tooltip="{{localize "DNM.Sheet.removeRow"}}" aria-label="{{localize "DNM.Sheet.removeRow"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}</div>
+    {{else}}<p class="dnm-empty">{{localize "DNM.Sheet.noLog"}}</p>{{/each}}
+  </section>
+  {{#if isGM}}<section class="dnm-gm"><h3 data-tooltip="{{localize "DNM.Tip.gmNotes"}}">{{localize "DNM.Field.gmNotes"}}</h3>
+    <div class="dnm-text"><prose-mirror name="system.gmNotes" value="{{system.gmNotes}}" toggled>{{{gmNotes}}}</prose-mirror></div></section>{{/if}}
+{{/if}}
+</div>

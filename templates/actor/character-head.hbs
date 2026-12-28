@@ -1,0 +1,26 @@
+<header class="dnm-head">
+  <figure class="dnm-photo">
+    <img src="{{actor.img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}} data-tooltip="{{localize "DNM.Tip.image"}}">
+    {{#if system.defeated}}<figcaption>{{localize "DNM.Defeated"}}</figcaption>{{/if}}
+  </figure>
+  <div class="dnm-identity">
+    <div class="dnm-namerow">
+      <input class="dnm-name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize "DNM.Tip.actorName"}}" data-tooltip="{{localize "DNM.Tip.actorName"}}" {{disabled (not editable)}}>
+      <input class="dnm-pronouns" type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder="{{localize "DNM.Field.pronouns"}}" aria-label="{{localize "DNM.Field.pronouns"}}" data-tooltip="{{localize "DNM.Tip.pronouns"}}" {{disabled (not editable)}}>
+    </div>
+    {{#each identity as |l|}}
+    <div class="dnm-ruled" data-id="{{l.id}}">
+      <span class="dnm-label" data-tooltip="{{l.tip}}">{{l.label}}</span>
+      {{#if l.id}}
+      <button type="button" class="dnm-written" data-action="openItem" data-tooltip="{{localize "DNM.Sheet.open"}}">{{l.name}}{{#if l.truth}}: {{l.truth}}{{/if}}</button>
+      {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
+      {{else if @root.editable}}
+      <button type="button" class="dnm-written blank" data-action="addItem" data-type="{{l.type}}" data-tooltip="{{l.addTip}}">{{localize "DNM.Sheet.writeOrDrop"}}</button>
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+  <nav class="dnm-tabs" aria-label="{{localize "DNM.Page.pages"}}">
+    {{#each tabs}}<button type="button" id="{{@root.rootId}}-page-{{key}}" class="{{#if on}}on{{/if}}" data-action="page" data-page="{{key}}" data-tooltip="{{tip}}" aria-pressed="{{on}}"><i class="ra {{icon}}" inert></i> {{label}}</button>{{/each}}
+  </nav>
+</header>

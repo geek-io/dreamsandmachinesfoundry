@@ -1,0 +1,4 @@
+{{#if is.text}}<input type="text" name="{{name}}" value="{{value}}" aria-label="{{label}}" data-tooltip="{{tip}}" {{disabled disabled}}>{{/if}}
+{{#if is.number}}<input type="number" name="{{name}}" value="{{value}}" step="{{#if step}}{{step}}{{else}}1{{/if}}" aria-label="{{label}}" data-tooltip="{{tip}}" {{disabled disabled}}>{{/if}}
+{{#if is.check}}<input type="checkbox" name="{{name}}" aria-label="{{label}}" data-tooltip="{{tip}}" {{checked value}} {{disabled disabled}}>{{/if}}
+{{#if is.select}}<select name="{{name}}" aria-label="{{label}}" data-tooltip="{{tip}}" {{disabled disabled}}>{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}

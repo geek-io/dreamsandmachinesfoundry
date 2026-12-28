@@ -1,0 +1,30 @@
+/* Light: windows and cards that machines project. */
+.application.dnm-light, #dnm-pools, .chat-message.dnm-light {
+  --color-text-primary: #EAFBFB; --color-text-secondary: #EAFBFB; --color-text-emphatic: #fff; --color-text-hyperlink: var(--dnm-glow); --input-text-color: #fff;
+  color: #EAFBFB; background: url("../assets/circuit.svg"), linear-gradient(165deg, var(--dnm-deep-hi), var(--dnm-deep) 70%); border: 0; border-radius: 0; box-shadow: none; font-family: var(--dnm-text); font-size: 17px;
+}
+.application.dnm-light { clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px); }
+.application.dnm-light:not(.dnm-dialog):has(> .window-resize-handle) { clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%, 0 26px); }
+.application.dnm-light > .window-header { background: none; border: 0; padding: 4px 10px 0 30px; color: #EAFBFB; }
+.application.dnm-light > .window-header .window-title { font-family: var(--dnm-label); font-size: 16px; font-weight: 500; letter-spacing: .03em; color: #EAFBFB; text-shadow: none; }
+.application.dnm-light > .window-header .header-control { color: var(--dnm-glow); }
+.application.dnm-light > .window-content { background: none; color: inherit; padding: 6px 20px 18px; }
+.dnm-light .dnm-label, .dnm-light .dnm-row > span { color: #8FE6E8; }
+.dnm-light :is(input[type="text"], input[type="number"], select) { font-family: var(--dnm-label); font-size: 18px; color: #fff; background-color: rgb(47 217 220 / 10%); border-bottom: 1.5px solid var(--dnm-glow); padding: 2px 8px; width: 100%; }
+.dnm-light select option { background: var(--dnm-deep); color: #fff; }
+.dnm-light select option:disabled { color: #8aa; }
+.dnm-light legend { font-family: var(--dnm-label); font-weight: 600; font-size: 16px; color: #8FE6E8; padding: 0; }
+
+/* A choice projected in the air: a bright edge and a line of text, with its price at the far end. */
+.dnm-light :is(.acts, .form-footer) button {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; font-family: var(--dnm-label); font-weight: 500; font-size: 18px; line-height: 1.15; color: #EAFBFB;
+  padding: 5px 10px; border: 0; border-left: 4px solid var(--dnm-glow); background: rgb(47 217 220 / 14%); white-space: normal;
+}
+.dnm-light .form-footer button, #dnm-pools .acts button { justify-content: start; }
+.dnm-light :is(.acts, .form-footer) button:not(:disabled):is(:hover, :focus-visible) { background: var(--dnm-glow); color: var(--dnm-deep); }
+.dnm-light .acts button.threat { border-left-color: var(--dnm-threat-mark); background: rgb(224 111 208 / 18%); }
+.dnm-light .acts button.threat:not(:disabled):is(:hover, :focus-visible) { background: var(--dnm-threat); color: #2b0b27; }
+.dnm-light .acts button i:not(.ra) { font-style: normal; text-align: right; }
+.dnm-light button:disabled { opacity: .55; }
+.dnm-light .dnm-plan { margin: 0; padding-left: 18px; }
+.dnm-light .dnm-lead { margin: 0; font-size: 19px; }
