@@ -1,7 +1,7 @@
 /** The compendium browser: a lit console that searches every compendium and this world, and lays what it finds on paper. */
-import { BOOKS, QUALITIES, SYSTEM_ID } from "../config.mjs?v=0.1.5";
-import * as B from "../rules/browse.mjs?v=0.1.5";
-import { attackParts, enrich, loc, template } from "../util.mjs?v=0.1.5";
+import { BOOKS, QUALITIES, SYSTEM_ID } from "../config.mjs?v=0.1.6";
+import * as B from "../rules/browse.mjs?v=0.1.6";
+import { attackParts, enrich, loc, template } from "../util.mjs?v=0.1.6";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const ID = "dnm-browser", STEP = 120;
@@ -15,7 +15,8 @@ const PICK_NAMES = {
 const pickName = (key, value) => (PICK_NAMES[key] && game.i18n.has(`DNM.${PICK_NAMES[key]}.${value}`)) ? loc(`${PICK_NAMES[key]}.${value}`) : value;
 const quality = (key, value) => Object.values(QUALITIES).some(set => key in set)
   ? { name: loc(`Quality.${key}.name`) + (value ? ` ${value}` : ""), tip: loc(`Quality.${key}.tip`) } : { name: key, tip: loc("Quality.other") };
-const bookName = code => BOOKS[code] ?? (code || loc("Browser.noBook"));
+/** Books beyond the game's own were named when they were imported. */
+const bookName = code => BOOKS[code] ?? game.settings.get(SYSTEM_ID, "books")[code] ?? (code || loc("Browser.noBook"));
 const price = e => e.price === null ? "" : (e.currency === "scards" ? loc("Browser.inScards", { n: e.price }) : String(e.price));
 
 /* -------------------------------------------- */
@@ -111,7 +112,7 @@ const CELLS = {
 };
 const QUALITY_SET = { weapon: "weapon", armor: "armor", vehicle: "vehicle", action: "weapon" };
 
-async function cardOf(entry, doc) {
+export async function cardOf(entry, doc) {
   const s = doc.system, journal = doc.documentName === "JournalEntryPage";
   const cells = (CELLS[entry.shelf]?.(s) ?? []).filter(([, value]) => !["", null, undefined].includes(value))
     .map(([field, value, tip = field]) => ({ label: loc(`Field.${field}`), tip: loc(`FieldTip.${tip}`), value }));
@@ -142,7 +143,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     position: { width: 1160, height: 780 },
     actions: {
       shelf: CompendiumBrowser.#onShelf, toggle: CompendiumBrowser.#onToggle, clear: CompendiumBrowser.#onClear, sort: CompendiumBrowser.#onSort,
-      choose: CompendiumBrowser.#onChoose, more: CompendiumBrowser.#onMore, open: CompendiumBrowser.#onOpen, give: CompendiumBrowser.#onGive, copy: CompendiumBrowser.#onCopy
+      choose: CompendiumBrowser.#onChoose, more: CompendiumBrowser.#onMore, open: CompendiumBrowser.#onOpen, give: CompendiumBrowser.#onGive, import: () => game.dnm.import(), copy: CompendiumBrowser.#onCopy
     }
   };
 
@@ -151,7 +152,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     shelves: { template: template("apps/browser-shelves") },
     rail: { template: template("apps/browser-rail"), scrollable: [""] },
     list: { template: template("apps/browser-list"), scrollable: [".rows"] },
-    card: { template: template("apps/browser-card") }
+    card: { template: template("apps/browser-card"), templates: [template("parts/found-card")] }
   };
 
   /**
@@ -289,7 +290,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         cells: numbers.map(key => ({ key, value: key === "price" ? price(e) : e.levels[key] ?? "" })),
         book: e.world ? loc("Browser.worldShort") : `${e.book || "–"} ${e.page}`, bookTip: e.world ? loc("Browser.worldTip") : (e.book ? loc(e.page ? "Browser.bookPage" : "Browser.bookOnly", { book: bookName(e.book), page: e.page }) : e.origin)
       })),
-      nothing: !any ? loc("Browser.noContent") : (!found.length ? loc(elsewhere ? "Browser.elsewhere" : "Browser.nothing", { n: elsewhere }) : ""), elsewhere, canClear: any && !found.length && B.anyFilter(f)
+      nothing: !any ? loc(game.user.isGM ? "Browser.noContentGM" : "Browser.noContent") : (!found.length ? loc(elsewhere ? "Browser.elsewhere" : "Browser.nothing", { n: elsewhere }) : ""), elsewhere, canClear: any && !found.length && B.anyFilter(f), canImport: !any && game.user.isGM
     };
   }
 

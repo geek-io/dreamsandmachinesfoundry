@@ -1,5 +1,5 @@
 /** What the compendium browser knows about an entry, and how it searches, filters and sorts. No Foundry globals. */
-import { BOOKS } from "../config.mjs?v=0.1.5";
+import { BOOKS } from "../config.mjs?v=0.1.6";
 
 /** One shelf for each kind of entry, in the order they are offered. `gm` shelves hold the GM's things and are drawn in plum. */
 export const SHELVES = {

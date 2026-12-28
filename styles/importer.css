@@ -1,0 +1,104 @@
+/* The importer. A machine leans over a book: light all around, and what it read lying on paper. Shares the browser's list and card. */
+.dnm-importer > .window-content { display: flex; flex-direction: column; }
+.importer-stage { flex: 1; min-height: 0; }
+.dnm-importer .quiet { margin: 0; font-size: 16px; line-height: 1.3; color: #A9D6DA; }
+.dnm-importer .import-go { width: auto; font-family: var(--dnm-label); font-weight: 600; font-size: 22px; line-height: 1.1; padding: 9px 34px 9px 22px; color: var(--dnm-deep); background: var(--dnm-glow); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+.dnm-importer .import-go:not(:disabled):is(:hover, :focus-visible) { background: #fff; }
+.dnm-importer .import-go:focus-visible { outline: 2px solid var(--dnm-deep); outline-offset: -5px; }
+
+/* Choosing */
+.importer-stage.source { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 26px; }
+.import-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; min-height: 0; overflow-y: auto; text-align: center; }
+/* Corner marks, like a camera finding its page. */
+.import-drop::before { content: ""; position: absolute; inset: 0; pointer-events: none; --c: var(--dnm-glow); --l: 34px; --t: 3px; background:
+  linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 0 / var(--t) var(--l), linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 0 / var(--t) var(--l),
+  linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 100% / var(--t) var(--l), linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 100% / var(--t) var(--l); background-repeat: no-repeat; transition: inset .15s; }
+.import-drop.over { background: rgb(47 217 220 / 16%); }
+.import-drop.over::before { inset: 12px; }
+.import-drop .dnm-glif { width: 150px; height: 112px; }
+.dnm-importer h2 { margin: 0; border: 0; font-family: var(--dnm-hand); font-weight: 400; font-size: 34px; line-height: 1.1; color: #fff; }
+.import-drop p { margin: 0; max-width: 42ch; line-height: 1.35; }
+.import-drop .acts button { width: auto; padding: 7px 16px 7px 12px; }
+.import-drop .files { list-style: none; margin: 6px 0 0; padding: 0; width: 100%; display: grid; gap: 4px; text-align: left; }
+.import-drop .files li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 30px; align-items: center; gap: 8px; margin: 0; padding: 5px 6px 5px 10px; background: rgb(47 217 220 / 12%); }
+.import-drop .files li.bad { background: rgb(224 111 208 / 22%); }
+.import-drop .files .ra { font-size: 20px; color: var(--dnm-glow); }
+.import-drop .files b { display: block; font-family: var(--dnm-label); font-weight: 500; font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.import-drop .files small { font-size: 15px; color: #A9D6DA; }
+.import-drop .files li.bad small { color: #fff; }
+.import-drop .files button { width: 30px; height: 30px; padding: 0; background: none; border: 0; }
+.import-how { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.import-how .group { display: grid; gap: 4px; min-width: 0; }
+.import-how .paste { flex: 1; grid-template-rows: auto minmax(120px, 1fr); }
+.import-how textarea { resize: none; font-family: var(--dnm-text); font-size: 17px; line-height: 1.35; color: #fff; background: rgb(47 217 220 / 8%); border: 0; border-bottom: 1.5px solid var(--dnm-glow); border-radius: 0; padding: 8px 10px; }
+.dnm-importer .import-how textarea:focus-visible { outline: 2px solid var(--dnm-glow); outline-offset: 0; border-color: var(--dnm-glow); box-shadow: none; }
+.import-how :is(textarea, input)::placeholder { color: #A9D6DA; opacity: 1; }
+.import-how .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.import-how .pair:has([name="pages"]) { grid-template-columns: minmax(0, 1fr) 130px; }
+.import-how .tick { display: flex; align-items: center; gap: 8px; font-family: var(--dnm-label); font-size: 18px; line-height: 1.2; cursor: pointer; }
+.import-how .import-go { align-self: end; }
+
+/* Working, and done */
+.importer-stage:is(.reading, .writing, .done) { display: grid; place-items: center; overflow-y: auto; }
+.import-work { width: min(560px, 92%); display: grid; gap: 14px; justify-items: center; text-align: center; }
+.import-work .dnm-glif { width: 170px; height: 128px; }
+.import-work p { margin: 0; line-height: 1.35; }
+.import-work .label { font-family: var(--dnm-label); font-weight: 500; font-size: 21px; min-height: 2.4em; overflow-wrap: anywhere; }
+.import-work .bar { width: 100%; height: 12px; background: rgb(47 217 220 / 18%); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.import-work .bar::before { content: ""; display: block; height: 100%; width: var(--done); background: var(--dnm-glow); transition: width .2s linear; }
+.import-work .acts { display: flex; gap: 8px; }
+.import-work .acts button { width: auto; padding-inline: 14px; }
+.dnm-importer .skipped { margin: 0; padding: 0 0 0 16px; text-align: left; font-size: 16px; line-height: 1.3; color: #FFD9F8; max-height: 84px; overflow-y: auto; }
+.dnm-importer .skipped li { margin: 0 0 2px; }
+
+/* Looking it over */
+.importer-stage.review { height: 100%; display: grid; grid-template: "top top top" auto "rail list card" minmax(0, 1fr) "foot foot foot" auto / 190px minmax(0, 1fr) minmax(0, 340px); gap: 10px 16px; }
+.import-top { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+.import-top .dnm-lead { flex: 1 1 260px; }
+.import-top label { display: flex; align-items: center; gap: 8px; }
+.dnm-light .import-top input { width: 230px; }
+.dnm-light .import-top input[readonly] { background: none; border-color: transparent; padding: 2px 0; }
+.import-top .skipped { flex-basis: 100%; }
+.importer-stage .kinds { grid-area: rail; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 2px; padding: 2px 6px 2px 2px; }
+.importer-stage .kinds button { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; font-family: var(--dnm-label); font-weight: 500; font-size: 17px; line-height: 1.2; padding: 5px 8px; border-left: 4px solid rgb(143 230 232 / 35%); background: rgb(47 217 220 / 7%); white-space: normal; }
+.importer-stage .kinds button b { font-weight: 500; font-size: 15px; color: #8FE6E8; white-space: nowrap; }
+.importer-stage .kinds button:hover { background: rgb(47 217 220 / 26%); }
+.importer-stage .kinds button.on { border-color: var(--dnm-glow); background: rgb(47 217 220 / 32%); color: #fff; }
+.dnm-importer .finder-list header { display: flex; padding: 5px 14px; }
+.dnm-importer .finder-list header label { display: flex; align-items: center; gap: 9px; font-family: var(--dnm-label); font-weight: 600; font-size: 17px; color: #fff; cursor: pointer; }
+.dnm-importer .finder-list header input { border-color: #fff; }
+.dnm-importer .finder-list header input:checked { background-image: linear-gradient(#fff, #fff); }
+.dnm-importer .finder-list li { grid-template-columns: 26px minmax(0, 1fr) 46px 52px; cursor: default; padding-left: 12px; }
+.dnm-importer .finder-list li:not(:has([name="on"]:checked)) .what { opacity: .72; }
+.dnm-importer .finder-list .state { font-family: var(--dnm-label); font-weight: 600; font-size: 15px; text-align: center; color: var(--dnm-line); }
+.dnm-importer .finder-list .state:not(.new) { font-weight: 500; font-style: italic; color: color-mix(in srgb, var(--dnm-ink) 80%, transparent); }
+.dnm-importer .finder-card h4 { cursor: auto; padding: 6px 10px; }
+.dnm-importer .finder-card h4 input { flex: 1; min-width: 0; height: auto; font-family: var(--dnm-hand); font-size: 23px; line-height: 1.2; padding: 2px 4px; color: var(--dnm-ink); background: none; border: 0; border-bottom: 1.5px dashed color-mix(in srgb, var(--dnm-line) 60%, transparent); border-radius: 0; }
+.dnm-importer .finder-card .numbers { border-bottom: 1.5px solid var(--dnm-line); }
+.dnm-importer .finder-card .numbers .dnm-label { min-height: 0; }
+.dnm-importer .finder-card .numbers input { width: 100%; height: 28px; text-align: center; font-family: var(--dnm-label); font-weight: 600; font-size: 20px; color: var(--dnm-ink); background: none; border: 0; border-bottom: 1.5px dashed color-mix(in srgb, var(--dnm-line) 60%, transparent); border-radius: 0; padding: 0; }
+.dnm-importer .finder-card .look { border-left: 5px solid var(--dnm-plum); text-align: left; padding-left: 10px; }
+.dnm-importer .finder-card .look p { margin: 2px 0 4px; font-size: 16px; line-height: 1.3; }
+.dnm-importer .finder-card .pages { list-style: none; margin: 0; padding: 8px 12px; }
+.dnm-importer .finder-card .pages li { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 2px 0; line-height: 1.25; }
+.dnm-importer .finder-card .pages .l2 { padding-left: 12px; }
+.dnm-importer .finder-card .pages .l3 { padding-left: 24px; }
+.dnm-importer .finder-card .pages i { font-style: normal; font-family: var(--dnm-label); }
+.import-nothing { grid-row: 2; grid-column: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; }
+.import-nothing .dnm-glif { width: 150px; height: 112px; }
+.import-foot { grid-area: foot; display: flex; align-items: center; gap: 18px; }
+.import-foot label { display: grid; gap: 1px; flex: 0 0 250px; }
+.import-foot .quiet { flex: 1; }
+.import-foot .quiet b { color: #FFD9F8; font-weight: 600; }
+.dnm-importer .import-back { width: auto; font-family: var(--dnm-label); font-weight: 500; font-size: 18px; padding: 6px 12px; border-left: 4px solid rgb(143 230 232 / 60%); background: rgb(47 217 220 / 12%); }
+.dnm-importer .import-back:hover { background: rgb(47 217 220 / 28%); }
+
+@container dnm-finder (width < 860px) {
+  .importer-stage.source { grid-template-columns: minmax(0, 1fr); overflow-y: auto; height: 100%; }
+  .importer-stage.review { grid-template: "top top" auto "rail list" minmax(0, 1fr) "card card" 260px "foot foot" auto / 160px minmax(0, 1fr); }
+  .dnm-importer :is(.finder-list, .finder-card) { max-height: none; }
+  .dnm-importer .finder-list { grid-area: list; }
+  .dnm-importer .finder-card { grid-area: card; }
+  .import-foot { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .import-drop::before, .import-work .bar::before { transition: none; } }

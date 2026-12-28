@@ -1,4 +1,4 @@
-import { iconFor } from "../config.mjs?v=0.1.5";
+import { iconFor } from "../config.mjs?v=0.1.6";
 
 export class DnmItem extends Item {
   /** @inheritDoc */

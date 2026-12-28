@@ -2,7 +2,8 @@
   {{#if nothing}}
   <div class="nothing"><p>{{nothing}}</p>
     <div class="dnm-buttons">{{#if elsewhere}}<button type="button" data-action="shelf" data-shelf="" data-tooltip="{{localize "DNM.Browser.everythingTip"}}">{{localize "DNM.Browser.showElsewhere"}}</button>{{/if}}
-    {{#if canClear}}<button type="button" data-action="clear" data-tooltip="{{localize "DNM.Browser.clearTip"}}">{{localize "DNM.Browser.clear"}}</button>{{/if}}</div></div>
+    {{#if canClear}}<button type="button" data-action="clear" data-tooltip="{{localize "DNM.Browser.clearTip"}}">{{localize "DNM.Browser.clear"}}</button>{{/if}}
+    {{#if canImport}}<button type="button" data-action="import" data-tooltip="{{localize "DNM.Importer.buttonTip"}}">{{localize "DNM.Importer.button"}}</button>{{/if}}</div></div>
   {{else}}
   <header>
     {{#with nameColumn}}<button type="button" id="{{@root.root}}-sort-{{key}}" class="{{#if sorted}}sorted{{/if}}" data-action="sort" data-key="{{key}}" data-tooltip="{{tip}}">{{@root.count}}{{#if sorted}} <i class="way {{#if down}}down{{/if}}"></i>{{/if}}</button>{{/with}}
