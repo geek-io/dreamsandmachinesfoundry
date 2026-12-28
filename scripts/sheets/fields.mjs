@@ -3,8 +3,8 @@
  * A field is {path, kind}. Its label and tooltip are DNM.Field.<key> and DNM.FieldTip.<key>; the key is the last part of the
  * path unless `key` says otherwise.
  */
-import * as C from "../config.mjs?v=0.1.4";
-import { choices, loc } from "../util.mjs?v=0.1.4";
+import * as C from "../config.mjs?v=0.1.5";
+import { choices, loc } from "../util.mjs?v=0.1.5";
 
 const num = (path, key, extra) => ({ path, kind: "number", key, ...extra });
 const txt = (path, key, extra) => ({ path, kind: "text", key, ...extra });

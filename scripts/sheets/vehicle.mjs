@@ -1,10 +1,10 @@
 /** The vehicle sheet: what it is, who is aboard and what they can do with it (Player's Guide 172-176). */
-import { COVER, SEATS } from "../config.mjs?v=0.1.4";
-import { ask, choices, esc, loc, template, warn } from "../util.mjs?v=0.1.4";
-import { myActor, openRoll } from "../rolls.mjs?v=0.1.4";
-import { ram, repair } from "../apps/dialogs.mjs?v=0.1.4";
-import { DnmActorSheet, PARTIALS, enrich } from "./actor-base.mjs?v=0.1.4";
-import { ACTOR_FIELDS } from "./fields.mjs?v=0.1.4";
+import { COVER, SEATS } from "../config.mjs?v=0.1.5";
+import { ask, attackParts, choices, enrich, esc, loc, template, warn } from "../util.mjs?v=0.1.5";
+import { myActor, openRoll } from "../rolls.mjs?v=0.1.5";
+import { ram, repair } from "../apps/dialogs.mjs?v=0.1.5";
+import { DnmActorSheet, PARTIALS } from "./actor-base.mjs?v=0.1.5";
+import { ACTOR_FIELDS } from "./fields.mjs?v=0.1.5";
 
 const HOLDS = ["weapon", "gear", "injury"];
 
@@ -46,7 +46,7 @@ export class VehicleSheet extends DnmActorSheet {
     return Object.assign(await super._prepareContext(options), {
       limited: actor.limited, defeated: s.defeated, mends: true, mayDrive: this.#mine("pilot").length > 0,
       hits: this.points(s.injuriesToDefeat.value, s.injuriesToDefeat.max), resilient: this.points(s.resilient.value, s.resilient.max),
-      qualities: this.attackParts(s, "vehicle").qualities, hasCover: ["covered", "concealed"].includes(s.cover.type),
+      qualities: attackParts(s, "vehicle").qualities, hasCover: ["covered", "concealed"].includes(s.cover.type),
       crew: crew.map((c, index) => {
         const who = fromUuidSync(c.uuid);
         return { ...c, index, name: who?.name ?? c.name, img: who?.img, gone: !who };

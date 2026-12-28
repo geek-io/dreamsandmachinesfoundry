@@ -1,6 +1,6 @@
 /** What a roll's chat card shows and offers, worked out from the saved roll (Player's Guide 72-76, 85, 135). No Foundry globals. */
-import { resolve } from "./dice.mjs?v=0.1.4";
-import { ledger, splitPayment, secondWindCost, saveToGroup } from "./economy.mjs?v=0.1.4";
+import { resolve } from "./dice.mjs?v=0.1.5";
+import { ledger, splitPayment, secondWindCost, saveToGroup } from "./economy.mjs?v=0.1.5";
 
 /** The choices Momentum pays for. `repeat`: more than once. `attack`: attacks only. `won`: the defender who wins a contest. */
 const SPENDS = [

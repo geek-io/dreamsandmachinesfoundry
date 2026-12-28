@@ -1,9 +1,9 @@
 /** The four actor types (plan, section 3). */
-import * as C from "../config.mjs?v=0.1.4";
-import * as s from "./shapes.mjs?v=0.1.4";
-import { derive } from "../rules/creation.mjs?v=0.1.4";
-import { applyCondition } from "../rules/npc.mjs?v=0.1.4";
-import { limits } from "../rules/vehicle.mjs?v=0.1.4";
+import * as C from "../config.mjs?v=0.1.5";
+import * as s from "./shapes.mjs?v=0.1.5";
+import { derive } from "../rules/creation.mjs?v=0.1.5";
+import { applyCondition } from "../rules/npc.mjs?v=0.1.5";
+import { limits } from "../rules/vehicle.mjs?v=0.1.5";
 
 const { TypeDataModel } = foundry.abstract;
 

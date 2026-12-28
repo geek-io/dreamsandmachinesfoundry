@@ -1,13 +1,13 @@
 /** What the character, NPC and vehicle sheets share: pages, item cards and rows, truths, injuries and the buttons on them. */
-import { ATTRIBUTES, SKILLS, TRUTH_KINDS, TRUTH_EFFECTS, QUALITIES } from "../config.mjs?v=0.1.4";
-import { choices, loc, template } from "../util.mjs?v=0.1.4";
-import { openRoll } from "../rolls.mjs?v=0.1.4";
-import { collect, prepareSections } from "./fields.mjs?v=0.1.4";
-import * as windows from "../apps/dialogs.mjs?v=0.1.4";
+import { ATTRIBUTES, SKILLS, TRUTH_KINDS, TRUTH_EFFECTS } from "../config.mjs?v=0.1.5";
+import { attackParts, choices, enrich, loc, template } from "../util.mjs?v=0.1.5";
+import { openRoll } from "../rolls.mjs?v=0.1.5";
+import { collect, prepareSections } from "./fields.mjs?v=0.1.5";
+import * as windows from "../apps/dialogs.mjs?v=0.1.5";
+import { CompendiumBrowser } from "../apps/browser.mjs?v=0.1.5";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { getProperty, setProperty } = foundry.utils;
-export const enrich = (text, relativeTo) => foundry.applications.ux.TextEditor.implementation.enrichHTML(text ?? "", { relativeTo, secrets: relativeTo.isOwner });
 /** The parts a sheet's body may be built from. */
 export const PARTIALS = ["scores", "truths", "injuries", "item-card", "item-row", "fields", "field"].map(name => template(`parts/${name}`));
 /** Buttons that change nothing, so someone who may only look can still press them. */
@@ -21,7 +21,7 @@ export class DnmActorSheet extends HandlebarsApplicationMixin(foundry.applicatio
       page: DnmActorSheet.#onPage, rollScore: DnmActorSheet.#onRollScore, window: DnmActorSheet.#onWindow, points: DnmActorSheet.#onPoints,
       openItem: DnmActorSheet.#onOpenItem, deleteItem: DnmActorSheet.#onDeleteItem, addItem: DnmActorSheet.#onAddItem, useItem: DnmActorSheet.#onUseItem, showItem: DnmActorSheet.#onShowItem,
       equip: DnmActorSheet.#onEquip, charge: DnmActorSheet.#onCharge, quantity: DnmActorSheet.#onQuantity, treat: DnmActorSheet.#onTreat,
-      addEntry: DnmActorSheet.#onAddEntry, removeEntry: DnmActorSheet.#onRemoveEntry, openActor: DnmActorSheet.#onOpenActor
+      addEntry: DnmActorSheet.#onAddEntry, removeEntry: DnmActorSheet.#onRemoveEntry, openActor: DnmActorSheet.#onOpenActor, browse: DnmActorSheet.#onBrowse
     }
   };
 
@@ -87,22 +87,12 @@ export class DnmActorSheet extends HandlebarsApplicationMixin(foundry.applicatio
     return loc(i.nonLethal ? "Injury.nonLethal" : "Injury.untreated");
   }
 
-  /** The parts of a weapon or an action that say what it does. */
-  attackParts({ damage, qualities }, set) {
-    const named = key => (key in QUALITIES[set]) ? loc(`Quality.${key}.name`) : key;
-    const quality = q => (q.key in QUALITIES[set]) ? { name: loc(`Quality.${q.key}.name`) + (q.value ? ` ${q.value}` : ""), tip: loc(`Quality.${q.key}.tip`) } : { name: q.key, tip: loc("Quality.other") };
-    return {
-      damage: damage?.map(d => ({ mode: loc(`Mode.${d.mode}`), text: `${d.injury || loc("Injury.unnamed")} ${d.rating}${d.count > 1 ? ` ×${d.count}` : ""}${(d.special || d.qualities?.length) ? ` (${[...(d.qualities ?? []).map(named), d.special].filter(Boolean).join(", ")})` : ""}` })),
-      qualities: (qualities ?? []).map(quality)
-    };
-  }
-
   /** What a weapon or armor card prints. */
   async card(item) {
     const s = item.system, powered = s.powered, own = this.document.system.techLevel?.value;
     return {
       id: item.id, name: item.name, type: item.type, canAttack: (item.type === "weapon") && this.isEditable, equipped: s.equipped, usable: item.usable, sacrificed: s.sacrificed, tech: s.stock.techLevel, techOver: s.stock.techLevel > (own ?? Infinity),
-      ...this.attackParts(s, item.type), protection: s.protection, ammo: item.hasQuality("ammo"), quantity: s.stock.quantity,
+      ...attackParts(s, item.type), protection: s.protection, ammo: item.hasQuality("ammo"), quantity: s.stock.quantity,
       powered, charged: s.power.charged, recharge: powered ? loc(`Recharge.${s.power.recharge}`) : "", open: this.#open.has(item.id), text: this.#open.has(item.id) ? await enrich(s.description, item) : null
     };
   }
@@ -170,6 +160,9 @@ export class DnmActorSheet extends HandlebarsApplicationMixin(foundry.applicatio
     const { type } = target.dataset;
     return this.document.createEmbeddedDocuments("Item", [{ type, name: loc("Sheet.newItem", { type: game.i18n.localize(`TYPES.Item.${type}`) }) }], { renderSheet: true });
   }
+
+  /** Look for one in the compendiums. What is chosen there comes to this sheet. */
+  static #onBrowse(event, target) { return CompendiumBrowser.open({ shelf: target.dataset.shelf }, this.document); }
 
   static #onShowItem(event, target) {
     const { id } = this.itemAt(target);

@@ -1,4 +1,4 @@
-import { SYSTEM_ID } from "../config.mjs?v=0.1.4";
+import { SYSTEM_ID } from "../config.mjs?v=0.1.5";
 
 /** Map pins. A pin on a map from our compendium opens its page there, so nothing has to be imported first. */
 export class DnmNote extends foundry.canvas.placeables.Note {

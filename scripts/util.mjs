@@ -1,5 +1,5 @@
 /** Small helpers for the windows. */
-import { SYSTEM_ID } from "./config.mjs?v=0.1.4";
+import { QUALITIES, SYSTEM_ID } from "./config.mjs?v=0.1.5";
 
 export const loc = (key, data) => data ? game.i18n.format(`DNM.${key}`, data) : game.i18n.localize(`DNM.${key}`);
 export const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -27,3 +27,16 @@ export async function ask({ title, content, buttons, material = "paper", width =
 
 /** The values in a dialog's form, dotted names expanded. */
 export const formValues = button => foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(button.form).object);
+
+/** Text with its links and rolls made live. */
+export const enrich = (text, relativeTo) => foundry.applications.ux.TextEditor.implementation.enrichHTML(text ?? "", { relativeTo, secrets: relativeTo.isOwner });
+
+/** The parts of a weapon or an action that say what it does. */
+export function attackParts({ damage, qualities }, set) {
+  const named = key => (key in QUALITIES[set]) ? loc(`Quality.${key}.name`) : key;
+  const quality = q => (q.key in QUALITIES[set]) ? { name: loc(`Quality.${q.key}.name`) + (q.value ? ` ${q.value}` : ""), tip: loc(`Quality.${q.key}.tip`) } : { name: q.key, tip: loc("Quality.other") };
+  return {
+    damage: damage?.map(d => ({ mode: loc(`Mode.${d.mode}`), text: `${d.injury || loc("Injury.unnamed")} ${d.rating}${d.count > 1 ? ` ×${d.count}` : ""}${(d.special || d.qualities?.length) ? ` (${[...(d.qualities ?? []).map(named), d.special].filter(Boolean).join(", ")})` : ""}` })),
+    qualities: (qualities ?? []).map(quality)
+  };
+}

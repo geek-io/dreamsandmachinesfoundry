@@ -16,6 +16,7 @@
       {{#if @root.editable}}<button type="button" class="dnm-icon" data-action="deleteItem" data-tooltip="{{localize "DNM.Sheet.delete"}}" aria-label="{{localize "DNM.Sheet.delete"}}"><i class="ra ra-cancel" inert></i></button>{{/if}}
       {{else if @root.editable}}
       <button type="button" class="dnm-written blank" data-action="addItem" data-type="{{l.type}}" data-tooltip="{{l.addTip}}">{{localize "DNM.Sheet.writeOrDrop"}}</button>
+      <button type="button" class="dnm-icon" data-action="browse" data-shelf="{{l.type}}" data-tooltip="{{localize "DNM.Sheet.findTip"}}" aria-label="{{localize "DNM.Sheet.find"}}"><i class="ra ra-telescope" inert></i></button>
       {{/if}}
     </div>
     {{/each}}

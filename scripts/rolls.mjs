@@ -1,12 +1,12 @@
 /** Rolling the dice, and the chat card that spends what they earn. The rules themselves are in rules/. */
-import { SYSTEM_ID, ATTRIBUTES, SKILLS } from "./config.mjs?v=0.1.4";
-import { Pools } from "./pools.mjs?v=0.1.4";
-import { tally } from "./rules/card.mjs?v=0.1.4";
-import { buildTest, poolSize, rerollLimit, scoreDie, isComplication } from "./rules/dice.mjs?v=0.1.4";
-import { pickAction } from "./rules/npc.mjs?v=0.1.4";
-import { ask, choices, esc, formValues, loc, party, template, warn } from "./util.mjs?v=0.1.4";
-import { RollWindow } from "./apps/roll-window.mjs?v=0.1.4";
-import { takeHit } from "./apps/dialogs.mjs?v=0.1.4";
+import { SYSTEM_ID, ATTRIBUTES, SKILLS } from "./config.mjs?v=0.1.5";
+import { Pools } from "./pools.mjs?v=0.1.5";
+import { tally } from "./rules/card.mjs?v=0.1.5";
+import { buildTest, poolSize, rerollLimit, scoreDie, isComplication } from "./rules/dice.mjs?v=0.1.5";
+import { pickAction } from "./rules/npc.mjs?v=0.1.5";
+import { ask, choices, esc, formValues, loc, party, template, warn } from "./util.mjs?v=0.1.5";
+import { RollWindow } from "./apps/roll-window.mjs?v=0.1.5";
+import { takeHit } from "./apps/dialogs.mjs?v=0.1.5";
 
 const { renderTemplate } = foundry.applications.handlebars;
 

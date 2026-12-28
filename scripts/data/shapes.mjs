@@ -1,5 +1,5 @@
 /** Shapes several data types share. Each is defined once, here. */
-import * as C from "../config.mjs?v=0.1.4";
+import * as C from "../config.mjs?v=0.1.5";
 
 const f = foundry.data.fields;
 

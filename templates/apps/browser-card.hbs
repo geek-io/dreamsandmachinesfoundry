@@ -1,0 +1,26 @@
+<section class="finder-card dnm dnm-paper {{#if card.gm}}dnm-gm{{/if}}" aria-live="polite">
+  {{#if card}}
+  <article class="dnm-itemcard" data-uuid="{{card.uuid}}" data-document="{{card.documentName}}">
+    <div class="inner">
+      <h4 draggable="true" data-tooltip="{{localize "DNM.Browser.dragTip"}}">{{#unless card.large}}{{#if card.img}}<img src="{{card.img}}" alt="" draggable="false">{{/if}}{{/unless}}<span>{{card.name}}</span></h4>
+      <div class="scroll">
+        {{#if card.large}}<img class="large" src="{{card.large}}" alt="">{{/if}}
+        {{#each card.damage}}<div class="cell full" data-tooltip="{{localize "DNM.Tip.damage"}}"><span class="dnm-label">{{mode}}</span><b>{{text}}</b></div>{{/each}}
+        {{#if card.cells}}<div class="cells">{{#each card.cells}}<div class="cell" data-tooltip="{{tip}}"><span class="dnm-label">{{label}}</span><b>{{value}}</b></div>{{/each}}</div>{{/if}}
+        {{#if card.qualities}}<div class="cell full"><span class="dnm-label">{{localize "DNM.Section.qualities"}}</span><b>{{#each card.qualities}}<span data-tooltip="{{tip}}">{{name}}</span>{{#unless @last}}, {{/unless}}{{/each}}</b></div>{{/if}}
+        {{#if card.truths}}<div class="cell full" data-tooltip="{{localize "DNM.Browser.truthsTip"}}"><span class="dnm-label">{{localize "DNM.Section.truths"}}</span><b>{{card.truths}}</b></div>{{/if}}
+        {{#if card.holds}}<div class="cell full" data-tooltip="{{localize "DNM.Browser.holdsTip"}}"><span class="dnm-label">{{localize "DNM.Browser.holds"}}</span><b>{{card.holds}}</b></div>{{/if}}
+        {{#if card.text}}<div class="dnm-text">{{{card.text}}}</div>{{/if}}
+        {{#if card.rows}}<dl class="results">{{#each card.rows}}<dt>{{on}}</dt><dd>{{#if name}}<b>{{name}}</b> {{/if}}{{{text}}}</dd>{{/each}}</dl>{{/if}}
+        <p class="from">{{card.from}}</p>
+      </div>
+      <div class="foot">
+        {{#if give}}<button type="button" class="main" data-action="give" data-tooltip="{{localize "DNM.Browser.giveTip"}}"><i class="ra ra-hand" inert></i> {{give}}</button>{{/if}}
+        {{#if canOpen}}<button type="button" data-action="open" data-tooltip="{{localize "DNM.Browser.openTip"}}"><i class="ra ra-quill-ink" inert></i> {{localize "DNM.Browser.open"}}</button>{{/if}}
+        {{#if canCopy}}<button type="button" data-action="copy" data-tooltip="{{localize "DNM.Browser.copyTip"}}"><i class="ra ra-save" inert></i> {{localize "DNM.Browser.copy"}}</button>{{/if}}
+        {{#if noReceiver}}<small>{{localize "DNM.Browser.noReceiver"}}</small>{{/if}}
+      </div>
+    </div>
+  </article>
+  {{else}}<p class="hint">{{#if gone}}{{localize "DNM.Sheet.gone"}}{{else if any}}{{localize "DNM.Browser.hint"}}{{/if}}</p><i class="dnm-glif" aria-hidden="true"></i>{{/if}}
+</section>
