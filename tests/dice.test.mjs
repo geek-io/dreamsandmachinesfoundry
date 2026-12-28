@@ -68,9 +68,11 @@ test("the pool starts at two dice and stops at five", () => {
 });
 
 test("Mobile armor lets a Move reroll take two dice", () => {
-  assert.equal(rerollLimit({ skill: "move", mobile: true }), 2);
-  assert.equal(rerollLimit({ skill: "fight", mobile: true }), 1);
-  assert.equal(rerollLimit({ skill: "move", mobile: false }), 1);
+  assert.equal(rerollLimit({ skill: "move", worn: ["mobile", "scary"] }), 2);
+  assert.equal(rerollLimit({ skill: "fight", worn: ["mobile", "camo"] }), 1);
+  assert.equal(rerollLimit({ skill: "move" }), 1);
+  assert.equal(rerollLimit({ skill: "sneak", worn: ["camo"] }), 2);
+  assert.equal(rerollLimit({ skill: "operate", worn: ["interface"] }), 2);
 });
 
 const base = { attribute: "quickness", skill: "operate", difficulty: 1, range: 1, techLevel: 3 };

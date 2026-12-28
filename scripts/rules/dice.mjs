@@ -24,9 +24,12 @@ export function poolSize(bought = 0, free = 0) {
   return clamp(2 + bought + free, 1, MAX_DICE);
 }
 
-/** How many dice one point of Spirit rerolls. Mobile armor makes it two on a Move test (PG 149). */
-export function rerollLimit({ skill, mobile = false }) {
-  return mobile && (skill === "move") ? 2 : 1;
+/** Which quality of worn armor doubles the dice one Spirit rerolls, for each skill it helps (PG 149, EV 65). */
+export const REROLL_ARMOR = { move: "mobile", sneak: "camo", operate: "interface" };
+
+/** How many dice one point of Spirit rerolls. `worn` lists the qualities of the armor in use. */
+export function rerollLimit({ skill, worn = [] }) {
+  return (skill in REROLL_ARMOR) && worn.includes(REROLL_ARMOR[skill]) ? 2 : 1;
 }
 
 /**

@@ -14,6 +14,11 @@
 .dnm-field { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .dnm-field > span { font-family: var(--dnm-label); font-weight: 600; font-size: 14px; letter-spacing: .03em; color: var(--dnm-line); line-height: 1.15; }
 .dnm-field > :is(input:not([type="checkbox"]), select) { font-size: 19px; width: 100%; text-align: left; line-height: 1.25; }
+.dnm-field > textarea { font: inherit; font-family: var(--dnm-hand); font-size: 18px; line-height: 1.25; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; outline-offset: 1px; background: none; color: inherit; box-shadow: none; resize: none; field-sizing: content; }
+.dnm-field > textarea:focus-visible { outline: 2px solid var(--dnm-focus); }
+.dnm-listrow .k-long { flex: 1 1 100%; }
+.dnm-pointer { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.dnm-pointer .dnm-link { font-size: 19px; text-align: left; overflow-wrap: anywhere; }
 .dnm-field.k-check { flex-direction: row-reverse; justify-content: start; align-items: center; gap: 8px; }
 .dnm-field.k-check > span { font-size: 16px; }
 .dnm-listrow { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 12px; padding: 4px 0; border-bottom: 1px dashed color-mix(in srgb, var(--dnm-line) 40%, transparent); }

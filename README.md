@@ -6,11 +6,25 @@ A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for charact
 - Built off of [Dreams and Machines](https://www.dreamsandmachines.com) published by Modiphius Entertainment
 - Foundry development by: Geek IO Dev Team
 - [Geek IO Discord](https://geek-io.net/discord)
-- Icons: [RPG-Awesome](https://github.com/nagoshiashumari/Rpg-Awesome) by Daniela Howe and Ivan Montiel ([BSD 2-Clause Simplified](LICENSES/BSD-2-Clause-RPG-Awesome.md); font/CSS notices included), and [Game-icons.net](https://game-icons.net) by Lorc, Delapouite and Skoll ([CC-BY-3.0](LICENSES/CC-BY-3.0.txt)), recoloured. [Icon credits](assets/icons/ATTRIBUTION.md).
+- Icons: [RPG-Awesome](https://github.com/nagoshiashumari/Rpg-Awesome) by Daniela Howe and Ivan Montiel ([BSD 2-Clause Simplified](LICENSES/BSD-2-Clause-RPG-Awesome.md); font/CSS notices included), and [Game-icons.net](https://game-icons.net) by Lorc, Delapouite, Skoll, Sbed, Carl Olsen, Andy Meneely, Caro Asercion, DarkZaitzev, Lord Berandas and Lucas ([CC-BY-3.0](LICENSES/CC-BY-3.0.txt)), recoloured. [Icon credits](assets/icons/ATTRIBUTION.md).
 - Fonts: [Saira Extra Condensed](https://github.com/Omnibus-Type/Saira) by Omnibus-Type, [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) by Patrick Wagesreiter and [EB Garamond](https://github.com/octaviopardo/EBGaramond12) by The EB Garamond Project Authors, under the SIL Open Font License 1.1 ([texts](LICENSES)).
 
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
+
+# v 0.1.4
+
+- Compendiums for all five books: 13 of them, sorted by book, then by kind, then A to Z.
+- For players: origins, archetypes and temperaments, talents, equipment, GLIFs and patterns, vehicles, and settlement structures. Drag them onto a sheet and they work.
+- For the GM: 77 NPCs ready to drop on a map, NPC abilities and Waker parts, hazards, a settlement, 63 roll tables, 22 maps, and the rules chapters with 13 adventures.
+- The compendiums hold text and maps from the books, so they are not in the public download. The system works without them, and the lists are simply empty.
+- Change a Waker's size and its attributes, skills, Personal Threat, injuries, Protection, truths and abilities all follow. Change its function and it gets that function's action table. Anything you added yourself stays.
+- Pins on the maps open the right page of the book. Players don't see those pins until the GM imports and shares the journal.
+- New armor qualities: Camo, Charge, Interface, Stealth and Wire. Camo and Interface let 1 Spirit reroll two dice, on Sneak and on Operate. Weapons get Wire, and vehicles get Road Speed.
+- A weapon with several ways to hit can now have qualities on just one of them, such as Breaker only on its armor-piercing rounds.
+- Structure sheets show their quests and rewards in full and link to their event table.
+- Where a book disagrees with itself, the value from the table is used and the entry says so.
+- Dozens of new item, NPC and vehicle pictures from Game-icons.net.
 
 # v 0.1.3
 

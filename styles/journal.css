@@ -1,0 +1,15 @@
+/* Pages from the books, inside Foundry's own journal window. Every colour is mixed from the window's own ink, so light and dark both hold.
+   An aside is a machine reading it out: a lit edge. A handout is paper somebody wrote on. */
+.journal-entry-page .dnm-aside {
+  font-style: normal;
+  margin: 1.1em 0; padding: .7em 1em .5em; border-inline-start: 4px solid var(--dnm-teal-bright);
+  background: color-mix(in srgb, var(--dnm-teal-bright) 11%, transparent);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.journal-entry-page .dnm-aside > :is(h1, h2, h3, h4):first-child { margin: 0 0 .3em; border: 0; font-family: var(--dnm-label); font-weight: 600; font-size: 1.2em; letter-spacing: .05em; text-transform: uppercase; }
+.journal-entry-page .dnm-aside table { background: none; }
+.journal-entry-page .dnm-handout { margin: 0; padding: .3em 1.2em; border-inline: 1px solid color-mix(in srgb, currentcolor 30%, transparent); background: color-mix(in srgb, currentcolor 5%, transparent); font-family: var(--dnm-hand); font-size: 1.12em; line-height: 1.35; }
+.journal-entry-page :not(.dnm-handout) + .dnm-handout { margin-top: 1em; padding-top: .8em; border-top: 1px solid color-mix(in srgb, currentcolor 30%, transparent); }
+.journal-entry-page .dnm-handout:not(:has(+ .dnm-handout)) { margin-bottom: 1em; padding-bottom: .8em; border-bottom: 1px solid color-mix(in srgb, currentcolor 30%, transparent); }
+/* Where a table value and an entry disagree in print, the item says so. */
+.dnm-note-line { font-size: .92em; opacity: .85; border-inline-start: 2px solid var(--dnm-teal-bright); padding-inline-start: .6em; }

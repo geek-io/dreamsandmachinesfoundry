@@ -1,9 +1,9 @@
 /** The four actor types (plan, section 3). */
-import * as C from "../config.mjs?v=0.1.3";
-import * as s from "./shapes.mjs?v=0.1.3";
-import { derive } from "../rules/creation.mjs?v=0.1.3";
-import { applyCondition } from "../rules/npc.mjs?v=0.1.3";
-import { limits } from "../rules/vehicle.mjs?v=0.1.3";
+import * as C from "../config.mjs?v=0.1.4";
+import * as s from "./shapes.mjs?v=0.1.4";
+import { derive } from "../rules/creation.mjs?v=0.1.4";
+import { applyCondition } from "../rules/npc.mjs?v=0.1.4";
+import { limits } from "../rules/vehicle.mjs?v=0.1.4";
 
 const { TypeDataModel } = foundry.abstract;
 
@@ -60,7 +60,7 @@ export class NpcData extends TypeDataModel {
       protection: s.protection(), group: s.group({ size: s.num(1, { min: 1 }), leader: s.str() }),
       waker: s.group({ size: s.pick(C.WAKER.size), function: s.pick(C.WAKER.function), condition: s.pick(C.WAKER.condition, "intact") }),
       price: s.group({ coin: s.maybe({ min: 0 }), scards: s.maybe({ min: 0 }), rarity: s.maybe({ min: 1, max: 8 }) }),
-      description: s.html(), gmNotes: s.html()
+      description: s.html(), gmNotes: s.html(), source: s.source()
     };
   }
 
@@ -88,7 +88,7 @@ export class VehicleData extends TypeDataModel {
       stock: s.stock(), truths: s.list(s.truth()), speed: s.num(1, { min: 0 }), scale: s.num(1, { min: 0 }), protection: s.protection(),
       cover: s.group({ type: s.pick(C.COVER), value: s.num(0, { min: 0 }) }), passengers: s.num(1, { min: 0 }), qualities: s.qualities(),
       resilientSpent: s.num(0, { min: 0 }), crew: s.list(s.group({ uuid: s.str(), name: s.str(), role: s.pick(C.SEATS, "passenger") })), drawnBy: s.num(0, { min: 0 }),
-      description: s.html(), gmNotes: s.html()
+      description: s.html(), gmNotes: s.html(), source: s.source()
     };
   }
 
@@ -108,7 +108,7 @@ export class SettlementData extends TypeDataModel {
       goals: s.group({ short: s.str(), long: s.str() }), truths: s.list(s.truth()), issues: s.strings(),
       slots: s.list(s.group({ structureId: s.str(), npcUuid: s.str(), note: s.str() })),
       residents: s.list(s.group({ uuid: s.str(), name: s.str(), bond: s.str(), note: s.str() })),
-      description: s.html(), gmNotes: s.html()
+      description: s.html(), gmNotes: s.html(), source: s.source()
     };
   }
 }

@@ -1,9 +1,9 @@
 /** What the character, NPC and vehicle sheets share: pages, item cards and rows, truths, injuries and the buttons on them. */
-import { ATTRIBUTES, SKILLS, TRUTH_KINDS, TRUTH_EFFECTS, QUALITIES } from "../config.mjs?v=0.1.3";
-import { choices, loc, template } from "../util.mjs?v=0.1.3";
-import { openRoll } from "../rolls.mjs?v=0.1.3";
-import { collect, prepareSections } from "./fields.mjs?v=0.1.3";
-import * as windows from "../apps/dialogs.mjs?v=0.1.3";
+import { ATTRIBUTES, SKILLS, TRUTH_KINDS, TRUTH_EFFECTS, QUALITIES } from "../config.mjs?v=0.1.4";
+import { choices, loc, template } from "../util.mjs?v=0.1.4";
+import { openRoll } from "../rolls.mjs?v=0.1.4";
+import { collect, prepareSections } from "./fields.mjs?v=0.1.4";
+import * as windows from "../apps/dialogs.mjs?v=0.1.4";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { getProperty, setProperty } = foundry.utils;
@@ -89,9 +89,10 @@ export class DnmActorSheet extends HandlebarsApplicationMixin(foundry.applicatio
 
   /** The parts of a weapon or an action that say what it does. */
   attackParts({ damage, qualities }, set) {
+    const named = key => (key in QUALITIES[set]) ? loc(`Quality.${key}.name`) : key;
     const quality = q => (q.key in QUALITIES[set]) ? { name: loc(`Quality.${q.key}.name`) + (q.value ? ` ${q.value}` : ""), tip: loc(`Quality.${q.key}.tip`) } : { name: q.key, tip: loc("Quality.other") };
     return {
-      damage: damage?.map(d => ({ mode: loc(`Mode.${d.mode}`), text: `${d.injury || loc("Injury.unnamed")} ${d.rating}${d.count > 1 ? ` ×${d.count}` : ""}${d.special ? ` (${d.special})` : ""}` })),
+      damage: damage?.map(d => ({ mode: loc(`Mode.${d.mode}`), text: `${d.injury || loc("Injury.unnamed")} ${d.rating}${d.count > 1 ? ` ×${d.count}` : ""}${(d.special || d.qualities?.length) ? ` (${[...(d.qualities ?? []).map(named), d.special].filter(Boolean).join(", ")})` : ""}` })),
       qualities: (qualities ?? []).map(quality)
     };
   }

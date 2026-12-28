@@ -1,10 +1,10 @@
 /** The window before the dice: everything that goes into a test, with a running summary (Player's Guide 62-74). */
-import { ATTRIBUTES, SKILLS } from "../config.mjs?v=0.1.3";
-import { choices, loc, party, template } from "../util.mjs?v=0.1.3";
-import { compose, itemOf, pairName, performRoll } from "../rolls.mjs?v=0.1.3";
-import { groupDefense } from "../rules/npc.mjs?v=0.1.3";
-import { handling } from "../rules/vehicle.mjs?v=0.1.3";
-import { Pools } from "../pools.mjs?v=0.1.3";
+import { ATTRIBUTES, SKILLS } from "../config.mjs?v=0.1.4";
+import { choices, loc, party, template } from "../util.mjs?v=0.1.4";
+import { compose, itemOf, pairName, performRoll } from "../rolls.mjs?v=0.1.4";
+import { groupDefense } from "../rules/npc.mjs?v=0.1.4";
+import { handling } from "../rules/vehicle.mjs?v=0.1.4";
+import { Pools } from "../pools.mjs?v=0.1.4";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const LIMITS = { difficulty: [0, 9], range: [1, 5], extraMomentum: [0, 9], group: [0, 99] };

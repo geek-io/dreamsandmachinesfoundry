@@ -1,6 +1,6 @@
 /** The sheet for every item type. What each type shows is listed in fields.mjs. */
-import { ITEM_FIELDS, collect, prepareSections } from "./fields.mjs?v=0.1.3";
-import { loc, template, warn } from "../util.mjs?v=0.1.3";
+import { ITEM_FIELDS, collect, prepareSections } from "./fields.mjs?v=0.1.4";
+import { loc, template, warn } from "../util.mjs?v=0.1.4";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -13,6 +13,9 @@ export const ROW_ACTIONS = {
   async removeRow(event, target) {
     const list = foundry.utils.getProperty(this.document.system._source, target.dataset.path) ?? [];
     await this.document.update({ [`system.${target.dataset.path}`]: list.toSpliced(Number(target.dataset.index), 1) });
+  },
+  async clearLink(event, target) {
+    await this.document.update({ [`system.${target.dataset.path}`]: "" });
   },
   async openGrant(event, target) {
     const doc = await fromUuid(target.dataset.uuid);

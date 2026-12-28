@@ -1,12 +1,12 @@
 /** Rolling the dice, and the chat card that spends what they earn. The rules themselves are in rules/. */
-import { SYSTEM_ID, ATTRIBUTES, SKILLS } from "./config.mjs?v=0.1.3";
-import { Pools } from "./pools.mjs?v=0.1.3";
-import { tally } from "./rules/card.mjs?v=0.1.3";
-import { buildTest, poolSize, rerollLimit, scoreDie, isComplication } from "./rules/dice.mjs?v=0.1.3";
-import { pickAction } from "./rules/npc.mjs?v=0.1.3";
-import { ask, choices, esc, formValues, loc, party, template, warn } from "./util.mjs?v=0.1.3";
-import { RollWindow } from "./apps/roll-window.mjs?v=0.1.3";
-import { takeHit } from "./apps/dialogs.mjs?v=0.1.3";
+import { SYSTEM_ID, ATTRIBUTES, SKILLS } from "./config.mjs?v=0.1.4";
+import { Pools } from "./pools.mjs?v=0.1.4";
+import { tally } from "./rules/card.mjs?v=0.1.4";
+import { buildTest, poolSize, rerollLimit, scoreDie, isComplication } from "./rules/dice.mjs?v=0.1.4";
+import { pickAction } from "./rules/npc.mjs?v=0.1.4";
+import { ask, choices, esc, formValues, loc, party, template, warn } from "./util.mjs?v=0.1.4";
+import { RollWindow } from "./apps/roll-window.mjs?v=0.1.4";
+import { takeHit } from "./apps/dialogs.mjs?v=0.1.4";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
@@ -86,15 +86,15 @@ export async function performRoll(actor, test) {
   const attack = !item && test.strike && (test.mode !== "defend") ? { count: 1, special: "", discharged: false, burst: false, nonLethal: false, ...test.strike }
     : item && ["weapon", "action"].includes(item.type) && profile && (test.mode !== "defend") ? {
     injury: profile.injury, rating: profile.rating, count: profile.count, special: profile.special, discharged,
-    burst: item.hasQuality("burst"), breaker: item.hasQuality("breaker"), nonLethal: item.hasQuality("nonLethal")
+    ...Object.fromEntries(["burst", "breaker", "nonLethal"].map(q => [q, item.hasQuality(q) || !!profile.qualities?.includes(q)]))
   } : null;
-  const worn = actor.items.some(i => (i.type === "armor") && i.system.equipped && i.hasQuality("mobile"));
+  const worn = actor.items.filter(i => (i.type === "armor") && i.system.equipped && i.usable).flatMap(i => i.system.qualities.map(q => q.key));
   const state = {
     actorUuid: actor.uuid, npc, allied: npc && actor.system.allied, exhausted, pair: actor.hasPairs ? pairName(actor, test.pair) : "",
     attribute: { key: test.attribute, value: attribute }, skill: { key: test.skill, value: skill },
     difficulty: c.difficulty, range: c.range, successShift: c.successShift, autoFail: c.autoFail, atCost: false, hidden: test.hidden,
     dice, assist, bonusMomentum: c.bonusMomentum + (discharged && !attack ? 2 : 0), spends: [], saved: 0, boughtOff: 0,
-    freeRerolls: c.freeRerolls, rerollAtOnce: rerollLimit({ skill: test.skill, mobile: worn }), rerollsLeft: 0,
+    freeRerolls: c.freeRerolls, rerollAtOnce: rerollLimit({ skill: test.skill, worn }), rerollsLeft: 0,
     item: item ? { name: item.name, uuid: item.uuid } : null, attack, targets: attack ? Array.from(game.user.targets, t => t.actor?.uuid).filter(Boolean) : [],
     talents: c.talents.map(t => ({ name: t.name, uuid: t.uuid })), truths: c.truths.map(t => ({ text: t.text, effect: t.effect })),
     isFollowUp: test.isFollowUp, contestOf: test.contestOf ?? null, note: test.note ?? "", spiritSpent: c.spirit, threatAdded: c.threat

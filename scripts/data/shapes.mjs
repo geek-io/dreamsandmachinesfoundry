@@ -1,5 +1,5 @@
 /** Shapes several data types share. Each is defined once, here. */
-import * as C from "../config.mjs?v=0.1.3";
+import * as C from "../config.mjs?v=0.1.4";
 
 const f = foundry.data.fields;
 
@@ -23,8 +23,9 @@ export const truth = () => group({
   count: num(1, { min: 1 }), origin: str(), temporary: bool()
 });
 
+/** `qualities` are the ones only this way of hitting has, on top of the weapon's own. */
 export const damage = () => group({
-  label: str(), mode: pick(C.DAMAGE_MODES), injury: str(), rating: num(1, { min: 0, max: 6 }), count: num(1, { min: 1 }), special: str()
+  label: str(), mode: pick(C.DAMAGE_MODES), injury: str(), rating: num(1, { min: 0, max: 6 }), count: num(1, { min: 1 }), special: str(), qualities: strings()
 });
 
 /** An unknown key is kept as it is and shown as text. */
