@@ -1,14 +1,14 @@
 /** The importer: reads a book, a scan or a file in this browser, shows what it found, and writes what the GM keeps. */
-import { BOOKS, SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.6";
-import { describe } from "../rules/browse.mjs?v=0.1.6";
-import { esc, loc, template } from "../util.mjs?v=0.1.6";
-import { whichBook } from "../importer/book.mjs?v=0.1.6";
-import { entriesFromJson } from "../importer/json.mjs?v=0.1.6";
-import { KINDS, numbersOf, review, setNumber, toDocument } from "../importer/plan.mjs?v=0.1.6";
-import { isPicture, openPdf, pageList } from "../importer/pdf.mjs?v=0.1.6";
-import { readBook, readText } from "../importer/read.mjs?v=0.1.6";
-import { PLACES, readHeld, write } from "../importer/writer.mjs?v=0.1.6";
-import { CompendiumBrowser, cardOf } from "./browser.mjs?v=0.1.6";
+import { BOOKS, SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.7";
+import { describe } from "../rules/browse.mjs?v=0.1.7";
+import { esc, loc, template } from "../util.mjs?v=0.1.7";
+import { whichBook } from "../importer/book.mjs?v=0.1.7";
+import { entriesFromJson } from "../importer/json.mjs?v=0.1.7";
+import { KINDS, numbersOf, review, setNumber, toDocument } from "../importer/plan.mjs?v=0.1.7";
+import { isPicture, openPdf, pageList } from "../importer/pdf.mjs?v=0.1.7";
+import { readBook, readText } from "../importer/read.mjs?v=0.1.7";
+import { PLACES, readHeld, write } from "../importer/writer.mjs?v=0.1.7";
+import { CompendiumBrowser, cardOf } from "./browser.mjs?v=0.1.7";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const ID = "dnm-importer", ACCEPT = ".pdf,.txt,.md,.markdown,.json,image/png,image/jpeg,image/webp";

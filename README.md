@@ -14,6 +14,13 @@ A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for charact
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.1.7
+
+- Ten general talents from Emerta Valo were filed under the Tech archetype. They now sit with the general talents, so anyone can find them: Adventurous, Fight for Each Other, Get Up!, Go to Ground, Just a Scratch, Navigator, Quick Survey, Ransack, Specialized, and Spray and Pray.
+- The Tech Level 2 Survival Kit no longer recharges on a Break. Only the Tech Level 3 one is powered.
+- The Mech-Spinner now says that it does not recharge.
+- Copies already on a sheet or in a world stay as they were. Drag the entry in again to get the corrected one.
+
 # v 0.1.6
 
 - New importer: fill the compendiums from your own books. Click "Import a book" at the top of the Compendium, Items or Actors sidebar, drop in a PDF, and it sorts out what is what. It is for the GM.

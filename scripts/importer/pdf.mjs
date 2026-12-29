@@ -1,5 +1,5 @@
 /** Opens a PDF in the browser with the PDF.js that comes with the system. The file never leaves this computer. */
-import { readPage } from "./pdf-page.mjs?v=0.1.6";
+import { readPage } from "./pdf-page.mjs?v=0.1.7";
 
 let library = null;
 async function pdfjs() {

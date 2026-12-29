@@ -1,7 +1,7 @@
 /** The compendium browser: a lit console that searches every compendium and this world, and lays what it finds on paper. */
-import { BOOKS, QUALITIES, SYSTEM_ID } from "../config.mjs?v=0.1.6";
-import * as B from "../rules/browse.mjs?v=0.1.6";
-import { attackParts, enrich, loc, template } from "../util.mjs?v=0.1.6";
+import { BOOKS, QUALITIES, SYSTEM_ID } from "../config.mjs?v=0.1.7";
+import * as B from "../rules/browse.mjs?v=0.1.7";
+import { attackParts, enrich, loc, template } from "../util.mjs?v=0.1.7";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const ID = "dnm-browser", STEP = 120;

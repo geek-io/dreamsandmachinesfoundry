@@ -1,10 +1,10 @@
 /** The NPC sheet: a stat card the GM can run from at a glance (Gamemaster's Guide 126-131, 160-168). */
-import { NPC_ROLES, TIERS, WAKER } from "../config.mjs?v=0.1.6";
-import { groupDefense } from "../rules/npc.mjs?v=0.1.6";
-import { attackParts, choices, enrich, loc, template, warn } from "../util.mjs?v=0.1.6";
-import { openRoll, pairName, rollAction } from "../rolls.mjs?v=0.1.6";
-import { DnmActorSheet, PARTIALS } from "./actor-base.mjs?v=0.1.6";
-import { ACTOR_FIELDS } from "./fields.mjs?v=0.1.6";
+import { NPC_ROLES, TIERS, WAKER } from "../config.mjs?v=0.1.7";
+import { groupDefense } from "../rules/npc.mjs?v=0.1.7";
+import { attackParts, choices, enrich, loc, template, warn } from "../util.mjs?v=0.1.7";
+import { openRoll, pairName, rollAction } from "../rolls.mjs?v=0.1.7";
+import { DnmActorSheet, PARTIALS } from "./actor-base.mjs?v=0.1.7";
+import { ACTOR_FIELDS } from "./fields.mjs?v=0.1.7";
 
 const HOLDS = ["action", "ability", "weapon", "armor", "gear", "glif", "injury"];
 
