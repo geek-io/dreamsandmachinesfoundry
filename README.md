@@ -1,6 +1,6 @@
 # Dreams and Machines for Foundry VTT
 
-A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for characters, NPCs, Wakers and vehicles, a compendium browser, an importer for your own books, and the 2d20 rules from the Player's Guide and the Gamemaster's Guide.
+A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for characters, NPCs, Wakers and vehicles, a character creator, a compendium browser, an importer for your own books, and the 2d20 rules from the Player's Guide and the Gamemaster's Guide.
 
 - System by: Modiphius Entertainment
 - Built off of [Dreams and Machines](https://www.dreamsandmachines.com) published by Modiphius Entertainment
@@ -13,6 +13,25 @@ A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for charact
 
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
+
+# v 0.1.9
+
+- Character creator and growth window: the tooltips on attributes, skills, Spirit, Supply and Tech Level now tell you something. They say what the number is for, how good it is, what it does when you roll, and which of your choices it comes from.
+- The buttons that raise an attribute or a skill say what it is for as well, so you can choose without looking it up.
+
+# v 0.1.8
+
+- New character creator: click "Make a character" at the top of the Actors sidebar. Nine steps take you from origin to a finished character: origin, archetype, temperament, talents, equipment, bonds, name and goals, growth, and handing it in.
+- Every step only shows what you qualify for. Each entry can be read right there, and your character fills in beside it as you choose. Hold the pointer over a number to see what it is made of.
+- Nothing is saved until you press "Save to chat". That puts the draft on a chat card only you and the GM can see, and either of you can open it again from there.
+- When everything is settled, send it to the GM. The GM can change it, send it back with a note, or approve it. Only then does the character appear in the Actors tab, with its talents, gear, coin and bonds in place.
+- Approving also gives the other half of each bond to the character it is with, and makes the vehicle if a talent gives you one.
+- The GM can let new characters start with growth. With enough of it, advanced archetypes open up too.
+- Growth on the character sheet has a new window. It lists the talents, GLIFs and archetypes you qualify for with their text and price. Pick several things, see what they change, then pay for all of them at once.
+- Special abilities from your origin no longer make new talents more expensive.
+- A second archetype no longer adds its Spirit, Supply and Tech Level. It brings its truth, its goal and its talents, as the book says.
+- Deep Pockets now adds its 3 Supply. If the talent is already on a sheet, drag it in again.
+- It works with your own books as well: whatever you import or write yourself shows up in the creator.
 
 # v 0.1.7
 

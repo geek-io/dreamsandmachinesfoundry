@@ -1,7 +1,7 @@
 /** Weapons, armor, tools, rigs, implants, saddles and services: a row of a table, joined with the entry printed about it. */
-import { entry, textOf } from "./book.mjs?v=0.1.7";
-import { key, plain, toHtml } from "./layout.mjs?v=0.1.7";
-import { ATTRIBUTES, distance, note, number, numbers, SKILLS } from "./text.mjs?v=0.1.7";
+import { entry, textOf } from "./book.mjs?v=0.1.9";
+import { key, plain, toHtml } from "./layout.mjs?v=0.1.9";
+import { ATTRIBUTES, distance, note, number, numbers, SKILLS } from "./text.mjs?v=0.1.9";
 
 const CATEGORY = { handmade: "handmade", homemade: "handmade", domestic: "domestic", commercial: "commercial", industrial: "industrial", security: "security", military: "military", miscellany: "miscellaneous", miscellaneous: "miscellaneous", conduit: "conduit", animal: "animal", service: "service" };
 const CATEGORY_NAME = { handmade: "Hand-Made" };

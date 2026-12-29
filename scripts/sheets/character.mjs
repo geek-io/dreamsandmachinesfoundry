@@ -1,10 +1,10 @@
 /** The character sheet: a survivor's own field notebook page (Player's Guide 93-126). */
-import { BOND_KINDS, DEPARTED } from "../config.mjs?v=0.1.7";
-import { SHUT_DOWN } from "../rules/dice.mjs?v=0.1.7";
-import { GROWTH_MAX } from "../rules/creation.mjs?v=0.1.7";
-import { ask, choices, enrich, esc, loc, template, warn } from "../util.mjs?v=0.1.7";
-import { DnmActorSheet, PARTIALS } from "./actor-base.mjs?v=0.1.7";
-import * as windows from "../apps/dialogs.mjs?v=0.1.7";
+import { BOND_KINDS, DEPARTED } from "../config.mjs?v=0.1.9";
+import { SHUT_DOWN } from "../rules/dice.mjs?v=0.1.9";
+import { GROWTH_MAX } from "../rules/creation.mjs?v=0.1.9";
+import { ask, choices, enrich, esc, loc, template, warn } from "../util.mjs?v=0.1.9";
+import { DnmActorSheet, PARTIALS } from "./actor-base.mjs?v=0.1.9";
+import * as windows from "../apps/dialogs.mjs?v=0.1.9";
 
 const TABS = [["sheet", "ra-compass"], ["gear", "ra-ammo-bag"], ["talents", "ra-lightning-trio"], ["journal", "ra-quill-ink"]];
 const ONE_ONLY = ["origin", "temperament"];
@@ -29,7 +29,7 @@ export class CharacterSheet extends DnmActorSheet {
     const of = type => this.itemsOf(type);
     const shut = s.exhaustion.active ? SHUT_DOWN[s.exhaustion.type] : null;
     const words = (sum, key) => loc(`Tip.${key}`, { parts: sum.map(p => `${p.label === "base" ? loc(`Adjust.${key}.base`) : (p.label === "bonus" ? loc("Adjust.bonusPart") : p.label)} ${p.value}`).join(", ") || "0" });
-    const line = (type, item) => ({ type, label: game.i18n.localize(`TYPES.Item.${type}`), tip: loc(`Tip.item.${type}`), id: item?.id, name: item?.name, truth: item?.system.truth, addTip: loc("Sheet.addTip", { type: game.i18n.localize(`TYPES.Item.${type}`) }) });
+    const line = (type, item) => ({ type, label: game.i18n.localize(`TYPES.Item.${type}`), tip: loc(`Tip.item.${type}`), id: item?.id, name: item?.name, truth: item?.system.truth === item?.name ? "" : item?.system.truth, addTip: loc("Sheet.addTip", { type: game.i18n.localize(`TYPES.Item.${type}`) }) });
     const archetypes = of("archetype").sort((a, b) => b.system.primary - a.system.primary);
     const cards = await Promise.all([...of("weapon"), ...of("armor")].map(i => this.card(i)));
     return Object.assign(await super._prepareContext(options), {

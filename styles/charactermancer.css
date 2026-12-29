@@ -1,0 +1,206 @@
+/* The character creator, and the growth window that shares its page. The way through the steps is projected down the left; the character is written on paper. */
+.application.dnm-maker > .window-content { display: grid; grid-template: "rail page record" minmax(0, 1fr) "rail foot foot" auto / auto minmax(0, 1fr) auto; gap: 0 22px; padding: 0 18px 12px 0; overflow: hidden; container: dnm-maker / inline-size; }
+.application.dnm-growing > .window-content { grid-template: "page record" minmax(0, 1fr) "foot foot" auto / minmax(0, 1fr) auto; padding-left: 22px; }
+/* The cut corners of the window would take a bite out of the strip and the buttons. */
+.application.dnm-maker { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%); }
+
+/* The steps: stations on a lit line. */
+.maker-rail { grid-area: rail; width: 206px; overflow-y: auto; scrollbar-width: thin; padding: 10px 8px 16px 12px; color: #EAFBFB; background: url("../assets/circuit.svg"), linear-gradient(165deg, var(--dnm-deep-hi), var(--dnm-deep) 70%) var(--dnm-deep); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+.maker-rail ol { list-style: none; margin: 0; padding: 0; }
+.maker-rail li { position: relative; margin: 0; }
+.maker-rail li + li::before { content: ""; position: absolute; left: 21px; top: -22px; height: 34px; width: 3px; background: rgb(143 230 232 / 35%); }
+.maker-rail li.done + li::before { background: var(--dnm-glow); }
+.maker-rail button { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 9px; width: 100%; min-height: 58px; padding: 5px 6px 5px 6px; text-align: left; font-family: var(--dnm-label); }
+.maker-rail button:hover { background: rgb(47 217 220 / 18%); }
+.maker-rail li.on button { background: rgb(47 217 220 / 28%); }
+.maker-rail .stop { position: relative; display: grid; place-items: center; width: 32px; height: 36px; clip-path: var(--dnm-hexagon); background: #8FE6E8; font-style: normal; font-weight: 600; font-size: 17px; }
+.maker-rail .stop::before { content: ""; position: absolute; inset: 2px; clip-path: var(--dnm-hexagon); background: var(--dnm-deep); }
+.maker-rail .stop b { position: relative; font-weight: 600; }
+.maker-rail .done .stop { color: var(--dnm-deep); }
+.maker-rail .done .stop::before { background: var(--dnm-glow); }
+.maker-rail span > b { display: block; font-weight: 600; font-size: 19px; line-height: 1.1; }
+.maker-rail small { display: block; font-size: 16px; line-height: 1.15; color: #A9E4E6; overflow-wrap: anywhere; }
+.maker-rail .on small { color: #fff; }
+
+/* The page. */
+.maker-page { grid-area: page; overflow-y: auto; scrollbar-width: thin; padding: 6px 12px 20px 2px; min-width: 0; }
+.maker-page p { margin: 0 0 8px; line-height: 1.35; }
+.maker-title { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2px 20px; margin-bottom: 12px; }
+.maker-title h2 { flex: 1 1 100%; margin: 0; border: 0; font-family: var(--dnm-hand); font-weight: 400; font-size: 38px; line-height: 1.1; color: var(--dnm-ink); }
+.maker-title .lead { flex: 1 1 300px; margin: 0; font-size: 18px; max-width: 66ch; }
+.dnm-maker .help { font-style: italic; }
+.dnm-maker em { font-style: normal; }
+
+/* Origins, archetypes and temperaments lie side by side. */
+.maker-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.maker-tiles button { display: grid; grid-template: "img name" auto "img from" auto / 38px minmax(0, 1fr); align-content: center; gap: 0 9px; min-height: 54px; padding: 6px 12px 6px 9px; text-align: left; background: var(--dnm-paper-hi); border-left: 4px solid color-mix(in srgb, var(--dnm-line) 45%, transparent); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+.maker-tiles img { grid-area: img; align-self: center; width: 38px; height: 38px; border: 0; object-fit: contain; background: none; }
+.maker-tiles b { grid-area: name; align-self: end; font-family: var(--dnm-label); font-weight: 600; font-size: 19px; line-height: 1.1; color: var(--dnm-line); }
+.maker-tiles small { grid-area: from; font-family: var(--dnm-label); font-size: 15px; line-height: 1.15; }
+.maker-tiles button:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--dnm-teal-bright) 20%, var(--dnm-paper-hi)); }
+.maker-tiles button:is(:hover, :focus-visible) b { color: var(--dnm-ink); }
+.maker-tiles button.on:is(button, :hover) { background: var(--dnm-solid); border-color: var(--dnm-teal-bright); color: #fff; }
+.maker-tiles button.on b { color: #fff !important; }
+.maker-tiles button.on img { filter: none !important; background: var(--dnm-frame); }
+.dnm-maker :is(.maker-tiles, .maker-chips, .maker-order, .maker-prices, .maker-shelves, .maker-earn) button:focus-visible { outline-offset: -3px; outline-color: var(--dnm-ink); }
+.dnm-maker :is(.maker-tiles, .maker-chips, .maker-order) button.on:focus-visible { outline-color: #fff; }
+
+.maker-entry { padding: 12px 16px 6px; background: var(--dnm-paper-hi); border-top: 3px solid var(--dnm-line); }
+.maker-entry h3 { display: flex; justify-content: space-between; align-items: center; font-size: 25px; margin-bottom: 4px; }
+.maker-entry .truth { font-family: var(--dnm-hand); font-size: 20px; }
+.maker-entry .facts { margin: 0 0 12px; display: grid; gap: 3px; }
+.maker-entry .facts div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.maker-entry :is(dt, dd) { margin: 0; line-height: 1.25; }
+.maker-entry dt, .maker-record dt { font-family: var(--dnm-label); font-weight: 600; font-size: 16px; color: var(--dnm-line); text-shadow: none; }
+.dnm-maker .says { font-size: 17px; line-height: 1.4; max-width: 72ch; }
+.dnm-maker .says > :first-child { margin-top: 0; }
+.dnm-maker .says > :last-child { margin-bottom: 4px; }
+
+/* What a choice leaves to be decided. */
+.maker-ask { margin: 0 0 14px !important; }
+.maker-ask legend { padding: 0; margin-bottom: 5px; font-family: var(--dnm-label); font-weight: 600; font-size: 18px; line-height: 1.2; color: var(--dnm-ink); }
+.dnm-maker :is(legend, h3) em { font-family: var(--dnm-label); font-weight: 600; font-size: 16px; letter-spacing: 0; white-space: nowrap; color: #fff; background: var(--dnm-plum-solid); padding: 0 8px; margin-left: 8px; }
+.maker-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+:is(.maker-chips, .maker-order) button { width: auto; font-family: var(--dnm-label); font-weight: 600; font-size: 18px; line-height: 1.2; color: var(--dnm-line); padding: 4px 14px; border: 1.5px solid var(--dnm-line); background: var(--dnm-paper); }
+:is(.maker-chips, .maker-order) button:hover { background: color-mix(in srgb, var(--dnm-teal-bright) 22%, var(--dnm-paper)); }
+:is(.maker-chips, .maker-order) button.on { background: var(--dnm-solid); color: #fff; }
+.maker-order { display: grid; gap: 4px; justify-content: start; }
+.maker-order > div { display: grid; grid-template-columns: 112px repeat(3, 54px); gap: 4px; align-items: center; }
+.maker-order span { font-family: var(--dnm-label); font-weight: 600; font-size: 18px; }
+.maker-order button { padding-inline: 0; text-align: center; }
+
+.maker-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-bottom: 14px; }
+.maker-more label { display: flex; align-items: center; gap: 10px; }
+.maker-more input { width: 58px; font-size: 24px; border-bottom: 1.5px solid var(--dnm-line); }
+.maker-more .help { flex: 1 1 260px; margin: 0; }
+
+/* Talents and gear: a box to tick and what it does. */
+.maker-group { margin: 0 0 20px; }
+.maker-group h3 { margin: 0 0 6px; padding-bottom: 3px; border-bottom: 2px solid var(--dnm-line); line-height: 1.25; }
+.maker-cards { columns: 2 300px; column-gap: 12px; }
+.maker-card { break-inside: avoid; margin: 0 0 10px; background: var(--dnm-paper-hi); border-left: 4px solid color-mix(in srgb, var(--dnm-line) 45%, transparent); }
+.maker-card.on, .maker-gear li.on { border-color: var(--dnm-teal-bright); background: color-mix(in srgb, var(--dnm-teal-bright) 16%, var(--dnm-paper-hi)); }
+.maker-card .says { padding: 0 12px 6px; font-size: 16px; line-height: 1.32; }
+.dnm-maker .pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 9px; width: 100%; margin: 0; padding: 6px 12px; text-align: left; }
+.dnm-maker .on > .pick b { color: var(--dnm-ink); }
+.dnm-maker p.pick { grid-template-columns: minmax(0, 1fr); }
+.dnm-maker .pick b { font-family: var(--dnm-label); font-weight: 600; font-size: 19px; line-height: 1.15; color: var(--dnm-line); }
+.dnm-maker .pick small { grid-column: 2; font-size: 15px; line-height: 1.25; }
+.dnm-maker p.pick small { grid-column: 1; }
+.dnm-maker button.pick:not(:disabled):hover { background: color-mix(in srgb, var(--dnm-teal-bright) 22%, transparent); }
+.dnm-maker .pick .box { width: 15px; height: 15px; border: 1.5px solid var(--dnm-line); }
+.dnm-maker .pick[aria-pressed="true"] .box { background: linear-gradient(var(--dnm-line), var(--dnm-line)) center / 9px 9px no-repeat; }
+.dnm-maker .pick .price { min-width: 26px; padding: 1px 4px; text-align: center; font-style: normal; font-family: var(--dnm-label); font-weight: 600; font-size: 18px; line-height: 1.2; color: #fff; background: var(--dnm-solid); }
+.maker-gear { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 6px; }
+.maker-gear li { margin: 0; display: flex; align-items: center; padding-right: 6px; background: var(--dnm-paper-hi); border-left: 4px solid color-mix(in srgb, var(--dnm-line) 45%, transparent); }
+.maker-money { font-family: var(--dnm-hand); font-size: 23px; }
+
+/* Bonds, name and story. */
+.maker-bond { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 130px; gap: 6px 12px; margin-bottom: 14px; padding: 10px 14px; background: var(--dnm-paper-hi); border-left: 4px solid var(--dnm-line); }
+.maker-bond :is(input, select), .bought-row .more :is(input, select) { width: 100%; font-size: 19px; line-height: 1.25; padding: 2px 6px; text-align: left; border-bottom: 1.5px solid color-mix(in srgb, var(--dnm-line) 55%, transparent); }
+.maker-bond select:disabled { opacity: 1; border-color: transparent; font-family: var(--dnm-label); }
+.maker-bond :is(.note, .help) { grid-column: 1 / -1; margin: 0; }
+.maker-id { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 0 28px; margin-bottom: 20px; }
+.maker-id .dnm-photo button { width: 100%; }
+.maker-id .big { min-height: 46px; }
+.maker-id .big .dnm-written { font-size: 32px; }
+.maker-id .help { margin: 10px 0 0; }
+.dnm-maker textarea { width: 100%; min-height: 0; resize: vertical; font-family: var(--dnm-hand); font-size: 19px; line-height: 1.35; padding: 8px 12px; color: var(--dnm-ink); background: var(--dnm-paper-hi); border: 0; border-bottom: 1.5px solid var(--dnm-line); border-radius: 0; box-shadow: none; }
+.dnm-maker textarea:focus-visible { outline: 2px solid var(--dnm-focus); outline-offset: 1px; box-shadow: none; border-color: var(--dnm-line); }
+.dnm-maker textarea::placeholder { color: color-mix(in srgb, var(--dnm-ink) 62%, transparent); }
+
+/* Growth. */
+.maker-purse { display: flex; align-items: baseline; gap: 8px; font-family: var(--dnm-label); font-size: 18px; }
+.maker-purse b { font-weight: 600; font-size: 38px; line-height: 1; color: var(--dnm-line); }
+.maker-earn { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 18px; }
+.maker-earn button { width: 42px; text-align: center; font-family: var(--dnm-label); font-weight: 600; font-size: 18px; padding: 2px 0; color: var(--dnm-line); border: 1.5px solid var(--dnm-line); background: var(--dnm-paper-hi); }
+.maker-earn button:not(:disabled):hover { background: var(--dnm-solid); color: #fff; }
+.bought-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2px 12px; padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, var(--dnm-line) 35%, transparent); }
+.bought-row > b { font-family: var(--dnm-hand); font-weight: 400; font-size: 21px; line-height: 1.2; }
+.bought-row .cost { font-family: var(--dnm-label); font-weight: 600; font-size: 20px; color: var(--dnm-line); }
+.bought-row :is(.more, p) { grid-column: 1 / -1; }
+.bought-row .more { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; padding: 0 0 6px 14px; }
+.bought-row.wrong { border-left: 4px solid var(--dnm-plum); padding-left: 10px; }
+.bought-row.wrong > b { text-decoration: line-through; text-decoration-color: var(--dnm-plum); }
+.maker-prices { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 5px; }
+.maker-prices button { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 5px 4px 12px; text-align: left; font-family: var(--dnm-label); font-size: 18px; line-height: 1.15; background: var(--dnm-paper-hi); border-left: 4px solid var(--dnm-line); }
+.maker-prices b { font-weight: 600; }
+.maker-prices i { font-style: normal; font-weight: 600; min-width: 26px; text-align: center; color: #fff; background: var(--dnm-solid); }
+.maker-prices button:not(:disabled):hover { background: color-mix(in srgb, var(--dnm-teal-bright) 22%, var(--dnm-paper-hi)); }
+.maker-shelves { display: flex; gap: 4px; border-bottom: 3px solid var(--dnm-line); margin-bottom: 10px; }
+.maker-shelves button { width: auto; font-family: var(--dnm-label); font-weight: 600; font-size: 18px; padding: 4px 24px 3px 12px; color: var(--dnm-ink); background: color-mix(in srgb, var(--dnm-line) 13%, transparent); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%); }
+.maker-shelves button:hover { background: color-mix(in srgb, var(--dnm-line) 26%, transparent); }
+.maker-shelves button.on { background: var(--dnm-solid); color: #fff; }
+.maker-shelves small { font-size: 15px; font-weight: 500; }
+
+/* Handing it in. */
+.maker-status { font-family: var(--dnm-hand); font-size: 25px; }
+.maker-note { margin-bottom: 16px; padding: 10px 14px; background: var(--dnm-paper-hi); border-left: 5px solid var(--dnm-plum); }
+.maker-note h3 { color: var(--dnm-plum); }
+.maker-note p { margin: 0; font-family: var(--dnm-hand); font-size: 20px; white-space: pre-wrap; }
+.maker-open { list-style: none; margin: 0; padding: 0; }
+.maker-open li { margin: 0; border-bottom: 1px solid color-mix(in srgb, var(--dnm-line) 35%, transparent); }
+.maker-open button { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; padding: 4px 6px; text-align: left; line-height: 1.25; }
+.maker-open button:hover { background: color-mix(in srgb, var(--dnm-teal-bright) 20%, transparent); }
+.maker-open b { font-family: var(--dnm-label); font-weight: 600; font-size: 18px; color: var(--dnm-plum); }
+.maker-open.soft b { color: var(--dnm-line); }
+.maker-group textarea { margin-top: 10px; }
+
+/* The character as it stands: a page of the notebook, filling up. */
+.maker-record { grid-area: record; width: 264px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; padding: 10px 14px 16px 16px; border-left: 1px solid color-mix(in srgb, var(--dnm-line) 45%, transparent); }
+.maker-record .top { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 14px; }
+.maker-record .dnm-photo { margin: 8px 0 0 4px; padding: 5px 5px 14px; }
+.maker-record .dnm-photo img { cursor: default; }
+.maker-record .dnm-photo::before, .maker-record .dnm-photo::after { width: 32px; height: 13px; top: -6px; }
+.maker-record .dnm-photo::before { left: -11px; }
+.maker-record .dnm-photo::after { right: -11px; }
+.maker-record .who { margin: 0; font-family: var(--dnm-hand); font-size: 24px; line-height: 1.1; overflow-wrap: anywhere; }
+.maker-record :is(.four, .seven, .three) { display: grid; gap: 1px; margin-bottom: 8px; padding: 1px; background: color-mix(in srgb, var(--dnm-line) 55%, var(--dnm-paper)); }
+.maker-record .four { grid-template-columns: repeat(2, 1fr); }
+.maker-record .seven { grid-template-columns: repeat(2, 1fr); }
+.maker-record .seven > :last-child { grid-column: 1 / -1; }
+.maker-record .three { grid-template-columns: repeat(3, 1fr); }
+.maker-record :is(.four, .seven) > div { display: flex; justify-content: space-between; align-items: center; padding: 1px 9px; background: var(--dnm-paper-hi); }
+.maker-record .three > div { display: grid; justify-items: center; padding: 3px 2px 0; background: var(--dnm-paper-hi); }
+.maker-record :is(.four, .seven, .three) span { font-family: var(--dnm-label); font-weight: 600; font-size: 16px; color: var(--dnm-line); }
+.maker-record :is(.four, .seven, .three) b { font-family: var(--dnm-label); font-weight: 600; font-size: 21px; line-height: 1.25; }
+.maker-record .four b, .maker-record .three b { font-size: 26px; line-height: 1.15; }
+.maker-record div.changed { background: color-mix(in srgb, var(--dnm-teal-bright) 30%, var(--dnm-paper-hi)); }
+.maker-record .changed span { color: var(--dnm-ink); }
+.maker-record dl { margin: 10px 0 0; }
+.maker-record dt { margin-top: 7px; line-height: 1.1; }
+.maker-record dd { margin: 0; font-family: var(--dnm-hand); font-size: 18px; line-height: 1.2; }
+
+.maker-foot { grid-area: foot; display: flex; align-items: center; gap: 10px; padding: 10px 14px 2px 0; border-top: 2px solid var(--dnm-line); }
+.maker-foot .left { flex: 1; min-width: 0; margin: 0; font-size: 16px; line-height: 1.25; }
+.dnm-paper .maker-foot.foot button.main { font-size: 20px; padding: 6px 24px 6px 16px; color: #fff; background: var(--dnm-solid); border-color: var(--dnm-solid); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+.dnm-paper .maker-foot.foot button.main:not(:disabled):is(:hover, :focus-visible) { background: var(--dnm-pressed); }
+.dnm-paper .maker-page .dnm-add:is(:hover, :focus-visible) { background: var(--dnm-solid); }
+.dnm-paper .maker-foot.foot button:focus-visible { outline-offset: -4px; outline-color: #fff; }
+
+.maker-empty { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 100%; text-align: center; }
+.maker-empty .dnm-glif { width: 170px; height: 128px; }
+.maker-empty h2 { margin: 0; border: 0; font-family: var(--dnm-hand); font-weight: 400; font-size: 34px; }
+.maker-empty p { max-width: 52ch; }
+
+/* The draft's card in chat. */
+.dnm-makercard .who { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; align-items: center; }
+.dnm-makercard img { width: 46px; height: 46px; object-fit: cover; border: 0; background: var(--dnm-frame); padding: 3px; }
+.dnm-makercard h4 { font-size: 21px; line-height: 1.1; color: #fff; overflow-wrap: anywhere; }
+.dnm-makercard .note { font-family: var(--dnm-hand); font-size: 18px; white-space: pre-wrap; border-left: 4px solid var(--dnm-threat-mark); padding-left: 9px; }
+
+/* A smaller window keeps the stations and drops their names, which stay in the tooltips and on the page. */
+@container dnm-maker (width < 900px) {
+  .maker-rail { width: 66px; padding-inline: 8px; }
+  .maker-record { width: 206px; }
+  .maker-record .top { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
+  .maker-record .who { font-size: 20px; }
+  .maker-rail button { grid-template-columns: 32px; justify-content: center; }
+  .maker-rail button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .maker-rail li + li::before { left: 50%; margin-left: -1px; }
+}
+@container dnm-maker (width < 660px) { .maker-record { display: none; } .maker-page { grid-column: 2 / -1; } .maker-id, .maker-bond { grid-template-columns: minmax(0, 1fr); } .maker-foot { flex-wrap: wrap; } }
+
+/* What a number is, does and comes from: a line each, the number itself first. */
+#tooltip.dnm-tip { max-width: 340px; padding: 8px 12px; white-space: pre-line; text-align: left; line-height: 1.4; }
+#tooltip.dnm-tip-score::first-line { font-weight: 700; font-size: 1.15em; }

@@ -1,6 +1,6 @@
 /** The sheet for every item type. What each type shows is listed in fields.mjs. */
-import { ITEM_FIELDS, collect, prepareSections } from "./fields.mjs?v=0.1.7";
-import { loc, template, warn } from "../util.mjs?v=0.1.7";
+import { ITEM_FIELDS, collect, prepareSections } from "./fields.mjs?v=0.1.9";
+import { loc, template, warn } from "../util.mjs?v=0.1.9";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 

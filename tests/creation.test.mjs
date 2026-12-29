@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { growthCost, growthOptions, bondCount, addGrowth, derive } from "../scripts/rules/creation.mjs";
+import { growthCost, bondCount, addGrowth, derive } from "../scripts/rules/creation.mjs";
 
 test("growth prices follow the book", () => {
   assert.equal(growthCost("spirit"), 1);
@@ -15,18 +15,6 @@ test("growth prices follow the book", () => {
   assert.equal(growthCost("talent", { known: 4 }), 4);
   assert.equal(growthCost("truth"), 3);
   assert.equal(growthCost("glif", { complexity: 3 }), 3);
-});
-
-test("what cannot rise further, or cannot be paid for, is not on offer", () => {
-  const list = growthOptions({ growth: 2, techLevel: 6, talentsKnown: 1, attributes: { might: 16, quickness: 9, insight: 12 }, skills: { move: 6, fight: 5 } });
-  const ok = id => list.find(o => o.id === id)?.available;
-  assert.equal(ok("techLevel"), false);
-  assert.equal(ok("attribute.might"), false);
-  assert.equal(ok("attribute.quickness"), true);
-  assert.equal(ok("attribute.insight"), false);
-  assert.equal(ok("skill.move"), false);
-  assert.equal(ok("skill.fight"), true);
-  assert.equal(ok("truth"), false);
 });
 
 test("no more than ten growth is held", () => {
@@ -57,4 +45,11 @@ test("gear modifiers count while equipped, and Tech Level stays between 0 and 7"
   const rig = { name: "Rig", type: "gear", modifiers: { techLevel: 9 } };
   assert.equal(derive({ ...who, items: [{ ...rig, equipped: true }] }).techLevel.value, 7);
   assert.equal(derive({ ...who, items: [{ ...rig, equipped: false }] }).techLevel.value, 0);
+});
+
+test("only the first archetype brings its numbers", () => {
+  const items = [{ name: "Second", type: "archetype", modifiers: { spirit: 3, techLevel: 1 } }, { name: "First", type: "archetype", primary: true, modifiers: { spirit: 1, techLevel: 2 } }];
+  assert.equal(derive({ ...who, items }).spirit.max, 6);
+  assert.equal(derive({ ...who, items }).techLevel.value, 2);
+  assert.equal(derive({ ...who, items: items.map(i => ({ ...i, primary: false })) }).techLevel.value, 1);
 });

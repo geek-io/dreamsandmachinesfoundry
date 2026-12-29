@@ -1,0 +1,6 @@
+<div class="dnm-cardbody dnm-makercard {{kind}}">
+  <div class="who"><img src="{{img}}" alt=""><div><h4>{{name}}</h4>{{#if line}}<p class="for">{{line}}</p>{{/if}}</div></div>
+  <p class="verdict">{{status}}{{#if open}} {{open}}.{{/if}}</p>
+  {{#if note}}<p class="note">{{note}}</p>{{/if}}
+  {{#if mine}}<div class="acts"><button type="button" data-tooltip="{{tip}}"><span>{{button}}</span></button></div>{{/if}}
+</div>

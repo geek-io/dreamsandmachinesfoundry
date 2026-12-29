@@ -16,35 +16,18 @@ export function growthCost(what, { value = 0, tier = "core", known = 0, complexi
   }
 }
 
-/** Everything growth can buy for this character now, with its price. */
-export function growthOptions({ growth, techLevel, talentsKnown, attributes, skills }) {
-  const list = [];
-  const add = (id, what, args = {}, open = true) => {
-    const cost = growthCost(what, args);
-    list.push({ id, what, cost, value: args.value, capped: !open, available: open && (cost <= growth) });
-  };
-  for ( const [key, value] of Object.entries(attributes) ) add(`attribute.${key}`, "attribute", { value }, value < 16);
-  for ( const [key, value] of Object.entries(skills) ) add(`skill.${key}`, "skill", { value }, value < 6);
-  add("spirit", "spirit");
-  add("supply", "supply");
-  add("techLevel", "techLevel", {}, techLevel < 6);
-  add("talent", "talent", { known: talentsKnown });
-  add("bond", "bond");
-  add("truth", "truth");
-  add("archetype", "archetype");
-  return list;
-}
-
 export const addGrowth = (now, gained) => Math.min(GROWTH_MAX, now + gained);
 
 export const bondCount = players => (players >= 6 ? 3 : (players >= 4 ? 2 : 1));
 
 /**
  * Maximum Spirit, maximum Supply and Tech Level, with the parts each is made of.
- * Origins, archetypes and talents always count. Gear and armor count while equipped.
+ * Origins, talents and the first archetype always count; a later archetype brings its truth, goal and talents, but not its numbers (PG 119).
+ * Gear and armor count while equipped.
  */
 export function derive({ resolve, operate, spiritBonus = 0, supplyBonus = 0, techBonus = 0, items = [] }) {
-  const worn = items.filter(i => !["weapon", "armor", "gear"].includes(i.type) || i.equipped);
+  const own = items.filter(i => i.type === "archetype"), first = own.find(i => i.primary) ?? own[0];
+  const worn = items.filter(i => i.type === "archetype" ? i === first : (!["weapon", "armor", "gear"].includes(i.type) || i.equipped));
   const build = (base, key, bonus, extra = () => 0) => {
     const parts = base === null ? [] : [{ label: "base", value: base }];
     for ( const item of worn ) {

@@ -1,7 +1,8 @@
 /** Small helpers for the windows. */
-import { QUALITIES, SYSTEM_ID } from "./config.mjs?v=0.1.7";
+import { QUALITIES, SYSTEM_ID } from "./config.mjs?v=0.1.9";
 
 export const loc = (key, data) => data ? game.i18n.format(`DNM.${key}`, data) : game.i18n.localize(`DNM.${key}`);
+loc.has = key => game.i18n.has(`DNM.${key}`);
 export const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 export const template = path => `systems/${SYSTEM_ID}/templates/${path}.hbs`;
 export const warn = (key, data) => { ui.notifications.warn(loc(key, data)); return null; };

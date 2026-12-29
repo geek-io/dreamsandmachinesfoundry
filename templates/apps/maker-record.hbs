@@ -1,0 +1,9 @@
+<aside class="maker-record" aria-label="{{localize "DNM.Maker.recordTip"}}">
+  <div class="top"><figure class="dnm-photo" data-tooltip="{{localize "DNM.Maker.recordTip"}}"><img src="{{record.img}}" alt=""></figure>
+  <p class="who" data-tooltip="{{localize "DNM.Maker.recordTip"}}">{{#if record.name}}{{record.name}}{{else}}{{localize "DNM.Maker.unnamed"}}{{/if}}</p></div>
+  <div class="four">{{#each record.attributes}}<div class="{{#if changed}}changed{{/if}}" data-tooltip="{{tip}}" data-tooltip-direction="LEFT" data-tooltip-class="dnm-tip dnm-tip-score"><span>{{label}}</span><b>{{value}}</b></div>{{/each}}</div>
+  <div class="seven">{{#each record.skills}}<div class="{{#if changed}}changed{{/if}}" data-tooltip="{{tip}}" data-tooltip-direction="LEFT" data-tooltip-class="dnm-tip dnm-tip-score"><span>{{label}}</span><b>{{value}}</b></div>{{/each}}</div>
+  {{#if record.pools}}<div class="three">{{#each record.pools}}<div class="{{#if changed}}changed{{/if}}" data-tooltip="{{tip}}" data-tooltip-direction="LEFT" data-tooltip-class="dnm-tip dnm-tip-score"><span>{{label}}</span><b>{{value}}</b></div>{{/each}}</div>{{/if}}
+  {{#if record.waiting}}<p class="help">{{localize "DNM.Maker.poolsLater"}}</p>{{/if}}
+  <dl>{{#each record.lines}}<dt>{{label}}</dt><dd>{{text}}</dd>{{/each}}</dl>
+</aside>

@@ -1,7 +1,7 @@
 /** What a character is made of: origins, archetypes, temperaments and talents. */
-import { entry, ref, textOf, under } from "./book.mjs?v=0.1.7";
-import { key, plain, toHtml } from "./layout.mjs?v=0.1.7";
-import { ATTRIBUTES, bullets, named, number, SKILLS } from "./text.mjs?v=0.1.7";
+import { entry, ref, textOf, under } from "./book.mjs?v=0.1.9";
+import { key, plain, toHtml } from "./layout.mjs?v=0.1.9";
+import { ATTRIBUTES, bullets, named, number, SKILLS } from "./text.mjs?v=0.1.9";
 
 const TALENT = /^(.+?)\s*\[\s*(?:(.+?)\s+)?TALENT\s*\]?$/i, ABILITY = /^SPECIAL ABILITY\s*:\s*(.+)$/i;
 const PREFIX = /^(new origin|advanced archetype|settlement ?archetype|new archetype)s?:?/i;
@@ -51,6 +51,8 @@ export function readPeople(book, { equipment = [] } = {}) {
     const per = said.match(/\bonce per (?:game )?(scene|session)/i);
     if ( per ) system.uses = { value: 1, max: 1, per: per[1].toLowerCase() };
     if ( /This is a wire wrap talent/i.test(said) ) system.wireWrap = true;
+    const more = said.match(/base number of Supply Points is increased by \+?(\d+)/i);
+    if ( more ) system.modifiers = { spirit: 0, supply: Number(more[1]), techLevel: 0 };
     if ( /^vehicle$/i.test(tag) ) system.vehicle = true;
     const e = entry(book, "Item", "talent", book.speller.name((m ?? a)[1]), s.n, folder, { system });
     e.owner = owner; e.ability = !!a;

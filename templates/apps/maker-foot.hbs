@@ -1,0 +1,13 @@
+<footer class="maker-foot foot">
+  {{#if empty}}{{else}}
+  {{#if back}}<button type="button" id="{{root}}-back" data-action="go" data-step="{{back}}" data-tooltip="{{localize "DNM.Maker.backTip"}}">{{localize "DNM.Maker.back"}}</button>{{/if}}
+  <p class="left">{{#each left}}<span>{{this}}</span> {{/each}}</p>
+  <button type="button" id="{{root}}-save" data-action="save" data-tooltip="{{localize "DNM.Maker.saveTip"}}" {{disabled (not dirty)}}><i class="ra ra-speech-bubble" inert></i> {{localize "DNM.Maker.save"}}</button>
+  {{#if review}}
+    {{#if gm}}
+      {{#if hasOwner}}{{#if saved}}<button type="button" id="{{root}}-changes" data-action="changes" data-tooltip="{{localize "DNM.Maker.changesTip"}}"><i class="ra ra-quill-ink" inert></i> {{localize "DNM.Maker.changes"}}</button>{{/if}}{{/if}}
+      <button type="button" id="{{root}}-approve" class="main" data-action="approve" data-tooltip="{{localize "DNM.Maker.approveTip"}}" {{disabled (not ready)}}>{{localize "DNM.Maker.approve"}}</button>
+    {{else}}<button type="button" id="{{root}}-send" class="main" data-action="send" data-tooltip="{{localize "DNM.Maker.sendTip"}}" {{#if ready}}{{#if sent}}{{disabled (not dirty)}}{{/if}}{{else}}disabled{{/if}}>{{localize "DNM.Maker.send"}}</button>{{/if}}
+  {{else}}<button type="button" id="{{root}}-next" class="main" data-action="go" data-step="{{next}}" data-tooltip="{{localize "DNM.Maker.nextTip"}}">{{localize "DNM.Maker.next" name=nextName}}</button>{{/if}}
+  {{/if}}
+</footer>

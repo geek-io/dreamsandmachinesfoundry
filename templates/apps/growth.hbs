@@ -1,0 +1,9 @@
+<main class="maker-page">
+  <header class="maker-title"><p class="lead">{{localize "DNM.Maker.growLead"}}</p>
+    <div class="maker-purse" data-tooltip="{{localize "DNM.Maker.purseTip"}}"><b>{{left}}</b><span>{{localize "DNM.Maker.purse"}}</span></div></header>
+  <div class="maker-earn"><span class="dnm-label">{{localize "DNM.Maker.earn"}}</span>
+    {{#each gains}}<button type="button" id="{{@root.root}}-gain-{{this}}" data-action="gain" data-n="{{this}}" data-tooltip="{{localize "DNM.Growth.gainTip"}}" {{disabled @root.full}}>+{{this}}</button>{{/each}}
+    <button type="button" id="{{root}}-lose" data-action="gain" data-n="-1" data-tooltip="{{localize "DNM.Maker.loseTip"}}" {{disabled (not held)}}>&minus;1</button>
+    {{#if full}}<span class="help">{{localize "DNM.Maker.keep" n=max}}</span>{{/if}}</div>
+  {{> "systems/dreamsandmachines/templates/parts/maker-growth.hbs" growth=growth}}
+</main>

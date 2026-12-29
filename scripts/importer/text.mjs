@@ -1,5 +1,5 @@
 /** Words: names in natural spelling, ids, notes, and the small readers every parser shares. Free of Foundry. */
-import { key, mend, plain, toHtml } from "./layout.mjs?v=0.1.7";
+import { key, mend, plain, toHtml } from "./layout.mjs?v=0.1.9";
 
 const SMALL = new Set(["of", "the", "a", "an", "and", "in", "to", "for", "or", "on", "at", "with", "from", "into", "as", "by", "vs"]);
 const FIXED = /^(AI|APC|EMP|GLIFs?|NPCs?|PCs?|GM|TL|II|III|IV|VI|2D20|D20|RP|[A-Z]+\d[\w./]*)$/i;

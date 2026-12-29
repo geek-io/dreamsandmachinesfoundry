@@ -3,8 +3,8 @@
  * A field is {path, kind}. Its label and tooltip are DNM.Field.<key> and DNM.FieldTip.<key>; the key is the last part of the
  * path unless `key` says otherwise.
  */
-import * as C from "../config.mjs?v=0.1.7";
-import { choices, loc } from "../util.mjs?v=0.1.7";
+import * as C from "../config.mjs?v=0.1.9";
+import { choices, loc } from "../util.mjs?v=0.1.9";
 
 const num = (path, key, extra) => ({ path, kind: "number", key, ...extra });
 const txt = (path, key, extra) => ({ path, kind: "text", key, ...extra });
@@ -36,7 +36,7 @@ export const ITEM_FIELDS = {
   origin: [
     { fields: [txt("truth", undefined, { wide: true }), sel("supplyKind", C.SUPPLY_KINDS, "SupplyKind"), sel("currency", ["coin", "scards"], "Currency"), chk("conduitOnly")] },
     { title: "bonuses", fields: [keyed("attributes", C.ATTRIBUTES, "Attribute", "attributeBonus"), keyed("skills", C.SKILLS, "Skill", "skillBonus")] }, MODS,
-    { title: "gives", fields: [grants("grants"), rows("choices", [sel("kind", ["attributes", "skills", "talents"], "ChoiceKind", "choiceKind"), num("count", "choiceCount"), words("options", "choiceOptions")])] }
+    { title: "gives", fields: [grants("grants"), rows("choices", [sel("kind", ["attributes", "skills", "talents"], "ChoiceKind", "choiceKind"), num("count", "choiceCount"), num("amount", "choiceAmount"), words("options", "choiceOptions")])] }
   ],
   archetype: [
     { fields: [txt("truth", undefined, { wide: true }), sel("tier", C.ARCHETYPE_TIERS, "ArchetypeTier", "archetypeTier"), num("coin", "startCoin"), num("growthCost"), chk("primary"), chk("notFirst"), txt("goal", undefined, { wide: true })] },

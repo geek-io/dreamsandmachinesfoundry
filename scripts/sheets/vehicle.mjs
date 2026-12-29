@@ -1,10 +1,10 @@
 /** The vehicle sheet: what it is, who is aboard and what they can do with it (Player's Guide 172-176). */
-import { COVER, SEATS } from "../config.mjs?v=0.1.7";
-import { ask, attackParts, choices, enrich, esc, loc, template, warn } from "../util.mjs?v=0.1.7";
-import { myActor, openRoll } from "../rolls.mjs?v=0.1.7";
-import { ram, repair } from "../apps/dialogs.mjs?v=0.1.7";
-import { DnmActorSheet, PARTIALS } from "./actor-base.mjs?v=0.1.7";
-import { ACTOR_FIELDS } from "./fields.mjs?v=0.1.7";
+import { COVER, SEATS } from "../config.mjs?v=0.1.9";
+import { ask, attackParts, choices, enrich, esc, loc, template, warn } from "../util.mjs?v=0.1.9";
+import { myActor, openRoll } from "../rolls.mjs?v=0.1.9";
+import { ram, repair } from "../apps/dialogs.mjs?v=0.1.9";
+import { DnmActorSheet, PARTIALS } from "./actor-base.mjs?v=0.1.9";
+import { ACTOR_FIELDS } from "./fields.mjs?v=0.1.9";
 
 const HOLDS = ["weapon", "gear", "injury"];
 

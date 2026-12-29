@@ -1,9 +1,9 @@
 /** The four actor types (plan, section 3). */
-import * as C from "../config.mjs?v=0.1.7";
-import * as s from "./shapes.mjs?v=0.1.7";
-import { derive } from "../rules/creation.mjs?v=0.1.7";
-import { applyCondition } from "../rules/npc.mjs?v=0.1.7";
-import { limits } from "../rules/vehicle.mjs?v=0.1.7";
+import * as C from "../config.mjs?v=0.1.9";
+import * as s from "./shapes.mjs?v=0.1.9";
+import { derive } from "../rules/creation.mjs?v=0.1.9";
+import { applyCondition } from "../rules/npc.mjs?v=0.1.9";
+import { limits } from "../rules/vehicle.mjs?v=0.1.9";
 
 const { TypeDataModel } = foundry.abstract;
 
@@ -32,7 +32,7 @@ export class CharacterData extends TypeDataModel {
 
   prepareDerivedData() {
     const items = Array.from(this.parent.items, i => ({
-      name: i.name, type: i.type, modifiers: i.system.modifiers, equipped: i.system.equipped && !i.system.sacrificed,
+      name: i.name, type: i.type, primary: i.system.primary, modifiers: i.system.modifiers, equipped: i.system.equipped && !i.system.sacrificed,
       qualities: Array.isArray(i.system.qualities) ? i.system.qualities.map(q => q.key) : []
     }));
     const made = derive({

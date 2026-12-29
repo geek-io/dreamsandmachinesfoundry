@@ -1,0 +1,4 @@
+<footer class="maker-foot foot">
+  <p class="left"><span>{{#if any}}{{localize "DNM.Maker.willSpend" n=growth.spent left=left}}{{else}}{{localize "DNM.Maker.nothingBought"}}{{/if}}</span>{{#each open}} <span>{{this}}</span>{{/each}}</p>
+  <button type="button" id="{{root}}-spend" class="main" data-action="spend" data-tooltip="{{localize "DNM.Growth.buyTip"}}" {{disabled (not canSpend)}}>{{localize "DNM.Growth.buy"}}</button>
+</footer>
