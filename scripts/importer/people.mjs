@@ -1,7 +1,7 @@
 /** What a character is made of: origins, archetypes, temperaments and talents. */
-import { entry, ref, textOf, under } from "./book.mjs?v=0.1.6";
-import { key, plain, toHtml } from "./layout.mjs?v=0.1.6";
-import { ATTRIBUTES, bullets, named, number, SKILLS } from "./text.mjs?v=0.1.6";
+import { entry, ref, textOf, under } from "./book.mjs?v=0.1.7";
+import { key, plain, toHtml } from "./layout.mjs?v=0.1.7";
+import { ATTRIBUTES, bullets, named, number, SKILLS } from "./text.mjs?v=0.1.7";
 
 const TALENT = /^(.+?)\s*\[\s*(?:(.+?)\s+)?TALENT\s*\]?$/i, ABILITY = /^SPECIAL ABILITY\s*:\s*(.+)$/i;
 const PREFIX = /^(new origin|advanced archetype|settlement ?archetype|new archetype)s?:?/i;

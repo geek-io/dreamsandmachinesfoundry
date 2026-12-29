@@ -3,9 +3,9 @@
  * The numbers are world settings, which only a GM can write. A player's change is a query to the active GM's client,
  * which checks it and applies it. Changes wait in line so two at once cannot spend the same point.
  */
-import { SYSTEM_ID } from "./config.mjs?v=0.1.6";
-import { MOMENTUM_MAX } from "./rules/economy.mjs?v=0.1.6";
-import { warn } from "./util.mjs?v=0.1.6";
+import { SYSTEM_ID } from "./config.mjs?v=0.1.7";
+import { MOMENTUM_MAX } from "./rules/economy.mjs?v=0.1.7";
+import { warn } from "./util.mjs?v=0.1.7";
 
 const Q = name => `${SYSTEM_ID}.${name}`;
 let line = Promise.resolve();

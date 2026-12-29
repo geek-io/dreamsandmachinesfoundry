@@ -1,5 +1,5 @@
 /** Documents that were exported from Foundry as JSON: one, a list, or a map of lists. Free of Foundry. */
-import { slug } from "./text.mjs?v=0.1.6";
+import { slug } from "./text.mjs?v=0.1.7";
 
 const ACTORS = ["character", "npc", "vehicle", "settlement"], ITEMS = ["origin", "archetype", "temperament", "talent", "ability", "action", "weapon", "armor", "gear", "glif", "pattern", "injury", "structure", "hazard"];
 const LABEL = { npc: "NPCs", glif: "GLIFs", gear: "Gear", armor: "Armor" };

@@ -1,13 +1,13 @@
 /** Everything the importer can find in one book or file. Free of Foundry, so it runs in tests. */
-import { openBook } from "./book.mjs?v=0.1.6";
-import { readCast } from "./cards.mjs?v=0.1.6";
-import { readEquipment } from "./equipment.mjs?v=0.1.6";
-import { readJournal } from "./journal.mjs?v=0.1.6";
-import { key } from "./layout.mjs?v=0.1.6";
-import { pagesFromText } from "./plain-text.mjs?v=0.1.6";
-import { readSheets } from "./sheet.mjs?v=0.1.6";
-import { readPeople } from "./people.mjs?v=0.1.6";
-import { readWorld } from "./world.mjs?v=0.1.6";
+import { openBook } from "./book.mjs?v=0.1.7";
+import { readCast } from "./cards.mjs?v=0.1.7";
+import { readEquipment } from "./equipment.mjs?v=0.1.7";
+import { readJournal } from "./journal.mjs?v=0.1.7";
+import { key } from "./layout.mjs?v=0.1.7";
+import { pagesFromText } from "./plain-text.mjs?v=0.1.7";
+import { readSheets } from "./sheet.mjs?v=0.1.7";
+import { readPeople } from "./people.mjs?v=0.1.7";
+import { readWorld } from "./world.mjs?v=0.1.7";
 
 /** Parsers must not stop each other: one that fails leaves a warning and the rest goes on. */
 function attempt(warnings, what, run) {

@@ -1,8 +1,8 @@
 /** The tilted, hand-lettered cards: people, creatures, machines and vehicles, with the action tables printed beside them. */
-import { entry, textOf } from "./book.mjs?v=0.1.6";
-import { damage, power, qualities, stock } from "./equipment.mjs?v=0.1.6";
-import { key, plain, toHtml } from "./layout.mjs?v=0.1.6";
-import { ATTRIBUTES, distance, number, numbers, SKILLS, titleCase } from "./text.mjs?v=0.1.6";
+import { entry, textOf } from "./book.mjs?v=0.1.7";
+import { damage, power, qualities, stock } from "./equipment.mjs?v=0.1.7";
+import { key, plain, toHtml } from "./layout.mjs?v=0.1.7";
+import { ATTRIBUTES, distance, number, numbers, SKILLS, titleCase } from "./text.mjs?v=0.1.7";
 
 const LABEL = /^(PERSONAL( THREAT)?|DEFEAT|MIGHT|QUICKNESS|INSIGHT|RESOLVE|MOVE|FIGHT|SNEAK|TALK|OPERATE|STUDY|SURVIVE|SPECIAL( ABILITIES)?|WEAPONS|ACTIONS|DEFAULT|TECH( LEVEL)?|COIN|RARITY|TRUTHS|SCALE|PROTECTION|COVER|SPEED|PASSENGERS|QUALITIES)$/;
 const STENCIL = /Burnaby|Stencil/i;

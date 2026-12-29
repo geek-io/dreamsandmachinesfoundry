@@ -1,7 +1,7 @@
 /** From what was found to documents: which compendium, which folder, what is already there. Free of Foundry. */
-import { key } from "./layout.mjs?v=0.1.6";
-import { pictureFor } from "./pictures.mjs?v=0.1.6";
-import { idFor, note, safe } from "./text.mjs?v=0.1.6";
+import { key } from "./layout.mjs?v=0.1.7";
+import { pictureFor } from "./pictures.mjs?v=0.1.7";
+import { idFor, note, safe } from "./text.mjs?v=0.1.7";
 
 /** The compendiums, by the kinds they hold. The names are those of the system's own ones. */
 export const PACKS = {

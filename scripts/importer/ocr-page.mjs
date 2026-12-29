@@ -1,5 +1,5 @@
 /** Turns what the text recognition saw on a picture into a page like the ones PDF.js gives. Free of Foundry. */
-import { readCards } from "./cards.mjs?v=0.1.6";
+import { readCards } from "./cards.mjs?v=0.1.7";
 
 const LABELS = "PERSONAL THREAT|PERSONAL|DEFEAT|MIGHT|QUICKNESS|INSIGHT|RESOLVE|MOVE|FIGHT|SNEAK|TALK|OPERATE|STUDY|SURVIVE|SPECIAL ABILITIES|SPECIAL|WEAPONS|ACTIONS|DEFAULT|TRUTHS|SPEED|PASSENGERS|COVER|SCALE|PROTECTION|QUALITIES|TECH LEVEL|COIN|RARITY";
 const LABEL = new RegExp(`^(${LABELS})[:.]?$`);

@@ -1,5 +1,5 @@
 /** Pasted or typed text, and Markdown, set out as pages so that every parser can read it like a book. Free of Foundry. */
-import { ATTRIBUTES, SKILLS } from "./text.mjs?v=0.1.6";
+import { ATTRIBUTES, SKILLS } from "./text.mjs?v=0.1.7";
 
 const CARD = new RegExp(`^(PERSONAL THREAT|PERSONAL|DEFEAT|${ATTRIBUTES.join("|")}|${SKILLS.join("|")}|SPECIAL ABILITIES|SPECIAL|WEAPONS|ACTIONS|DEFAULT|TECH LEVEL|TECH|COIN|RARITY|TRUTHS|SCALE|PROTECTION|COVER|SPEED|PASSENGERS|QUALITIES)\\s*(?::|\\s(?=[\\d+–-])|$)\\s*(.*)$`, "i");
 const BOX = /^(CATEGORY|TECH LEVEL|SUPPLY POINT COST|SUPPLY POINT|COIN COST|COIN|COST|RARITY|S-?CARDS|PROTECTION|REQUIREMENTS?|SCALE|BUILD TIME|RP COST)\s*:\s*(.{1,36})$/i;

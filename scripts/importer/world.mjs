@@ -1,8 +1,8 @@
 /** GLIFs, nanogram and item patterns, hazards, settlement structures and every table that is rolled on. */
-import { entry, ref, textOf } from "./book.mjs?v=0.1.6";
-import { isActions } from "./cards.mjs?v=0.1.6";
-import { key, plain, toHtml } from "./layout.mjs?v=0.1.6";
-import { ATTRIBUTES, distance, note, number, numbers, titleCase } from "./text.mjs?v=0.1.6";
+import { entry, ref, textOf } from "./book.mjs?v=0.1.7";
+import { isActions } from "./cards.mjs?v=0.1.7";
+import { key, plain, toHtml } from "./layout.mjs?v=0.1.7";
+import { ATTRIBUTES, distance, note, number, numbers, titleCase } from "./text.mjs?v=0.1.7";
 
 const OLD_NAMES = { brawn: "might", will: "resolve" };
 
