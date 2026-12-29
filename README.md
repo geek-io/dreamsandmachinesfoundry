@@ -1,6 +1,6 @@
 # Dreams and Machines for Foundry VTT
 
-A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for characters, NPCs, Wakers and vehicles and the 2d20 rules from the Player's Guide and the Gamemaster's Guide.
+A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for characters, NPCs, Wakers and vehicles, a compendium browser, an importer for your own books, and the 2d20 rules from the Player's Guide and the Gamemaster's Guide.
 
 - System by: Modiphius Entertainment
 - Built off of [Dreams and Machines](https://www.dreamsandmachines.com) published by Modiphius Entertainment
@@ -8,9 +8,25 @@ A Foundry VTT v14 game system for *Dreams and Machines*, with sheets for charact
 - [Geek IO Discord](https://geek-io.net/discord)
 - Icons: [RPG-Awesome](https://github.com/nagoshiashumari/Rpg-Awesome) by Daniela Howe and Ivan Montiel ([BSD 2-Clause Simplified](LICENSES/BSD-2-Clause-RPG-Awesome.md); font/CSS notices included), and [Game-icons.net](https://game-icons.net) by Lorc, Delapouite, Skoll, Sbed, Carl Olsen, Andy Meneely, Caro Asercion, DarkZaitzev, Lord Berandas and Lucas ([CC-BY-3.0](LICENSES/CC-BY-3.0.txt)), recoloured. [Icon credits](assets/icons/ATTRIBUTION.md).
 - Fonts: [Saira Extra Condensed](https://github.com/Omnibus-Type/Saira) by Omnibus-Type, [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) by Patrick Wagesreiter and [EB Garamond](https://github.com/octaviopardo/EBGaramond12) by The EB Garamond Project Authors, under the SIL Open Font License 1.1 ([texts](LICENSES)).
+- Reading PDFs: [PDF.js](https://github.com/mozilla/pdf.js) by Mozilla ([Apache 2.0](vendor/pdfjs/LICENSE)), with its OpenJPEG, JBIG2 and QCMS decoders ([licenses](vendor/pdfjs/wasm)).
+- Reading pictures: [Tesseract.js](https://github.com/naptha/tesseract.js) and [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) with its English language data ([Apache 2.0](vendor/tesseract/LICENSE)).
 
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
+
+# v 0.1.6
+
+- New importer: fill the compendiums from your own books. Click "Import a book" at the top of the Compendium, Items or Actors sidebar, drop in a PDF, and it sorts out what is what. It is for the GM.
+- It reads PDFs, scans, photos of pages, pasted text, Markdown and JSON, several at once. Everything is read in your own browser and no file is sent anywhere.
+- From a rulebook it takes origins, archetypes, temperaments, talents, weapons, armor, gear, GLIFs, patterns, vehicles, structures, NPCs, Waker parts, hazards and roll tables. The chapters and adventures become journals, with links to everything they mention.
+- A filled-in character sheet becomes a player character. Its talents and gear are taken from your compendiums when they are there.
+- You look everything over before it is written: tick what you want, correct a name or a number, and read each entry on a card. Things the book disagrees with itself about are pointed out.
+- It knows what you already have. Those entries start unticked, and ticking one replaces it without breaking the links to it.
+- Choose where things go: compendiums of this world, which are safe when the system updates, the system's own compendiums, or straight into the world's tabs.
+- Homebrew and other books work too. Anything with stat blocks, tables or headings like the ones in the rulebooks is recognized, and the rest is kept as journal pages.
+- Scans and photos are read with text recognition. It takes about ten seconds a page and can misread a number, so check those entries before you bring them in.
+- Maps are not imported.
+- Wakers now also find their size and function parts in imported compendiums.
 
 # v 0.1.5
 

@@ -1,10 +1,10 @@
-import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.5";
-import { Pools } from "../pools.mjs?v=0.1.5";
-import { loc, warn } from "../util.mjs?v=0.1.5";
-import { secondWindCost } from "../rules/economy.mjs?v=0.1.5";
-import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.5";
-import { groupLoss, promote, rebuild, splitThreat, swapParts } from "../rules/npc.mjs?v=0.1.5";
-import { splitAvoid } from "../rules/vehicle.mjs?v=0.1.5";
+import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.6";
+import { Pools } from "../pools.mjs?v=0.1.6";
+import { loc, warn } from "../util.mjs?v=0.1.6";
+import { secondWindCost } from "../rules/economy.mjs?v=0.1.6";
+import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.6";
+import { groupLoss, promote, rebuild, splitThreat, swapParts } from "../rules/npc.mjs?v=0.1.6";
+import { splitAvoid } from "../rules/vehicle.mjs?v=0.1.6";
 
 export class DnmActor extends Actor {
   /** @inheritDoc */
@@ -73,8 +73,11 @@ export class DnmActor extends Actor {
 
   /** Take off the parts of the old size or function and put on the new ones, copied from the compendium. */
   async #swapParts(kinds) {
-    const pack = game.packs.get(`${SYSTEM_ID}.dnm-npc-parts`), partOf = item => item.getFlag(SYSTEM_ID, "waker") ?? null;
-    const parts = (pack ? await pack.getDocuments() : []).filter(partOf);
+    const partOf = item => item.getFlag(SYSTEM_ID, "waker") ?? null;
+    let parts = [];
+    // The system's own compendium, or else the one this world's importer filled, or else the Items tab.
+    for ( const id of [`${SYSTEM_ID}.dnm-npc-parts`, "world.dnm-npc-parts"] ) if ( !parts.length ) parts = (await game.packs.get(id)?.getDocuments() ?? []).filter(partOf);
+    if ( !parts.length ) parts = game.items.filter(partOf);
     if ( !parts.length ) return warn("Waker.noParts");
     const own = this.items.map(i => ({ id: i.id, name: i.name, type: i.type, part: partOf(i), ranged: (i.type === "action") && (i.system.range.from !== null) }));
     const list = parts.map(p => ({ name: p.name, type: p.type, part: partOf(p), item: p }));

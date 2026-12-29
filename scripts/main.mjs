@@ -1,27 +1,28 @@
 /** Dreams and Machines for Foundry VTT v14. Registers everything; the work is in the files it imports. */
-import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.5";
-import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.5";
-import { ITEM_MODELS } from "./data/items.mjs?v=0.1.5";
-import { DnmActor } from "./documents/actor.mjs?v=0.1.5";
-import { DnmItem } from "./documents/item.mjs?v=0.1.5";
-import { Pools, registerPools } from "./pools.mjs?v=0.1.5";
-import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.5";
-import { DnmNote } from "./canvas/note.mjs?v=0.1.5";
-import { CompendiumBrowser, registerBrowser } from "./apps/browser.mjs?v=0.1.5";
-import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.5";
-import { CharacterSheet } from "./sheets/character.mjs?v=0.1.5";
-import { NpcSheet } from "./sheets/npc.mjs?v=0.1.5";
-import { VehicleSheet } from "./sheets/vehicle.mjs?v=0.1.5";
-import { PARTIALS } from "./sheets/actor-base.mjs?v=0.1.5";
-import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.5";
-import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.5";
-import { template } from "./util.mjs?v=0.1.5";
+import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.6";
+import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.6";
+import { ITEM_MODELS } from "./data/items.mjs?v=0.1.6";
+import { DnmActor } from "./documents/actor.mjs?v=0.1.6";
+import { DnmItem } from "./documents/item.mjs?v=0.1.6";
+import { Pools, registerPools } from "./pools.mjs?v=0.1.6";
+import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.6";
+import { DnmNote } from "./canvas/note.mjs?v=0.1.6";
+import { CompendiumBrowser, registerBrowser } from "./apps/browser.mjs?v=0.1.6";
+import { Importer, registerImporter } from "./apps/importer.mjs?v=0.1.6";
+import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.6";
+import { CharacterSheet } from "./sheets/character.mjs?v=0.1.6";
+import { NpcSheet } from "./sheets/npc.mjs?v=0.1.6";
+import { VehicleSheet } from "./sheets/vehicle.mjs?v=0.1.6";
+import { PARTIALS } from "./sheets/actor-base.mjs?v=0.1.6";
+import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.6";
+import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.6";
+import { template } from "./util.mjs?v=0.1.6";
 
 Hooks.once("init", () => {
   console.log(`Dreams and Machines | version ${VERSION}`);
   CONFIG.DNM = DNM;
   /** For macros and for the windows later versions add. */
-  game.dnm = { config: DNM, pools: Pools, roll: openRoll, performRoll, callForTest, browse: (filters, actor) => CompendiumBrowser.open(filters, actor) };
+  game.dnm = { config: DNM, pools: Pools, roll: openRoll, performRoll, callForTest, browse: (filters, actor) => CompendiumBrowser.open(filters, actor), import: () => Importer.open() };
 
   CONFIG.Actor.documentClass = DnmActor;
   CONFIG.Item.documentClass = DnmItem;
@@ -44,6 +45,7 @@ Hooks.once("init", () => {
   registerPanel();
   registerCards();
   registerBrowser();
+  registerImporter();
   game.settings.register(SYSTEM_ID, "adrenalineAlways", {
     name: "DNM.Setting.adrenalineAlways.name", hint: "DNM.Setting.adrenalineAlways.hint", scope: "world", config: true, type: Boolean, default: false
   });

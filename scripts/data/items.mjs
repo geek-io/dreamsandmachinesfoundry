@@ -1,6 +1,6 @@
 /** The fourteen item types (plan, section 4), plus the pages and descriptions they all carry. */
-import * as C from "../config.mjs?v=0.1.5";
-import * as s from "./shapes.mjs?v=0.1.5";
+import * as C from "../config.mjs?v=0.1.6";
+import * as s from "./shapes.mjs?v=0.1.6";
 
 class ItemData extends foundry.abstract.TypeDataModel {
   static defineSchema() {

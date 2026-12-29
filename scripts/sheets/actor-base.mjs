@@ -1,10 +1,10 @@
 /** What the character, NPC and vehicle sheets share: pages, item cards and rows, truths, injuries and the buttons on them. */
-import { ATTRIBUTES, SKILLS, TRUTH_KINDS, TRUTH_EFFECTS } from "../config.mjs?v=0.1.5";
-import { attackParts, choices, enrich, loc, template } from "../util.mjs?v=0.1.5";
-import { openRoll } from "../rolls.mjs?v=0.1.5";
-import { collect, prepareSections } from "./fields.mjs?v=0.1.5";
-import * as windows from "../apps/dialogs.mjs?v=0.1.5";
-import { CompendiumBrowser } from "../apps/browser.mjs?v=0.1.5";
+import { ATTRIBUTES, SKILLS, TRUTH_KINDS, TRUTH_EFFECTS } from "../config.mjs?v=0.1.6";
+import { attackParts, choices, enrich, loc, template } from "../util.mjs?v=0.1.6";
+import { openRoll } from "../rolls.mjs?v=0.1.6";
+import { collect, prepareSections } from "./fields.mjs?v=0.1.6";
+import * as windows from "../apps/dialogs.mjs?v=0.1.6";
+import { CompendiumBrowser } from "../apps/browser.mjs?v=0.1.6";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { getProperty, setProperty } = foundry.utils;

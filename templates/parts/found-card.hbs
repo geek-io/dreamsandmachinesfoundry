@@ -1,0 +1,9 @@
+{{!-- What the browser and the importer show of an entry. Takes `card`. --}}
+{{#if card.large}}<img class="large" src="{{card.large}}" alt="">{{/if}}
+{{#each card.damage}}<div class="cell full" data-tooltip="{{localize "DNM.Tip.damage"}}"><span class="dnm-label">{{mode}}</span><b>{{text}}</b></div>{{/each}}
+{{#if card.cells}}<div class="cells">{{#each card.cells}}<div class="cell" data-tooltip="{{tip}}"><span class="dnm-label">{{label}}</span><b>{{value}}</b></div>{{/each}}</div>{{/if}}
+{{#if card.qualities}}<div class="cell full"><span class="dnm-label">{{localize "DNM.Section.qualities"}}</span><b>{{#each card.qualities}}<span data-tooltip="{{tip}}">{{name}}</span>{{#unless @last}}, {{/unless}}{{/each}}</b></div>{{/if}}
+{{#if card.truths}}<div class="cell full" data-tooltip="{{localize "DNM.Browser.truthsTip"}}"><span class="dnm-label">{{localize "DNM.Section.truths"}}</span><b>{{card.truths}}</b></div>{{/if}}
+{{#if card.holds}}<div class="cell full" data-tooltip="{{localize "DNM.Browser.holdsTip"}}"><span class="dnm-label">{{localize "DNM.Browser.holds"}}</span><b>{{card.holds}}</b></div>{{/if}}
+{{#if card.text}}<div class="dnm-text">{{{card.text}}}</div>{{/if}}
+{{#if card.rows}}<dl class="results">{{#each card.rows}}<dt>{{on}}</dt><dd>{{#if name}}<b>{{name}}</b> {{/if}}{{{text}}}</dd>{{/each}}</dl>{{/if}}

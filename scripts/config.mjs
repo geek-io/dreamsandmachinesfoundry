@@ -1,7 +1,7 @@
 /** Lists the whole system reads. No Foundry globals: tests and the importer use this file too. */
 
 export const SYSTEM_ID = "dreamsandmachines";
-export const VERSION = "0.1.5";
+export const VERSION = "0.1.6";
 
 export const ATTRIBUTES = ["might", "quickness", "insight", "resolve"];
 export const SKILLS = ["move", "fight", "sneak", "talk", "operate", "study", "survive"];

@@ -1,11 +1,11 @@
 /** The sheet's smaller windows: resting, being hit, Adrenaline Rush, Supply, growth, and the GM's session and scene buttons. */
-import { SYSTEM_ID, RESTS, EXHAUSTION } from "../config.mjs?v=0.1.5";
-import { Pools } from "../pools.mjs?v=0.1.5";
-import { WRECK, repairDifficulty } from "../rules/vehicle.mjs?v=0.1.5";
-import { restSpirit, shareLimit } from "../rules/harm.mjs?v=0.1.5";
-import { MOMENTUM_MAX, startingThreat, supplyRefill } from "../rules/economy.mjs?v=0.1.5";
-import { addGrowth, growthOptions } from "../rules/creation.mjs?v=0.1.5";
-import { ask, esc, formValues, loc, party, warn } from "../util.mjs?v=0.1.5";
+import { SYSTEM_ID, RESTS, EXHAUSTION } from "../config.mjs?v=0.1.6";
+import { Pools } from "../pools.mjs?v=0.1.6";
+import { WRECK, repairDifficulty } from "../rules/vehicle.mjs?v=0.1.6";
+import { restSpirit, shareLimit } from "../rules/harm.mjs?v=0.1.6";
+import { MOMENTUM_MAX, startingThreat, supplyRefill } from "../rules/economy.mjs?v=0.1.6";
+import { addGrowth, growthOptions } from "../rules/creation.mjs?v=0.1.6";
+import { ask, esc, formValues, loc, party, warn } from "../util.mjs?v=0.1.6";
 
 /* One row of a form: a label, its field and one tooltip for both. */
 const row = (key, field, cls = "") => `<label class="dnm-row ${cls}" data-tooltip="${esc(loc(`${key}Tip`))}"><span>${esc(loc(key))}</span>${field}</label>`;

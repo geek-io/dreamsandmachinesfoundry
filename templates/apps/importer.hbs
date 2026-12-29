@@ -1,0 +1,94 @@
+<div class="importer-stage {{step}}">
+{{#if source}}
+  <section class="import-drop" data-tooltip="{{localize "DNM.Importer.dropTip"}}" data-tooltip-direction="UP">
+    <i class="dnm-glif" aria-hidden="true"></i>
+    <h2>{{localize "DNM.Importer.dropHere"}}</h2>
+    <p>{{localize "DNM.Importer.dropTip"}}</p>
+    <div class="acts"><button type="button" id="{{root}}-pick" data-action="pick" data-tooltip="{{localize "DNM.Importer.dropTip"}}"><span><i class="ra ra-book" inert></i> {{localize "DNM.Importer.pick"}}</span></button></div>
+    <input type="file" name="files" multiple hidden accept="{{accept}}" aria-label="{{localize "DNM.Importer.pick"}}">
+    {{#if files}}<ul class="files">
+      {{#each files}}<li {{#if problem}}class="bad"{{/if}}><i class="ra {{icon}}" inert></i><span><b>{{name}}</b><small>{{#if problem}}{{problem}}{{else}}{{size}}{{/if}}</small></span>
+        <button type="button" data-action="drop" data-index="{{index}}" data-tooltip="{{localize "DNM.Importer.removeFile"}}" aria-label="{{localize "DNM.Importer.removeFile"}}"><i class="ra ra-cancel" inert></i></button></li>{{/each}}
+    </ul>{{/if}}
+  </section>
+  <section class="import-how">
+    <label class="group paste" data-tooltip="{{localize "DNM.Importer.pasteTip"}}" data-tooltip-direction="LEFT"><span class="dnm-label">{{localize "DNM.Importer.paste"}}</span>
+      <textarea id="{{root}}-text" name="text" spellcheck="false" placeholder="{{localize "DNM.Importer.pastePlaceholder"}}">{{form.text}}</textarea></label>
+    <div class="pair">
+      <label class="group" data-tooltip="{{localize "DNM.Importer.bookTip"}}"><span class="dnm-label">{{localize "DNM.Importer.book"}}</span>
+        <input type="text" id="{{root}}-book" name="book" list="{{root}}-books" value="{{form.book}}" placeholder="{{localize "DNM.Importer.bookPlaceholder"}}" autocomplete="off"></label>
+      <datalist id="{{root}}-books">{{#each books}}<option value="{{this}}"></option>{{/each}}</datalist>
+      {{#if hasPdf}}<label class="group" data-tooltip="{{localize "DNM.Importer.pagesTip"}}"><span class="dnm-label">{{localize "DNM.Importer.pages"}}</span>
+        <input type="text" id="{{root}}-pages" name="pages" value="{{form.pages}}" placeholder="{{localize "DNM.Importer.pagesPlaceholder"}}" autocomplete="off"></label>{{/if}}
+    </div>
+    {{#if hasPdf}}<label class="tick" data-tooltip="{{localize "DNM.Importer.picturesTip"}}"><input type="checkbox" id="{{root}}-pictures" name="pictures" {{checked form.pictures}}> {{localize "DNM.Importer.pictures"}}</label>{{/if}}
+    <p class="quiet">{{localize "DNM.Importer.privacy"}}</p>
+    <button type="button" id="{{root}}-read" class="import-go" data-action="read" data-tooltip="{{localize "DNM.Importer.readTip"}}" {{disabled (not ready)}}>{{localize "DNM.Importer.read"}}</button>
+  </section>
+{{/if}}
+
+{{#if working}}
+  <section class="import-work" aria-live="polite">
+    <i class="dnm-glif" aria-hidden="true"></i>
+    <p class="label">{{work.label}}</p>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{work.percent}}" style="--done: {{work.percent}}%"></div>
+    {{#if stoppable}}<div class="acts"><button type="button" data-action="stop" data-tooltip="{{localize "DNM.Importer.stopTip"}}">{{localize "DNM.Importer.stop"}}</button></div>{{/if}}
+  </section>
+{{/if}}
+
+{{#if review}}
+  <header class="import-top">
+    <p class="dnm-lead">{{summary}}</p>
+    {{#each books}}<label data-tooltip="{{localize "DNM.Importer.bookNameTip"}}"><span class="dnm-label">{{#if known}}{{code}}{{else}}{{localize "DNM.Importer.bookName"}}{{/if}}</span>
+      <input type="text" id="{{@root.root}}-bn{{index}}" name="bookName.{{index}}" value="{{name}}" aria-label="{{localize "DNM.Importer.bookName"}}" {{#if known}}readonly{{/if}}></label>{{/each}}
+    {{#if skipped}}<ul class="skipped">{{#each skipped}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </header>
+  {{#if nothing}}<div class="import-nothing"><i class="dnm-glif" aria-hidden="true"></i><p>{{localize "DNM.Importer.nothing"}}</p></div>{{else}}
+  <nav class="kinds" aria-label="{{localize "DNM.Importer.kinds"}}">
+    {{#each kinds}}<button type="button" id="{{@root.root}}-k-{{key}}" class="{{#if on}}on{{/if}}" data-action="kind" data-kind="{{key}}" aria-pressed="{{on}}" data-tooltip="{{tip}}" data-tooltip-direction="RIGHT"><span>{{label}}</span><b>{{n}}/{{of}}</b></button>{{/each}}
+  </nav>
+  <section class="finder-list dnm dnm-paper">
+    <header><label data-tooltip="{{localize "DNM.Importer.allTip"}}"><input type="checkbox" id="{{root}}-all" {{checked allOn}} data-action="all"> {{localize "DNM.Importer.all"}}</label></header>
+    <ol class="rows">
+      {{#each rows}}<li class="{{#if chosen}}on{{/if}}" data-key="{{key}}">
+        <input type="checkbox" id="{{@root.root}}-r{{key}}" name="on" {{checked on}} aria-label="{{name}}" data-tooltip="{{localize "DNM.Importer.onTip"}}">
+        <button type="button" id="{{@root.root}}-c{{key}}" class="what" data-action="choose" aria-pressed="{{chosen}}" data-tooltip="{{localize "DNM.Importer.rowTip"}}" data-tooltip-direction="UP"><img src="{{img}}" alt="" loading="lazy"><span><b>{{name}}</b>{{#if note}}<small>{{note}}</small>{{/if}}</span></button>
+        <span class="state {{state}}" data-tooltip="{{localize (concat "DNM.Importer.stateTip." state)}}">{{localize (concat "DNM.Importer.stateShort." state)}}</span>
+        <span class="book" data-tooltip="{{localize "DNM.Importer.onPage" page=page}}">{{page}}</span>
+      </li>{{/each}}
+    </ol>
+  </section>
+  <section class="finder-card dnm dnm-paper">
+    {{#if card}}<article class="dnm-itemcard" data-key="{{card.key}}"><div class="inner">
+      <h4>{{#if card.img}}<img src="{{card.img}}" alt="">{{/if}}<input type="text" id="{{root}}-name" name="name" value="{{card.name}}" aria-label="{{localize "DNM.Importer.name"}}" data-tooltip="{{localize "DNM.Importer.nameTip"}}" autocomplete="off"></h4>
+      <div class="scroll">
+        {{#if card.notes}}<div class="cell full look"><span class="dnm-label">{{localize "DNM.Importer.notes"}}</span>{{#each card.notes}}<p>{{this}}</p>{{/each}}</div>{{/if}}
+        {{#if card.numbers}}<div class="cells numbers">{{#each card.numbers}}<label class="cell" data-tooltip="{{localize "DNM.Importer.numbersTip"}}"><span class="dnm-label">{{label}}</span><input type="number" min="0" id="{{@root.root}}-n-{{path}}" name="number.{{path}}" value="{{value}}"></label>{{/each}}</div>{{/if}}
+        {{> "systems/dreamsandmachines/templates/parts/found-card.hbs" card=card}}
+        {{#if card.pages}}<ul class="pages">{{#each card.pages}}<li class="l{{level}}"><span>{{name}}</span><i>{{page}}</i></li>{{/each}}</ul>{{/if}}
+        <p class="from">{{card.from}}</p>
+      </div>
+    </div></article>{{/if}}
+  </section>
+  {{/if}}
+  <footer class="import-foot">
+    <button type="button" id="{{root}}-back" class="import-back" data-action="again" data-tooltip="{{localize "DNM.Importer.backTip"}}">{{localize "DNM.Importer.back"}}</button>
+    {{#unless nothing}}
+    <label data-tooltip="{{placeTip}}" data-tooltip-direction="UP"><span class="dnm-label">{{localize "DNM.Importer.placeLabel"}}</span><select id="{{root}}-place" name="place">{{selectOptions places selected=place}}</select></label>
+    <p class="quiet">{{placeTip}}{{#if replaced}} <b>{{localize "DNM.Importer.writeReplaces" n=replaced}}</b>{{/if}}</p>
+    <button type="button" id="{{root}}-write" class="import-go" data-action="write" data-tooltip="{{localize "DNM.Importer.writeTip"}}" {{disabled (not n)}}>{{localize "DNM.Importer.write" n=n}}</button>
+    {{/unless}}
+  </footer>
+{{/if}}
+
+{{#if done}}
+  <section class="import-work">
+    <i class="dnm-glif" aria-hidden="true"></i>
+    <h2>{{localize "DNM.Importer.doneTitle"}}</h2>
+    {{#each lines}}<p>{{this}}</p>{{/each}}
+    {{#if failed}}<p>{{localize "DNM.Importer.failed"}}</p><ul class="skipped">{{#each failed}}<li><b>{{name}}</b>: {{message}}</li>{{/each}}</ul>{{/if}}
+    <div class="acts"><button type="button" data-action="browse" data-tooltip="{{localize "DNM.Importer.browseTip"}}">{{localize "DNM.Importer.browse"}}</button>
+      <button type="button" data-action="again" data-tooltip="{{localize "DNM.Importer.againTip"}}">{{localize "DNM.Importer.again"}}</button></div>
+  </section>
+{{/if}}
+</div>
