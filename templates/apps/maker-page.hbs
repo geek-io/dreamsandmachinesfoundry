@@ -1,0 +1,91 @@
+<main class="maker-page">
+{{#if empty}}
+  <div class="maker-empty"><i class="dnm-glif" aria-hidden="true"></i><h2>{{localize "DNM.Maker.empty.title"}}</h2>
+    {{#if gm}}<p>{{localize "DNM.Maker.empty.gm"}}</p><button type="button" class="dnm-add" data-action="import" data-tooltip="{{localize "DNM.Importer.buttonTip"}}">{{localize "DNM.Importer.button"}}</button>{{else}}<p>{{localize "DNM.Maker.empty.player"}}</p>{{/if}}</div>
+{{else}}
+  <header class="maker-title"><h2>{{heading}}</h2><p class="lead">{{lead}}</p></header>
+
+  {{#if page.waiting}}<p class="help">{{localize "DNM.Maker.waiting"}}</p>{{/if}}
+
+  {{#if page.options}}
+  <div class="maker-tiles">{{#each page.options}}<button type="button" id="{{@root.root}}-pick-{{key}}" class="{{#if on}}on{{/if}}" data-action="choose" data-field="{{@root.page.field}}" data-key="{{key}}" aria-pressed="{{on}}" data-tooltip="{{tip}}"><img src="{{img}}" alt="" class="dnm-picture"><b>{{name}}</b><small>{{from}}</small></button>{{/each}}</div>
+  {{#if is.archetype}}<div class="maker-more"><label data-tooltip="{{localize "DNM.Maker.growthTip"}}"><span class="dnm-label">{{localize "DNM.Maker.growthGiven"}}</span><input type="number" id="{{root}}-growth" name="growth" min="0" value="{{d.growth}}"></label>
+    {{#if page.shut}}<p class="help">{{localize "DNM.Maker.shut" names=page.shut.names}}</p>{{/if}}</div>{{/if}}
+  {{/if}}
+
+  {{#if page.entry}}<section class="maker-entry">
+    <h3><span>{{page.entry.name}}</span><button type="button" id="{{root}}-look" class="dnm-icon" data-action="look" data-uuid="{{page.entry.uuid}}" data-tooltip="{{localize "DNM.Maker.lookTip"}}" aria-label="{{localize "DNM.Maker.lookTip"}}"><i class="ra ra-book" inert></i></button></h3>
+    {{#if page.entry.truth}}<p class="truth" data-tooltip="{{localize "DNM.Maker.truthTip"}}">{{page.entry.truth}}</p>{{/if}}
+    {{#if page.entry.facts}}<dl class="facts">{{#each page.entry.facts}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>{{/if}}
+
+    {{#if page.order}}<fieldset class="maker-ask"><legend data-tooltip="{{localize "DNM.Maker.askTip.order"}}">{{localize "DNM.Maker.ask.order"}}</legend>
+      <div class="maker-order">{{#each page.order as |o|}}<div><span>{{o.name}}</span>{{#each o.slots}}<button type="button" id="{{@root.root}}-order-{{o.key}}-{{slot}}" class="{{#if on}}on{{/if}}" data-action="order" data-key="{{o.key}}" data-slot="{{slot}}" aria-pressed="{{on}}" aria-label="{{label}}" data-tooltip="{{tip}}" data-tooltip-class="dnm-tip">+{{n}}</button>{{/each}}</div>{{/each}}</div></fieldset>{{/if}}
+    {{#each page.asks as |ask|}}<fieldset class="maker-ask"><legend>{{ask.label}}{{#if ask.left}} <em>{{localize "DNM.Maker.leftToPick" n=ask.left}}</em>{{/if}}</legend>
+      <div class="maker-chips">{{#each ask.options}}<button type="button" id="{{@root.root}}-{{ask.field}}-{{key}}" class="{{#if on}}on{{/if}}" data-action="choose" data-field="{{ask.field}}" data-key="{{key}}" data-max="{{ask.max}}" aria-pressed="{{on}}" data-tooltip="{{tip}}" data-tooltip-class="dnm-tip">{{name}}</button>{{/each}}</div></fieldset>{{/each}}
+    <div class="says">{{{page.entry.text}}}</div>
+  </section>{{/if}}
+
+  {{#if is.talents}}
+    {{#if page.given}}<section class="maker-group"><h3 data-tooltip="{{localize "DNM.Maker.givenTip"}}">{{localize "DNM.Maker.given"}}</h3><div class="maker-cards">{{#each page.given}}<article class="maker-card on"><p class="pick"><b>{{name}}</b><small>{{note}}</small></p><div class="says">{{{text}}}</div></article>{{/each}}</div></section>{{/if}}
+    {{#each page.cards}}{{> "systems/dreamsandmachines/templates/parts/maker-cards.hbs" group=this}}{{/each}}
+  {{/if}}
+
+  {{#if is.equipment}}
+    {{#each page.groups as |g|}}<section class="maker-group">
+      <h3 {{#if g.tip}}data-tooltip="{{g.tip}}"{{/if}}>{{g.label}}{{#if g.left}}{{#unless g.nothing}} <em>{{localize "DNM.Maker.leftToPick" n=g.left}}</em>{{/unless}}{{/if}}</h3>
+      {{#if g.help}}<p class="help">{{g.help}}</p>{{/if}}
+      {{#if g.nothing}}<p class="help">{{localize "DNM.Maker.noGear"}}</p>{{/if}}
+      {{#if g.options}}<ul class="maker-gear">{{#each g.options}}<li class="{{#if on}}on{{/if}}">
+        {{#if g.given}}<p class="pick"><b>{{name}}</b><small>{{note}}</small></p>{{else}}<button type="button" id="{{@root.root}}-g{{g.group}}-{{g.field}}-{{key}}" class="pick" data-action="{{g.action}}" data-group="{{g.group}}" data-field="{{g.field}}" data-key="{{key}}" data-max="{{g.max}}" aria-pressed="{{on}}" data-tooltip="{{g.tip}}"><i class="box" aria-hidden="true"></i><b>{{name}}</b><small>{{note}}</small></button>{{/if}}
+        {{#if uuid}}<button type="button" class="dnm-icon" data-action="look" data-uuid="{{uuid}}" data-tooltip="{{localize "DNM.Maker.lookTip"}}" aria-label="{{localize "DNM.Maker.lookTip"}}: {{name}}"><i class="ra ra-book" inert></i></button>{{/if}}</li>{{/each}}</ul>{{/if}}
+    </section>{{/each}}
+    {{#if page.money}}<p class="maker-money" data-tooltip="{{localize "DNM.Maker.moneyTip"}}">{{page.money}}</p>{{/if}}
+  {{/if}}
+
+  {{#if is.bonds}}
+    <div class="maker-more"><label data-tooltip="{{localize "DNM.Maker.playersTip"}}"><span class="dnm-label">{{localize "DNM.Maker.players"}}</span><input type="number" id="{{root}}-players" name="players" min="2" max="12" value="{{d.players}}"></label><p class="help">{{page.why}}</p></div>
+    {{#each page.rows as |r|}}<section class="maker-bond">
+      <select id="{{@root.root}}-bond-{{r.index}}-who" name="bonds.{{r.index}}.uuid" aria-label="{{localize "DNM.Maker.bondWho"}}" data-tooltip="{{localize "DNM.Maker.bondWhoTip"}}">{{selectOptions @root.page.people selected=r.uuid}}</select>
+      {{#if r.uuid}}<span></span>{{else}}<input type="text" id="{{@root.root}}-bond-{{r.index}}-name" name="bonds.{{r.index}}.name" value="{{r.name}}" placeholder="{{localize "DNM.Maker.bondName"}}" aria-label="{{localize "DNM.Maker.bondName"}}" data-tooltip="{{localize "DNM.Maker.bondNameTip"}}">{{/if}}
+      <select id="{{@root.root}}-bond-{{r.index}}-kind" name="bonds.{{r.index}}.kind" aria-label="{{localize "DNM.Maker.bondKind"}}" data-tooltip="{{r.why}}" {{disabled r.fixed}}>{{selectOptions @root.page.kinds selected=r.kind}}</select>
+      <input type="text" class="note" id="{{@root.root}}-bond-{{r.index}}-note" name="bonds.{{r.index}}.note" value="{{r.note}}" placeholder="{{localize "DNM.Maker.bondNote"}}" aria-label="{{localize "DNM.Maker.bondNote"}}" data-tooltip="{{localize "DNM.Maker.bondNoteTip"}}">
+      {{#if r.fixed}}<p class="help">{{r.why}}</p>{{/if}}
+    </section>{{/each}}
+  {{/if}}
+
+  {{#if is.finish}}
+    <div class="maker-id"><figure class="dnm-photo">{{#if page.mayBrowse}}<button type="button" id="{{root}}-portrait" data-action="portrait" data-tooltip="{{localize "DNM.Maker.portraitTip"}}" aria-label="{{localize "DNM.Maker.portraitTip"}}"><img src="{{page.img}}" alt=""></button>{{else}}<img src="{{page.img}}" alt="">{{/if}}</figure>
+      <div>
+        <label class="dnm-ruled big"><span class="dnm-label">{{localize "DNM.Maker.name"}}</span><input type="text" id="{{root}}-name" class="dnm-written" name="name" value="{{d.name}}" data-tooltip="{{localize "DNM.Maker.nameTip"}}" autocomplete="off"></label>
+        <label class="dnm-ruled"><span class="dnm-label">{{localize "DNM.Maker.pronouns"}}</span><input type="text" id="{{root}}-pronouns" class="dnm-written" name="pronouns" value="{{d.pronouns}}" data-tooltip="{{localize "DNM.Maker.pronounsTip"}}" autocomplete="off"></label>
+        <label class="dnm-ruled"><span class="dnm-label">{{localize "DNM.Field.goalShort"}}</span><input type="text" id="{{root}}-short" class="dnm-written" name="short" value="{{d.short}}" data-tooltip="{{localize "DNM.FieldTip.goalShort"}}"></label>
+        <label class="dnm-ruled"><span class="dnm-label">{{localize "DNM.Field.goalLong"}}</span><input type="text" id="{{root}}-long" class="dnm-written" name="long" value="{{d.long}}" data-tooltip="{{localize "DNM.FieldTip.goalLong"}}"></label>
+        {{#if page.goal}}<p class="help">{{localize "DNM.Maker.goalIdea" goal=page.goal}}</p>{{/if}}
+      </div></div>
+    <section class="maker-group"><h3 data-tooltip="{{localize "DNM.Tip.truths"}}">{{localize "DNM.Section.truths"}}</h3>
+      {{#each page.given}}<div class="dnm-ruled"><span class="dnm-label" data-tooltip="{{localize "DNM.Tip.givenTruth"}}">{{from}}</span><span class="dnm-written worked">{{text}}</span></div>{{/each}}
+      {{#each page.truths}}<div class="dnm-ruled"><span class="dnm-label">{{localize "DNM.Maker.ownTruth"}}</span><input type="text" id="{{@root.root}}-truth-{{index}}" class="dnm-written" name="truths.{{index}}" value="{{text}}" aria-label="{{localize "DNM.Maker.ownTruth"}}" data-tooltip="{{localize "DNM.Maker.truthTextTip"}}"><button type="button" class="dnm-icon" data-action="dropTruth" data-index="{{index}}" data-tooltip="{{localize "DNM.Sheet.removeRow"}}" aria-label="{{localize "DNM.Sheet.removeRow"}}"><i class="ra ra-cancel" inert></i></button></div>{{/each}}
+      <button type="button" id="{{root}}-addtruth" class="dnm-add" data-action="addTruth" data-tooltip="{{localize "DNM.Maker.addTruthTip"}}"><i class="ra ra-health" inert></i> {{localize "DNM.Sheet.addTruth"}}</button></section>
+    <section class="maker-group"><h3>{{localize "DNM.Maker.story"}}</h3><textarea id="{{root}}-biography" name="biography" rows="7" data-tooltip="{{localize "DNM.Maker.storyTip"}}" aria-label="{{localize "DNM.Maker.story"}}">{{d.biography}}</textarea></section>
+  {{/if}}
+
+  {{#if is.growth}}
+    <div class="maker-more"><label data-tooltip="{{localize "DNM.Maker.growthTip"}}"><span class="dnm-label">{{localize "DNM.Maker.growthGiven"}}</span><input type="number" id="{{root}}-growth" name="growth" min="0" value="{{d.growth}}"></label>
+      {{#if d.growth}}<div class="maker-purse" data-tooltip="{{localize "DNM.Maker.purseTip"}}"><b>{{page.growth.left}}</b><span>{{localize "DNM.Maker.purse"}}</span></div>{{/if}}<p class="help">{{page.price}} {{page.keep}}</p></div>
+    {{#unless page.waiting}}{{#if d.growth}}{{> "systems/dreamsandmachines/templates/parts/maker-growth.hbs" growth=page.growth}}{{/if}}{{/unless}}
+  {{/if}}
+
+  {{#if is.review}}
+    {{#if page.showNote}}<section class="maker-note"><h3>{{localize "DNM.Maker.noteFromGm"}}</h3><p>{{page.note}}</p></section>{{/if}}
+    <p class="maker-status" data-tooltip="{{localize "DNM.Maker.statusTip"}}">{{page.status}}</p>
+    <p>{{page.next}}</p>
+    {{#if page.hard}}<section class="maker-group"><h3>{{localize "DNM.Maker.stillOpen"}}</h3><ul class="maker-open">{{#each page.hard}}<li><button type="button" data-action="go" data-step="{{step}}" data-tooltip="{{localize "DNM.Maker.goTip" name=stepName}}"><b>{{stepName}}</b><span>{{text}}</span></button></li>{{/each}}</ul></section>{{/if}}
+    {{#if page.soft}}<section class="maker-group"><h3>{{localize "DNM.Maker.canWait"}}</h3><ul class="maker-open soft">{{#each page.soft}}<li><button type="button" data-action="go" data-step="{{step}}" data-tooltip="{{localize "DNM.Maker.goTip" name=stepName}}"><b>{{stepName}}</b><span>{{text}}</span></button></li>{{/each}}</ul></section>{{/if}}
+    {{#if page.growth}}<section class="maker-group"><h3>{{localize "DNM.Maker.growthReview" n=page.growth}}</h3>{{#if page.bought}}<ul class="dnm-sum">{{#each page.bought}}<li><span>{{label}}</span><b>{{cost}}</b></li>{{/each}}</ul>{{/if}}</section>{{/if}}
+    {{#if gm}}<section class="maker-group dnm-gm"><h3>{{localize "DNM.Maker.forGm"}}</h3>
+      <label class="dnm-ruled"><span class="dnm-label">{{localize "DNM.Maker.owner"}}</span><select id="{{root}}-owner" name="owner" data-tooltip="{{localize "DNM.Maker.ownerTip"}}">{{selectOptions page.owners selected=page.owner}}</select></label>
+      {{#if hasOwner}}<textarea id="{{root}}-note" name="note" rows="3" placeholder="{{localize "DNM.Maker.notePlaceholder"}}" aria-label="{{localize "DNM.Maker.changes"}}" data-tooltip="{{localize "DNM.Maker.noteTip"}}">{{page.note}}</textarea>{{/if}}
+    </section>{{/if}}
+  {{/if}}
+{{/if}}
+</main>

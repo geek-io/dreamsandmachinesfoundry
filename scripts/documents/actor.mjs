@@ -1,10 +1,10 @@
-import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.7";
-import { Pools } from "../pools.mjs?v=0.1.7";
-import { loc, warn } from "../util.mjs?v=0.1.7";
-import { secondWindCost } from "../rules/economy.mjs?v=0.1.7";
-import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.7";
-import { groupLoss, promote, rebuild, splitThreat, swapParts } from "../rules/npc.mjs?v=0.1.7";
-import { splitAvoid } from "../rules/vehicle.mjs?v=0.1.7";
+import { SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.9";
+import { Pools } from "../pools.mjs?v=0.1.9";
+import { loc, warn } from "../util.mjs?v=0.1.9";
+import { secondWindCost } from "../rules/economy.mjs?v=0.1.9";
+import { avoidCost, healInjury, recharges, reopenTarget } from "../rules/harm.mjs?v=0.1.9";
+import { groupLoss, promote, rebuild, splitThreat, swapParts } from "../rules/npc.mjs?v=0.1.9";
+import { splitAvoid } from "../rules/vehicle.mjs?v=0.1.9";
 
 export class DnmActor extends Actor {
   /** @inheritDoc */

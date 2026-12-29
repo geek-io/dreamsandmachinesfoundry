@@ -1,8 +1,8 @@
 /** Puts reviewed entries into compendiums or into this world. The only part of the importer that writes. */
-import { BOOKS, SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.7";
-import { loc } from "../util.mjs?v=0.1.7";
-import { Held, PACKS, WANTED, packOf, pathOf, simpleItem, toDocument } from "./plan.mjs?v=0.1.7";
-import { idFor } from "./text.mjs?v=0.1.7";
+import { BOOKS, SYSTEM_ID, iconFor } from "../config.mjs?v=0.1.9";
+import { loc } from "../util.mjs?v=0.1.9";
+import { Held, PACKS, WANTED, packOf, pathOf, simpleItem, toDocument } from "./plan.mjs?v=0.1.9";
+import { idFor } from "./text.mjs?v=0.1.9";
 
 /** Where things can go: compendiums of this world, the system's own ones, or the sidebar's tabs. */
 export const PLACES = ["packs", "system", "world"];

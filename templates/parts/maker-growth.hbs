@@ -1,0 +1,38 @@
+{{!-- Spending growth: used by the creator and by a finished character. --}}
+<div class="maker-spend">
+  {{#if growth.rows}}<section class="maker-group bought">
+    <h3 data-tooltip="{{localize "DNM.Maker.boughtTip"}}">{{localize "DNM.Maker.boughtTitle"}}</h3>
+    {{#each growth.rows as |r|}}<div class="bought-row {{#if r.wrong}}wrong{{/if}}">
+      <b>{{r.label}}</b><span class="cost" data-tooltip="{{localize "DNM.Maker.costTip"}}">{{r.cost}}</span>
+      <button type="button" class="dnm-icon" data-action="unbuy" data-index="{{r.index}}" data-tooltip="{{localize "DNM.Maker.unbuy"}}" aria-label="{{localize "DNM.Maker.unbuy"}}: {{r.label}}"><i class="ra ra-cancel" inert></i></button>
+      {{#if r.wrong}}<p>{{localize "DNM.Maker.wrongBuy"}}</p>{{/if}}
+      {{#if r.bond}}<div class="more">
+        <select id="{{@root.root}}-buy-{{r.index}}-who" name="buys.{{r.index}}.uuid" aria-label="{{localize "DNM.Maker.bondWho"}}" data-tooltip="{{localize "DNM.Maker.bondWhoTip"}}">{{selectOptions r.people selected=r.uuid}}</select>
+        {{#unless r.uuid}}<input type="text" id="{{@root.root}}-buy-{{r.index}}-name" name="buys.{{r.index}}.name" value="{{r.name}}" placeholder="{{localize "DNM.Maker.bondName"}}" aria-label="{{localize "DNM.Maker.bondName"}}" data-tooltip="{{localize "DNM.Maker.bondNameTip"}}">{{/unless}}
+        <select id="{{@root.root}}-buy-{{r.index}}-kind" name="buys.{{r.index}}.kind" aria-label="{{localize "DNM.Maker.bondKind"}}" data-tooltip="{{localize "DNM.Maker.bondKindTip"}}">{{selectOptions r.kinds selected=r.kind}}</select>
+      </div>{{/if}}
+      {{#if r.truth}}<div class="more">
+        {{#if r.truths}}<select id="{{@root.root}}-buy-{{r.index}}-old" name="buys.{{r.index}}.replaces" aria-label="{{localize "DNM.Maker.truthWhich"}}" data-tooltip="{{localize "DNM.Maker.truthWhichTip"}}">{{selectOptions r.truths selected=r.replaces}}</select>{{/if}}
+        <input type="text" id="{{@root.root}}-buy-{{r.index}}-text" name="buys.{{r.index}}.text" value="{{r.text}}" placeholder="{{localize "DNM.Maker.truthText"}}" aria-label="{{localize "DNM.Maker.truthText"}}" data-tooltip="{{localize "DNM.Maker.truthTextTip"}}">
+      </div>{{/if}}
+      {{#if r.abilities}}<div class="more"><select id="{{@root.root}}-buy-{{r.index}}-pick" name="buys.{{r.index}}.pick" aria-label="{{localize "DNM.Maker.abilityPick"}}" data-tooltip="{{localize "DNM.Maker.abilityPickTip"}}">
+        <option value="">{{localize "DNM.Maker.abilityPick"}}</option>{{#each r.abilities}}<option value="{{uuid}}" {{#if on}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>{{/if}}
+    </div>{{/each}}
+  </section>{{/if}}
+  <section class="maker-group">
+    <h3 data-tooltip="{{localize "DNM.Maker.raiseTip"}}">{{localize "DNM.Maker.raise"}}</h3>
+    <div class="maker-prices">
+      {{#each growth.numbers}}<button type="button" id="{{@root.root}}-buy-{{what}}-{{key}}" data-action="buy" data-what="{{what}}" data-key="{{key}}" data-tooltip="{{tip}}" data-tooltip-class="dnm-tip" {{disabled off}}><b>{{label}}{{#if to}} {{to}}{{/if}}</b><i>{{cost}}</i></button>{{/each}}
+    </div>
+  </section>
+  <section class="maker-group">
+    <nav class="maker-shelves" aria-label="{{localize "DNM.Maker.shelves"}}">{{#each growth.shelves}}<button type="button" id="{{@root.root}}-shelf-{{key}}" data-action="shelf" data-shelf="{{key}}" class="{{#if on}}on{{/if}}" aria-pressed="{{on}}" data-tooltip="{{tip}}">{{label}} <small>{{n}}</small></button>{{/each}}</nav>
+    {{#if growth.nothing}}<p class="help">{{growth.nothing}}</p>{{/if}}
+    <div class="maker-cards">
+      {{#each growth.list}}<article class="maker-card">
+        <button type="button" id="{{@root.root}}-buy-{{key}}" class="pick" data-action="buy" data-what="{{what}}" data-key="{{key}}" data-tooltip="{{localize "DNM.Maker.buyTip" name=name n=cost}}" {{disabled (not @root.canBuy)}}><i class="price">{{cost}}</i><b>{{name}}</b><small>{{from}}</small></button>
+        <div class="says">{{{text}}}</div>
+      </article>{{/each}}
+    </div>
+  </section>
+</div>

@@ -1,7 +1,7 @@
 /** The rest of a book as journals: one for each chapter, one page for each printed section, with links where an entry was found. */
-import { entry, ref } from "./book.mjs?v=0.1.7";
-import { ends, glue, key, plain, toHtml } from "./layout.mjs?v=0.1.7";
-import { titleCase } from "./text.mjs?v=0.1.7";
+import { entry, ref } from "./book.mjs?v=0.1.9";
+import { ends, glue, key, plain, toHtml } from "./layout.mjs?v=0.1.9";
+import { titleCase } from "./text.mjs?v=0.1.9";
 
 const DROP = /^(credits|index|contents|table of contents)$/i;
 /** Read a page either side: a heading at the foot of a page has its text on the next. */

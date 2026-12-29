@@ -1,6 +1,6 @@
 /** A whole book, ready for the parsers: pages in blocks, cut into sections by their headings. Free of Foundry. */
-import { ends, glue, key, mend, plain, readBlocks } from "./layout.mjs?v=0.1.7";
-import { slug, Speller, titleCase } from "./text.mjs?v=0.1.7";
+import { ends, glue, key, mend, plain, readBlocks } from "./layout.mjs?v=0.1.9";
+import { slug, Speller, titleCase } from "./text.mjs?v=0.1.9";
 
 /** The books this game has, by their titles. Any other book gets a code of its own. */
 export const BOOKS = {

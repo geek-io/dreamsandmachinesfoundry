@@ -1,0 +1,11 @@
+{{!-- Entries to pick from, each with what it says. --}}
+<section class="maker-group">
+  <h3 data-tooltip="{{group.tip}}">{{group.label}}{{#if group.left}} <em>{{localize "DNM.Maker.leftToPick" n=group.left}}</em>{{/if}}</h3>
+  {{#if group.help}}<p class="help">{{group.help}}</p>{{/if}}
+  <div class="maker-cards">
+    {{#each group.options}}<article class="maker-card {{#if on}}on{{/if}}">
+      <button type="button" id="{{@root.root}}-{{../group.field}}-{{key}}" class="pick" data-action="choose" data-field="{{../group.field}}" data-key="{{key}}" data-max="{{../group.max}}" aria-pressed="{{on}}" data-tooltip="{{../group.tip}}"><i class="box" aria-hidden="true"></i><b>{{name}}</b><small>{{note}}</small></button>
+      <div class="says">{{{text}}}</div>
+    </article>{{/each}}
+  </div>
+</section>

@@ -1,11 +1,11 @@
 /** The sheet's smaller windows: resting, being hit, Adrenaline Rush, Supply, growth, and the GM's session and scene buttons. */
-import { SYSTEM_ID, RESTS, EXHAUSTION } from "../config.mjs?v=0.1.7";
-import { Pools } from "../pools.mjs?v=0.1.7";
-import { WRECK, repairDifficulty } from "../rules/vehicle.mjs?v=0.1.7";
-import { restSpirit, shareLimit } from "../rules/harm.mjs?v=0.1.7";
-import { MOMENTUM_MAX, startingThreat, supplyRefill } from "../rules/economy.mjs?v=0.1.7";
-import { addGrowth, growthOptions } from "../rules/creation.mjs?v=0.1.7";
-import { ask, esc, formValues, loc, party, warn } from "../util.mjs?v=0.1.7";
+import { SYSTEM_ID, RESTS, EXHAUSTION } from "../config.mjs?v=0.1.9";
+import { Pools } from "../pools.mjs?v=0.1.9";
+import { WRECK, repairDifficulty } from "../rules/vehicle.mjs?v=0.1.9";
+import { restSpirit, shareLimit } from "../rules/harm.mjs?v=0.1.9";
+import { MOMENTUM_MAX, startingThreat, supplyRefill } from "../rules/economy.mjs?v=0.1.9";
+import { GrowthWindow } from "./growth.mjs?v=0.1.9";
+import { ask, esc, formValues, loc, party, warn } from "../util.mjs?v=0.1.9";
 
 /* One row of a form: a label, its field and one tooltip for both. */
 const row = (key, field, cls = "") => `<label class="dnm-row ${cls}" data-tooltip="${esc(loc(`${key}Tip`))}"><span>${esc(loc(key))}</span>${field}</label>`;
@@ -196,44 +196,7 @@ export async function adjust(actor, key) {
 }
 
 /** Growth: gain it, or turn it into something (PG 118-119). */
-export async function growth(actor) {
-  const s = actor.system;
-  const options = growthOptions({
-    growth: s.growth.value, techLevel: s.techLevel.value, talentsKnown: actor.items.filter(i => i.type === "talent").length,
-    attributes: Object.fromEntries(Object.entries(s.attributes).map(([k, v]) => [k, v.value])), skills: Object.fromEntries(Object.entries(s.skills).map(([k, v]) => [k, v.value]))
-  });
-  const label = o => {
-    const [kind, key] = o.id.split(".");
-    return key ? `${loc(`${kind === "attribute" ? "Attribute" : "Skill"}.${key}`)} ${o.value + 1}` : loc(`Growth.${kind}`);
-  };
-  const buttons = options.map(o => `<label class="${o.available ? "" : "off"}" data-tooltip="${esc(loc(o.capped ? "Growth.capped" : `Growth.${o.what}Tip`))}"><input type="radio" name="id" value="${o.id}"${o.available ? "" : " disabled"}><b>${esc(label(o))}</b><i>${o.cost}</i></label>`).join("");
-  const answer = await ask({
-    title: loc("Growth.title", { name: actor.name }), width: 520,
-    content: `${line("Growth.text", { n: s.growth.value })}<fieldset class="dnm-choice grid">${buttons}</fieldset>${number("Growth.gain", "gain", 1, { min: 1, max: 10 })}`,
-    buttons: [
-      { action: "gain", label: loc("Growth.doGain"), tip: loc("Growth.doGainTip"), icon: "ra ra-sprout", callback: (e, b) => ({ gain: Number(b.form.elements.gain.value) || 0 }) },
-      { action: "buy", label: loc("Growth.buy"), tip: loc("Growth.buyTip"), icon: "ra ra-sprout-emblem", default: true, callback: (e, b) => ({ id: b.form.elements.id.value }) }
-    ]
-  });
-  if ( !answer ) return;
-  if ( answer.gain ) return actor.update({ "system.growth.value": addGrowth(s.growth.value, answer.gain) });
-  const option = options.find(o => o.id === answer.id);
-  if ( !option ) return warn("Growth.pick");
-  const updates = {
-    "system.growth.value": s.growth.value - option.cost, "system.growth.spent": s.growth.spent + option.cost,
-    "system.growth.log": [...s.growth.log, { what: label(option), cost: option.cost, note: "" }]
-  };
-  const [kind, key] = option.id.split(".");
-  if ( key ) updates[`system.${kind}s.${key}.value`] = option.value + 1;
-  if ( ["spirit", "supply", "techLevel"].includes(kind) ) updates[`system.${kind}.bonus`] = s[kind].bonus + 1;
-  if ( kind === "bond" ) updates["system.bonds"] = [...s.bonds, { name: loc("Growth.newBond") }];
-  if ( kind === "truth" ) updates["system.truths"] = [...s.truths, { text: loc("Growth.newTruth") }];
-  await actor.update(updates);
-  if ( ["talent", "archetype"].includes(kind) ) {
-    const [item] = await actor.createEmbeddedDocuments("Item", [{ type: kind, name: loc(`Growth.new.${kind}`) }]);
-    item.sheet.render({ force: true });
-  }
-}
+export const growth = actor => GrowthWindow.open(actor);
 
 /* -------------------------------------------- */
 /*  For the GM                                  */

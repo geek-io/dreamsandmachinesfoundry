@@ -1,5 +1,5 @@
 /** Reads scans and photos with the Tesseract that comes with the system. Everything runs in this browser; no picture is sent anywhere. */
-import { cardRuns, cardSpots, digits, hasTable, nameBox, numberBoxes, pageFromOcr, placeCards, together, withName, withNumbers } from "./ocr-page.mjs?v=0.1.7";
+import { cardRuns, cardSpots, digits, hasTable, nameBox, numberBoxes, pageFromOcr, placeCards, together, withName, withNumbers } from "./ocr-page.mjs?v=0.1.9";
 
 const WIDTH = 2550;
 /** Tesseract's ways of looking at a page: whole lines and columns, one block, or every scrap of text on its own. */

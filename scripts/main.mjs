@@ -1,28 +1,31 @@
 /** Dreams and Machines for Foundry VTT v14. Registers everything; the work is in the files it imports. */
-import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.7";
-import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.7";
-import { ITEM_MODELS } from "./data/items.mjs?v=0.1.7";
-import { DnmActor } from "./documents/actor.mjs?v=0.1.7";
-import { DnmItem } from "./documents/item.mjs?v=0.1.7";
-import { Pools, registerPools } from "./pools.mjs?v=0.1.7";
-import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.7";
-import { DnmNote } from "./canvas/note.mjs?v=0.1.7";
-import { CompendiumBrowser, registerBrowser } from "./apps/browser.mjs?v=0.1.7";
-import { Importer, registerImporter } from "./apps/importer.mjs?v=0.1.7";
-import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.7";
-import { CharacterSheet } from "./sheets/character.mjs?v=0.1.7";
-import { NpcSheet } from "./sheets/npc.mjs?v=0.1.7";
-import { VehicleSheet } from "./sheets/vehicle.mjs?v=0.1.7";
-import { PARTIALS } from "./sheets/actor-base.mjs?v=0.1.7";
-import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.7";
-import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.7";
-import { template } from "./util.mjs?v=0.1.7";
+import { DNM, SYSTEM_ID, VERSION } from "./config.mjs?v=0.1.9";
+import { ACTOR_MODELS } from "./data/actors.mjs?v=0.1.9";
+import { ITEM_MODELS } from "./data/items.mjs?v=0.1.9";
+import { DnmActor } from "./documents/actor.mjs?v=0.1.9";
+import { DnmItem } from "./documents/item.mjs?v=0.1.9";
+import { Pools, registerPools } from "./pools.mjs?v=0.1.9";
+import { callForTest, openRoll, performRoll, refreshCards, registerCards } from "./rolls.mjs?v=0.1.9";
+import { DnmNote } from "./canvas/note.mjs?v=0.1.9";
+import { CompendiumBrowser, registerBrowser } from "./apps/browser.mjs?v=0.1.9";
+import { Importer, registerImporter } from "./apps/importer.mjs?v=0.1.9";
+import { Charactermancer, registerCharactermancer } from "./apps/charactermancer.mjs?v=0.1.9";
+import { GrowthWindow } from "./apps/growth.mjs?v=0.1.9";
+import { registerCatalog } from "./catalog.mjs?v=0.1.9";
+import { drawPanel, registerPanel, setupPanel } from "./apps/panel.mjs?v=0.1.9";
+import { CharacterSheet } from "./sheets/character.mjs?v=0.1.9";
+import { NpcSheet } from "./sheets/npc.mjs?v=0.1.9";
+import { VehicleSheet } from "./sheets/vehicle.mjs?v=0.1.9";
+import { PARTIALS } from "./sheets/actor-base.mjs?v=0.1.9";
+import { PlainActorSheet } from "./sheets/plain-actor.mjs?v=0.1.9";
+import { DnmItemSheet } from "./sheets/item.mjs?v=0.1.9";
+import { template } from "./util.mjs?v=0.1.9";
 
 Hooks.once("init", () => {
   console.log(`Dreams and Machines | version ${VERSION}`);
   CONFIG.DNM = DNM;
   /** For macros and for the windows later versions add. */
-  game.dnm = { config: DNM, pools: Pools, roll: openRoll, performRoll, callForTest, browse: (filters, actor) => CompendiumBrowser.open(filters, actor), import: () => Importer.open() };
+  game.dnm = { config: DNM, pools: Pools, roll: openRoll, performRoll, callForTest, browse: (filters, actor) => CompendiumBrowser.open(filters, actor), import: () => Importer.open(), create: () => Charactermancer.create(), grow: actor => GrowthWindow.open(actor) };
 
   CONFIG.Actor.documentClass = DnmActor;
   CONFIG.Item.documentClass = DnmItem;
@@ -46,6 +49,8 @@ Hooks.once("init", () => {
   registerCards();
   registerBrowser();
   registerImporter();
+  registerCatalog();
+  registerCharactermancer();
   game.settings.register(SYSTEM_ID, "adrenalineAlways", {
     name: "DNM.Setting.adrenalineAlways.name", hint: "DNM.Setting.adrenalineAlways.hint", scope: "world", config: true, type: Boolean, default: false
   });

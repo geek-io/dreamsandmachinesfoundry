@@ -2,8 +2,8 @@
  * The game's printed character sheet, filled in on screen, on paper or by hand. Free of Foundry.
  * The labels that are found say how the page lies, and then every box of the sheet is known, also on a photo.
  */
-import { plain } from "./layout.mjs?v=0.1.7";
-import { ATTRIBUTES, number, numbers, SKILLS, slug, titleCase, safe } from "./text.mjs?v=0.1.7";
+import { plain } from "./layout.mjs?v=0.1.9";
+import { ATTRIBUTES, number, numbers, SKILLS, slug, titleCase, safe } from "./text.mjs?v=0.1.9";
 
 /** Where the labels stand on the sheet: the middle of the word and its baseline, in points on a Letter page. */
 const FRONT = {

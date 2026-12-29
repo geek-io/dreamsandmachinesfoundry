@@ -1,0 +1,6 @@
+<nav class="maker-rail dnm-light" aria-label="{{localize "DNM.Maker.steps"}}">
+  <ol>{{#each rail}}<li class="{{#if on}}on{{/if}} {{#if done}}done{{/if}}">
+    <button type="button" id="{{@root.root}}-go-{{key}}" data-action="go" data-step="{{key}}" {{#if on}}aria-current="step"{{/if}} data-tooltip="{{tip}}" data-tooltip-direction="RIGHT">
+      <i class="stop" aria-hidden="true"><b>{{n}}</b></i><span><b>{{name}}</b>{{#if value}}<small>{{value}}</small>{{/if}}</span></button>
+  </li>{{/each}}</ol>
+</nav>

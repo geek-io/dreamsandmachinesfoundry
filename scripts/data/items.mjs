@@ -1,6 +1,6 @@
 /** The fourteen item types (plan, section 4), plus the pages and descriptions they all carry. */
-import * as C from "../config.mjs?v=0.1.7";
-import * as s from "./shapes.mjs?v=0.1.7";
+import * as C from "../config.mjs?v=0.1.9";
+import * as s from "./shapes.mjs?v=0.1.9";
 
 class ItemData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -25,7 +25,7 @@ export class OriginData extends ItemData {
       attributes: s.keyed(C.ATTRIBUTES, () => s.num()), skills: s.keyed(C.SKILLS, () => s.num()),
       modifiers: s.modifiers(), supplyKind: s.pick(C.SUPPLY_KINDS), currency: s.pick(["coin", "scards"]),
       grants: s.grants(),
-      choices: s.list(s.group({ kind: s.pick(["attributes", "skills", "talents"]), count: s.num(1, { min: 1 }), options: s.strings() })),
+      choices: s.list(s.group({ kind: s.pick(["attributes", "skills", "talents"]), count: s.num(1, { min: 1 }), amount: s.num(1, { min: 1 }), options: s.strings() })),
       conduitOnly: s.bool()
     };
   }
