@@ -1,0 +1,91 @@
+# Publishes a Foundry release whenever system.json on main carries a version that has no release yet.
+# Assets: dreamsandmachines-<version>.zip (the installable system) and system.json (the manifest Foundry reads).
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - system.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    # Only the public edition on its main branch is ever released.
+    if: github.repository == 'geek-io/dreamsandmachinesfoundry' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read version
+        id: v
+        run: |
+          version=$(jq -r .version system.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "zip=$(jq -r .id system.json)-$version.zip" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released. Nothing to do."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the links and that every file is at this version
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          repo="https://github.com/${GITHUB_REPOSITORY}/releases"
+          check() {
+            got=$(jq -r ".$1" system.json)
+            [ "$got" = "$2" ] || { echo "system.json $1 is $got but should be $2"; exit 1; }
+          }
+          check manifest "$repo/latest/download/system.json"
+          check download "$repo/download/v${{ steps.v.outputs.version }}/${{ steps.v.outputs.zip }}"
+          node tools/version.mjs
+          npm test
+
+      - name: Check that no book content is in the repository
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          found=$(git ls-files packs packs-src assets/book assets/fonts/book)
+          [ -z "$found" ] || { echo "These must never be released:"; echo "$found"; exit 1; }
+
+      - name: Build system zip
+        if: steps.v.outputs.exists == 'false'
+        run: zip -qr "${{ steps.v.outputs.zip }}" LICENSE LICENSES README.md assets lang scripts styles system.json templates vendor
+
+      - name: Release notes from the README changelog
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          awk -v head="# v ${{ steps.v.outputs.version }}" '
+            $0 == head { on = 1; next }
+            on && /^# v / { exit }
+            on { print }
+          ' README.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "The README has no notes under # v ${{ steps.v.outputs.version }}"; exit 1; }
+          {
+            echo
+            echo "## Install"
+            echo
+            echo "In Foundry VTT v14, go to **Game Systems → Install System** and paste this manifest URL:"
+            echo
+            echo '```'
+            echo "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/system.json"
+            echo '```'
+            echo
+            echo 'The compendiums come empty. Fill them from your own books with "Import a book".'
+          } >> notes.md
+
+      - name: Publish release
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          gh release create "v${{ steps.v.outputs.version }}" "${{ steps.v.outputs.zip }}" system.json \
+            --target "$GITHUB_SHA" --title "v${{ steps.v.outputs.version }}" --notes-file notes.md
